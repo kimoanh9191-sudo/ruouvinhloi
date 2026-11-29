@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Quản trị Vĩnh Lợi</title>
+<link rel="icon" href="assets/logo-emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0E2B23;--g2:#173D32;--gold:#A9843A;--gold2:#C9A55C;--wine:#7B2232;--ivory:#F3EFE7;--bg:#F6F4EF;--card:#fff;--line:#E3DDD1;--ink:#1D2320;--ink2:#4A524E;--muted:#7C847F;--ok:#2E7D4F;--warn:#B7791F;--err:#B3261E;--bar:#1F6B57;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Barlow,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em;margin:0}
+a{color:var(--g)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:var(--gold)}
+.btn.pri{background:var(--g);border-color:var(--g);color:#fff}
+.btn.pri:hover{background:var(--g2)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.danger{color:var(--err);border-color:#E8C4C1}
+.btn.sm{padding:5px 10px;font-size:.85rem}
+.btn:disabled{opacity:.5;cursor:default}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=search],select,textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(169,132,58,.35);border-color:var(--gold)}
+label{display:block;font-size:.82rem;font-weight:600;color:var(--ink2)}
+label>input,label>select,label>textarea{margin-top:4px;font-weight:400}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:16px;background:radial-gradient(80% 70% at 50% 30%,#1D4A3D 0%,var(--g) 60%,#071712 100%)}
+.lbox{width:min(400px,100%);background:#fff;border-radius:16px;padding:30px 28px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.lbox img{display:block;height:64px;margin:0 auto 10px}
+.lbox h1{text-align:center;font-size:1.6rem;color:var(--g)}
+.lbox p.s{text-align:center;color:var(--muted);margin:2px 0 20px;font-size:.9rem}
+.lbox form{display:grid;gap:14px}
+.lbox .err{color:var(--err);font-size:.88rem;min-height:1.2em}
+.lbox .demo{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted);text-align:center}
+.lbox .demo button{background:none;border:0;color:var(--gold);font-weight:700;cursor:pointer;text-decoration:underline}
+/* shell */
+header.top{position:sticky;top:0;z-index:20;background:var(--g);color:#fff;display:flex;align-items:center;gap:16px;padding:0 20px;height:58px}
+header.top img{height:34px}
+header.top nav{display:flex;gap:4px;margin-left:12px;overflow-x:auto}
+header.top nav button{background:none;border:0;color:rgba(255,255,255,.72);padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+header.top nav button[aria-current=true]{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 -2px 0 var(--gold2)}
+header.top .who{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:.85rem;color:rgba(255,255,255,.8)}
+header.top .who .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.modepill{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--gold);color:#fff}
+main{max-width:1280px;margin:0 auto;padding:22px 20px 60px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.bar h2{font-size:1.5rem;margin-right:auto}
+.bar input[type=search]{width:260px}
+.bar select{width:auto}
+.note{background:#FFF8E8;border:1px solid #EAD9AE;border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:.92rem}
+.note.info{background:#EEF5F1;border-color:#C7DDD1}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px}
+/* table */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{position:sticky;top:58px;background:#FBFAF7;text-align:left;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);z-index:1}
+.tbl td{padding:9px 12px;border-bottom:1px solid #EFEBE3;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr.off td{opacity:.5}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.thumb{width:44px;height:55px;object-fit:cover;border-radius:6px;background:var(--ivory);display:block}
+.pn b{display:block}
+.pn small{color:var(--muted)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--ivory);color:var(--ink2);margin-right:4px}
+.tag.w{background:#F7E9EC;color:var(--wine)}
+.tag.h{background:#EEE;color:#666}
+.scroll{overflow-x:auto}
+/* price sheet */
+.pin{width:140px!important;text-align:right;font-variant-numeric:tabular-nums}
+tr.chg td{background:#FFF8E8}
+/* modal */
+#dlg{position:fixed;inset:0;z-index:50;background:rgba(10,20,16,.45);display:flex;justify-content:flex-end}
+#dlg .box{width:min(860px,100%);height:100%;background:var(--bg);overflow:auto;box-shadow:-20px 0 60px rgba(0,0,0,.2)}
+#dlg .hd{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:14px 20px}
+#dlg .hd h2{font-size:1.35rem;margin-right:auto}
+#dlg .bd{padding:20px;display:grid;gap:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sect{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px}
+.sect h3{font-size:1.1rem;color:var(--g)}
+.vrow{display:grid;grid-template-columns:1.4fr 150px 1.4fr 120px 34px;gap:8px;align-items:center}
+.vrow .vimg{display:flex;align-items:center;gap:6px}
+.vrow .vimg img{width:30px;height:38px;object-fit:cover;border-radius:4px;background:var(--ivory)}
+.x{border:0;background:none;color:var(--muted);font-size:1.2rem;cursor:pointer;line-height:1}
+.x:hover{color:var(--err)}
+.gal{display:flex;flex-wrap:wrap;gap:10px}
+.gal .gi{position:relative;width:112px}
+.gal .gi img{width:112px;height:140px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--ivory);display:block}
+.gal .gi.main img{border:2px solid var(--gold)}
+.gal .gi .ops{display:flex;justify-content:space-between;margin-top:4px}
+.gal .gi .ops button{border:1px solid var(--line);background:#fff;border-radius:6px;font-size:.75rem;padding:2px 6px;cursor:pointer}
+.gal .gi .lb{position:absolute;top:6px;left:6px;font-size:.66rem;font-weight:700;background:var(--gold);color:#fff;padding:1px 6px;border-radius:99px}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:16px;text-align:center;color:var(--muted);cursor:pointer}
+.drop.on{border-color:var(--gold);background:#FFF8E8}
+.chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:.9rem;color:var(--ink)}
+.chk input{width:16px;height:16px}
+/* reports */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi span{display:block;font-size:.78rem;color:var(--muted);font-weight:600}
+.kpi b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:2rem;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.kpi small{color:var(--muted);font-size:.78rem}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.rcard.wide{grid-column:1/-1}
+.rcard h3{font-size:1.15rem;margin-bottom:2px}
+.rcard p.d{margin:0 0 12px;color:var(--muted);font-size:.85rem}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:4px 10px;align-items:center;font-size:.9rem}
+.hb .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .t{grid-column:1/-1;height:6px;background:#EFEBE3;border-radius:3px;margin-bottom:6px}
+.hb .t i{display:block;height:100%;background:var(--bar);border-radius:3px}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:240px}
+.chart .tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:.8rem;padding:6px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-110%)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:6px 12px;cursor:pointer;font-weight:600;font-size:.85rem;color:var(--ink2)}
+.seg button[aria-pressed=true]{background:var(--g);color:#fff}
+.empty{color:var(--muted);font-size:.9rem;padding:8px 0}
+.ideas{columns:2;gap:24px;margin:0;padding-left:18px}
+.ideas li{margin-bottom:6px;break-inside:avoid}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:.25s;z-index:80;pointer-events:none}
+#toast.on{opacity:1;transform:translateX(-50%)}
+#busy{position:fixed;inset:0;z-index:90;background:rgba(246,244,239,.7);display:grid;place-items:center;font-weight:700;color:var(--g)}
+pre.code{background:#10221C;color:#E6E1D3;border-radius:10px;padding:14px;overflow:auto;font-size:.8rem;line-height:1.45}
+@media (max-width:820px){
+  .rgrid{grid-template-columns:1fr}.grid2,.grid3{grid-template-columns:1fr}.ideas{columns:1}
+  .vrow{grid-template-columns:1fr 1fr;}.vrow .vimg{grid-column:1/-1}
+  header.top{padding:0 12px;gap:8px}header.top .who span{display:none}
+  .bar input[type=search]{width:100%}
+  main{padding:16px 16px 60px}
+}
+</style>
+</head>
+<body>
+
+<section id="login" hidden>
+  <div class="lbox">
+    <img src="assets/logo-emblem-navy.png" alt="">
+    <h1>Quản trị website</h1>
+    <p class="s">Rượu Vĩnh Lợi · tài khoản quản trị website</p>
+    <form id="lform">
+      <label>Email<input id="lu" type="email" autocomplete="username" required></label>
+      <label>Mật khẩu<input id="lp" type="password" autocomplete="current-password" required></label>
+      <div class="err" id="lerr"></div>
+      <button class="btn pri" type="submit" id="lbtn" style="justify-content:center">Đăng nhập</button>
+    </form>
+    <div class="demo" id="demoBox">
+      <b style="color:var(--ink)">Trang này chưa kết nối Firebase</b> nên chưa đăng nhập được.<br>
+      Vào Firebase Console › ⚙ Project settings › Your apps › Web app › <i>SDK setup and configuration</i> › chọn <b>Config</b>, chép đoạn <code>firebaseConfig</code> rồi dán vào ô dưới:
+      <textarea id="cfgIn" rows="5" style="margin:10px 0 8px;font:12px/1.4 monospace" placeholder='const firebaseConfig = { apiKey: "…", authDomain: "…", projectId: "…", appId: "…" };'></textarea>
+      <button type="button" class="btn pri sm" id="cfgSave" style="text-decoration:none;color:#fff">Kết nối</button>
+      <div style="margin-top:12px">hoặc <button type="button" id="demoBtn">xem thử bằng dữ liệu mẫu</button></div>
+    </div>
+    <div class="demo" id="cfgReset" hidden><button type="button" id="cfgClear">Đổi kết nối Firebase</button></div>
+  </div>
+</section>
+
+<section id="app" hidden>
+  <header class="top">
+    <img src="assets/logo-horizontal.png" alt="Rượu Vĩnh Lợi">
+    <nav id="tabs">
+      <button type="button" data-tab="products" aria-current="true">Sản phẩm</button>
+      <button type="button" data-tab="prices">Bảng giá</button>
+      <button type="button" data-tab="reports">Báo cáo</button>
+      <button type="button" data-tab="settings">Cài đặt</button>
+    </nav>
+    <div class="who"><span class="modepill" id="modePill" hidden>Demo</span><span id="who"></span><button class="btn sm" type="button" id="logout">Đăng xuất</button></div>
+  </header>
+  <main id="main"></main>
+</section>
+
+<div id="dlg" hidden><div class="box" id="dlgBox"></div></div>
+<div id="busy" hidden>Đang xử lý…</div>
+<div id="toast" role="status"></div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+
+<script src="assets/firebase-config.js"></script>
+<script src="assets/products.js"></script>
+<script type="module">
+/* ================= Backend ================= */
+const FBV = "10.12.2", GS = "https://www.gstatic.com/firebasejs/" + FBV + "/";
+const CATS = {whisky:"Rượu Whisky", cognac:"Cognac", red:"Rượu vang đỏ", white:"Rượu vang trắng", sparkling:"Vang nổ & vang ngọt", spirits:"Rượu mạnh khác", liqueur:"Rượu mùi & rượu sữa", other:"Sake & set quà"};
+const EV_TYPES = ["visit","view","click","cart","order","zalo","search","wish","fb"];
+const clone = o => JSON.parse(JSON.stringify(o));
+
+async function getConfig(){
+  if (window.VL_FIREBASE && window.VL_FIREBASE.projectId) return window.VL_FIREBASE;
+  try { const s = JSON.parse(localStorage.getItem("vl-fb-config")); if (s && s.projectId && s.apiKey) { $("#cfgReset").hidden = false; return s; } } catch(e) {}
+  try { const r = await fetch("/__/firebase/init.json"); if (r.ok) { const c = await r.json(); if (c.projectId && c.apiKey) return c; } } catch(e) {}
+  return null;
+}
+
+async function firebaseBackend(cfg){
+  const [{initializeApp}, A, F] = await Promise.all([import(GS + "firebase-app.js"), import(GS + "firebase-auth.js"), import(GS + "firebase-firestore.js")]);
+  const app = initializeApp(cfg, "vl-web-admin"), auth = A.getAuth(app), db = F.getFirestore(app);
+  /* cả danh mục = MỘT bản ghi web_meta/catalog (field json): website chỉ tốn 1 lượt đọc mỗi lượt khách */
+  const CAT = F.doc(db, "web_meta", "catalog");
+  let cache = [];
+  async function saveAll(){
+    const json = JSON.stringify(cache);
+    if (json.length > 950000) throw new Error("Danh mục vượt 1MB – bỏ bớt mô tả dài hoặc tách bản ghi");
+    await F.setDoc(CAT, {json, count: cache.length, updatedAt: new Date().toISOString(), by: auth.currentUser ? auth.currentUser.email : ""});
+  }
+  const put = p => { const i = cache.findIndex(x => x.id === p.id); if (i >= 0) cache[i] = clone(p); else cache.push(clone(p)); };
+  return {
+    mode: "firebase", project: cfg.projectId,
+    onAuth: cb => A.onAuthStateChanged(auth, u => cb(u ? {email: u.email || u.uid} : null)),
+    login: (e, p) => A.signInWithEmailAndPassword(auth, e, p),
+    logout: () => A.signOut(auth),
+    async products(){ const s = await F.getDoc(CAT); cache = s.exists() ? JSON.parse(s.data().json || "[]") : []; return clone(cache); },
+    async saveProduct(p){ put(p); await saveAll(); },
+    async deleteProduct(id){ cache = cache.filter(x => x.id !== id); await saveAll(); },
+    async saveMany(list){ list.forEach(put); await saveAll(); },
+    saveImage: (key, data) => F.setDoc(F.doc(db, "web_images", key), {data, ts: new Date().toISOString()}),
+    async image(key){ const s = await F.getDoc(F.doc(db, "web_images", key)); return s.exists() ? s.data().data : null; },
+    async events(since){
+      const q = F.query(F.collection(db, "web_events"), F.where("ts", ">=", since), F.orderBy("ts"), F.limit(60000));
+      return (await F.getDocs(q)).docs.map(d => d.data());
+    }
+  };
+}
+
+/* chế độ xem thử: dữ liệu trong bộ nhớ, không lưu đi đâu */
+function demoBackend(){
+  let db = (window.VL_PRODUCTS || []).map((p, i) => Object.assign(clone(p), {order: i}));
+  const imgs = {};
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  const ev = [], now = Date.now(), pop = db.map((p, i) => ({id: p.id, w: Math.pow(rnd(), 2.2) * (i < 20 ? 3 : 1)}));
+  const tw = pop.reduce((s, x) => s + x.w, 0);
+  const wpick = () => { let r = rnd() * tw; for (const x of pop) { r -= x.w; if (r <= 0) return x.id; } return pop[0].id; };
+  const qs = ["macallan","chivas 18","hộp quà","johnnie walker","hennessy","vang ý","glenfiddich","blue label","yamazaki","rượu tết","ballantine","vang chile","sake","whisky nhật","baileys","dalmore"];
+  for (let d = 89; d >= 0; d--) {
+    const day = now - d * 864e5, n = Math.round(25 + 18 * Math.sin(d / 9) + rnd() * 20 + (d < 30 ? 15 : 0));
+    for (let s = 0; s < n; s++) {
+      const sid = "d" + d + "s" + s, ts = t => new Date(day - rnd() * 864e5 + t * 6e4).toISOString();
+      ev.push({t:"visit", ts:ts(0), sid, dev: rnd() < .68 ? "mobile" : "desktop", ref: pick(["(trực tiếp)","(trực tiếp)","google.com","google.com","facebook.com","m.facebook.com","zalo.me","bing.com"])});
+      if (rnd() < .3) { const q = pick(qs); ev.push({t:"search", ts:ts(1), sid, q, n: q === "rượu tết" || q === "dalmore" ? 0 : 1 + Math.floor(rnd() * 12)}); }
+      const k = Math.floor(rnd() * 4);
+      for (let j = 0; j < k; j++) {
+        const id = wpick();
+        ev.push({t:"click", ts:ts(2 + j), sid, id, from: pick(["home","home","catalog","catalog","banner","search","product"])});
+        ev.push({t:"view", ts:ts(2 + j), sid, id});
+        if (rnd() < .07) ev.push({t:"wish", ts:ts(3 + j), sid, id});
+        if (rnd() < .14) { ev.push({t:"cart", ts:ts(3 + j), sid, id, qty: 1 + Math.floor(rnd() * 2)}); if (rnd() < .45) ev.push({t:"order", ts:ts(5 + j), sid, n: 1 + Math.floor(rnd() * 3), total: Math.round(rnd() * 80) * 100000}); }
+      }
+      if (rnd() < .08) ev.push({t:"zalo", ts:ts(4), sid});
+      if (rnd() < .03) ev.push({t:"fb", ts:ts(4), sid});
+    }
+  }
+  return {
+    mode: "demo", project: "demo",
+    onAuth: cb => cb(null),
+    login: async () => {},
+    logout: async () => {},
+    products: async () => clone(db),
+    saveProduct: async p => { const i = db.findIndex(x => x.id === p.id); if (i >= 0) db[i] = clone(p); else db.push(clone(p)); },
+    deleteProduct: async id => { db = db.filter(x => x.id !== id); },
+    saveMany: async list => { list.forEach(p => { const i = db.findIndex(x => x.id === p.id); if (i >= 0) db[i] = clone(p); else db.push(clone(p)); }); },
+    saveImage: async (k, d) => { imgs[k] = d; },
+    image: async k => imgs[k] || null,
+    events: async since => ev.filter(e => e.ts >= since)
+  };
+}
+
+/* ================= State & helpers ================= */
+let B = null, PR = [], tab = "products", user = null;
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fold = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
+const slug = s => fold(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+const vnd = n => n == null || n === "" ? "Liên hệ" : Number(n).toLocaleString("vi-VN") + "₫";
+const nf = n => Number(n || 0).toLocaleString("vi-VN");
+const pct = (a, b) => b ? (a / b * 100).toLocaleString("vi-VN", {maximumFractionDigits: 1}) + "%" : "–";
+let tt; const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2600); };
+const busy = on => { $("#busy").hidden = !on; };
+const PH = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 50"><rect width="40" height="50" fill="#F3EFE7"/><path d="M18 8h4v8c0 2 4 3 4 7v18a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V23c0-4 4-5 4-7z" fill="#E1D6C1"/></svg>');
+const imgCache = {};
+/* ảnh "fs:<key>" nằm trong Firestore web_images -> nạp không đồng bộ rồi gắn vào mọi <img data-fs> */
+function src(u){ if (!u) return PH; if (u.indexOf("fs:") === 0) return imgCache[u.slice(3)] || PH; return u; }
+function imgTag(u, cls){ const fs = u && u.indexOf("fs:") === 0 ? u.slice(3) : ""; return '<img class="' + (cls || "") + '" src="' + esc(src(u)) + '"' + (fs ? ' data-fs="' + esc(fs) + '"' : "") + ' alt="" loading="lazy">'; }
+function hydrate(root){
+  (root || document).querySelectorAll("img[data-fs]").forEach(el => {
+    const k = el.dataset.fs;
+    if (imgCache[k]) { el.src = imgCache[k]; return; }
+    B.image(k).then(d => { if (d) { imgCache[k] = d; document.querySelectorAll('img[data-fs="' + k + '"]').forEach(x => x.src = d); } });
+  });
+}
+const minPrice = p => { const a = p.variants.map(v => v.price).filter(v => v != null && v !== ""); return a.length ? Math.min.apply(null, a) : null; };
+const byOrder = (a, b) => (a.order ?? 1e9) - (b.order ?? 1e9) || a.name.localeCompare(b.name);
+const byId = id => PR.find(p => p.id === id);
+
+/* ================= Boot ================= */
+async function boot(){
+  const cfg = await getConfig();
+  if (!cfg) { showLogin(false); return; }
+  try { B = await firebaseBackend(cfg); }
+  catch(e) { console.error(e); showLogin(false, "Không tải được thư viện Firebase (kiểm tra mạng)."); return; }
+  $("#demoBox").hidden = true;
+  B.onAuth(u => { if (u) start(u); else showLogin(true); });
+}
+function showLogin(connected, msg){
+  $("#app").hidden = true; $("#login").hidden = false;
+  $("#demoBox").hidden = connected;
+  $("#lbtn").disabled = !connected;
+  $("#lerr").textContent = msg || "";
+}
+/* dán cấu hình Firebase (lưu ở trình duyệt này) – dùng khi mở admin ngoài Firebase Hosting */
+$("#cfgSave").addEventListener("click", () => {
+  const t = $("#cfgIn").value, c = {};
+  t.replace(/["']?(\w+)["']?\s*:\s*["']([^"']+)["']/g, (m, k, v) => { c[k] = v; });
+  if (!c.apiKey || !c.projectId) { $("#lerr").textContent = "Không thấy apiKey / projectId trong đoạn đã dán."; return; }
+  try { localStorage.setItem("vl-fb-config", JSON.stringify(c)); } catch(e) {}
+  location.reload();
+});
+$("#cfgClear").addEventListener("click", () => { try { localStorage.removeItem("vl-fb-config"); } catch(e) {} location.reload(); });
+/* thông báo lỗi dễ hiểu */
+function errMsg(x){
+  const c = (x && (x.code || x.message)) || String(x);
+  if (/permission/i.test(c)) return "Tài khoản này chưa có quyền quản trị – thêm email vào isAdmin() trong firebase/firestore.rules rồi deploy lại rules.";
+  if (/unavailable|network/i.test(c)) return "Mất kết nối mạng, thử lại.";
+  if (/resource-exhausted|quota/i.test(c)) return "Đã vượt hạn mức miễn phí của Firebase hôm nay.";
+  if (/invalid-argument|too large|exceeds/i.test(c)) return "Dữ liệu quá lớn (ảnh?) – thử ảnh nhỏ hơn.";
+  return c;
+}
+$("#lform").addEventListener("submit", async e => {
+  e.preventDefault();
+  const em = $("#lu").value.trim(), err = $("#lerr");
+  err.textContent = ""; $("#lbtn").disabled = true; $("#lbtn").textContent = "Đang đăng nhập…";
+  try { await B.login(em, $("#lp").value); }
+  catch(x) {
+    const c = x.code || "";
+    err.textContent = /invalid|wrong|not-found|credential/i.test(c) ? "Sai email hoặc mật khẩu." : /too-many/i.test(c) ? "Thử sai quá nhiều lần, đợi ít phút rồi thử lại." : /operation-not-allowed/i.test(c) ? "Dự án chưa bật đăng nhập Email/Password (Firebase Console › Authentication › Sign-in method)." : /api-key|configuration/i.test(c) ? "Cấu hình Firebase không đúng – bấm “Đổi kết nối Firebase” và dán lại." : "Không đăng nhập được: " + (c || x.message);
+  }
+  $("#lbtn").disabled = false; $("#lbtn").textContent = "Đăng nhập";
+});
+$("#demoBtn").addEventListener("click", () => { B = demoBackend(); start({email: "chế độ xem thử"}); });
+$("#logout").addEventListener("click", async () => { if (B.mode === "demo") return location.reload(); await B.logout(); });
+
+async function start(u){
+  user = u; $("#login").hidden = true; $("#app").hidden = false;
+  $("#who").textContent = u.email; $("#modePill").hidden = B.mode !== "demo";
+  busy(true);
+  try { PR = (await B.products()).sort(byOrder); }
+  catch(e) { PR = []; toast("Không đọc được web_products – kiểm tra Firestore rules"); console.error(e); }
+  busy(false);
+  render();
+}
+document.getElementById("tabs").addEventListener("click", e => {
+  const b = e.target.closest("[data-tab]"); if (!b) return;
+  tab = b.dataset.tab; document.querySelectorAll("#tabs button").forEach(x => x.setAttribute("aria-current", x === b)); render();
+});
+function render(){ ({products: renderProducts, prices: renderPrices, reports: renderReports, settings: renderSettings})[tab](); hydrate($("#main")); }
+
+/* ================= Sản phẩm ================= */
+let pq = "", pcat = "", pshow = "all";
+function seedNote(){
+  if (PR.length) return "";
+  return '<div class="note"><b>Firestore chưa có sản phẩm nào.</b> Bấm “Nhập danh mục hiện có” để đưa ' + (window.VL_PRODUCTS || []).length + ' sản phẩm đang có trên website lên Firestore, sau đó sửa giá/ảnh tại đây. Trước khi nhập, website vẫn chạy bằng dữ liệu tĩnh.<div style="margin-top:10px"><button class="btn gold" type="button" data-act="seed">Nhập danh mục hiện có</button></div></div>';
+}
+function renderProducts(){
+  const q = fold(pq);
+  const list = PR.filter(p => (!pcat || p.cat === pcat) && (pshow === "all" || (pshow === "hidden" ? p.hidden : pshow === "noimg" ? !p.img : pshow === "contact" ? p.variants.some(v => v.price == null || v.price === "") : !p.hidden)) &&
+    (!q || fold(p.name + " " + p.brand + " " + p.id + " " + p.variants.map(v => v.sku + " " + v.label).join(" ")).indexOf(q) >= 0));
+  $("#main").innerHTML = seedNote() +
+    '<div class="bar"><h2>Sản phẩm <small style="color:var(--muted);font-size:1rem">' + list.length + "/" + PR.length + '</small></h2>' +
+    '<input type="search" id="pq" placeholder="Tìm tên, thương hiệu, SKU…" value="' + esc(pq) + '">' +
+    '<select id="pcat"><option value="">Mọi danh mục</option>' + Object.keys(CATS).map(k => '<option value="' + k + '"' + (k === pcat ? " selected" : "") + ">" + CATS[k] + "</option>").join("") + "</select>" +
+    '<select id="pshow">' + [["all","Tất cả"],["live","Đang hiện"],["hidden","Đang ẩn"],["noimg","Chưa có ảnh"],["contact","Có giá liên hệ"]].map(o => '<option value="' + o[0] + '"' + (o[0] === pshow ? " selected" : "") + ">" + o[1] + "</option>").join("") + "</select>" +
+    '<button class="btn pri" type="button" data-act="new">+ Thêm sản phẩm</button></div>' +
+    '<div class="panel scroll"><table class="tbl"><thead><tr><th></th><th>Sản phẩm</th><th>Danh mục</th><th class="num">Giá từ</th><th class="num">Phiên bản</th><th>Trạng thái</th><th></th></tr></thead><tbody>' +
+    (list.map(p => '<tr class="' + (p.hidden ? "off" : "") + '"><td>' + imgTag(p.img, "thumb") + '</td><td class="pn"><b>' + esc(p.name) + "</b><small>" + esc(p.brand) + " · " + esc(p.id) + "</small></td><td>" + esc(CATS[p.cat] || p.cat) + (p.sub ? "<br><small style=\"color:var(--muted)\">" + esc(p.sub) + "</small>" : "") + '</td><td class="num">' + vnd(minPrice(p)) + '</td><td class="num">' + p.variants.length + "</td><td>" +
+      (p.hidden ? '<span class="tag h">Ẩn</span>' : '<span class="tag">Hiện</span>') + (p.variants.some(v => /hộp quà/i.test(v.label)) || /hộp quà/i.test(p.name) ? '<span class="tag w">Hộp quà</span>' : "") +
+      '</td><td style="white-space:nowrap"><button class="btn sm" type="button" data-edit="' + esc(p.id) + '">Sửa</button> <button class="btn sm" type="button" data-hide="' + esc(p.id) + '">' + (p.hidden ? "Hiện" : "Ẩn") + "</button></td></tr>").join("") ||
+      '<tr><td colspan="7" class="empty" style="padding:20px">Không có sản phẩm phù hợp.</td></tr>') +
+    "</tbody></table></div>";
+  const pqEl = $("#pq");
+  pqEl.addEventListener("input", () => { pq = pqEl.value; const pos = pqEl.selectionStart; renderProducts(); hydrate($("#main")); const n = $("#pq"); n.focus(); n.setSelectionRange(pos, pos); });
+  $("#pcat").addEventListener("change", e => { pcat = e.target.value; render(); });
+  $("#pshow").addEventListener("change", e => { pshow = e.target.value; render(); });
+}
+
+/* ================= Bảng giá ================= */
+const changes = {};
+function renderPrices(){
+  const q = fold(pq);
+  const rows = [];
+  PR.filter(p => !q || fold(p.name + " " + p.brand + " " + p.variants.map(v => v.sku).join(" ")).indexOf(q) >= 0)
+    .forEach(p => p.variants.forEach((v, i) => rows.push({p, v, i, k: p.id + "|" + i})));
+  const n = Object.keys(changes).length;
+  $("#main").innerHTML = seedNote() +
+    '<div class="bar"><h2>Bảng giá</h2><input type="search" id="pq2" placeholder="Lọc theo tên, SKU…" value="' + esc(pq) + '">' +
+    '<button class="btn" type="button" data-act="csv-prices">Tải CSV</button>' +
+    '<button class="btn pri" type="button" data-act="save-prices"' + (n ? "" : " disabled") + ">Lưu " + n + " thay đổi</button></div>" +
+    '<div class="note info">Sửa trực tiếp ô giá (đơn vị đồng). Để trống = “Giá: Liên hệ”. Giá áp dụng cho bản hàng công ty; không nhập hàng xách tay.</div>' +
+    '<div class="panel scroll"><table class="tbl"><thead><tr><th>Sản phẩm</th><th>Phiên bản</th><th>SKU (Kho hàng)</th><th class="num">Giá hiện tại</th><th class="num">Giá mới</th></tr></thead><tbody>' +
+    rows.map(r => { const c = changes[r.k]; return '<tr class="' + (c !== undefined ? "chg" : "") + '"><td><b>' + esc(r.p.name) + '</b></td><td>' + esc(r.v.label) + '</td><td><small style="color:var(--muted)">' + esc(r.v.sku || "") + '</small></td><td class="num">' + vnd(r.v.price) +
+      '</td><td class="num"><input class="pin" type="text" inputmode="numeric" data-pk="' + esc(r.k) + '" value="' + (c !== undefined ? (c == null ? "" : nf(c)) : (r.v.price == null ? "" : nf(r.v.price))) + '"></td></tr>'; }).join("") +
+    "</tbody></table></div>";
+  const pqEl = $("#pq2");
+  pqEl.addEventListener("input", () => { pq = pqEl.value; const pos = pqEl.selectionStart; renderPrices(); const el = $("#pq2"); el.focus(); el.setSelectionRange(pos, pos); });
+  document.querySelectorAll(".pin").forEach(inp => inp.addEventListener("change", () => {
+    const [id, i] = inp.dataset.pk.split("|"), p = byId(id), v = p.variants[+i];
+    const raw = inp.value.replace(/[^\d]/g, ""), nv = raw ? Number(raw) : null;
+    if (nv === (v.price ?? null)) delete changes[inp.dataset.pk]; else changes[inp.dataset.pk] = nv;
+    inp.value = nv == null ? "" : nf(nv);
+    inp.closest("tr").classList.toggle("chg", changes[inp.dataset.pk] !== undefined);
+    const k = Object.keys(changes).length, b = $('[data-act="save-prices"]'); b.disabled = !k; b.textContent = "Lưu " + k + " thay đổi";
+  }));
+}
+async function savePrices(){
+  const touched = {};
+  Object.keys(changes).forEach(k => { const [id, i] = k.split("|"), p = byId(id); if (!p) return; p.variants[+i].price = changes[k]; touched[id] = p; });
+  const list = Object.values(touched).map(p => Object.assign(p, {updatedAt: new Date().toISOString()}));
+  busy(true);
+  try { await B.saveMany(list); Object.keys(changes).forEach(k => delete changes[k]); toast("Đã lưu giá cho " + list.length + " sản phẩm"); }
+  catch(e) { console.error(e); toast("Lưu thất bại: " + errMsg(e)); }
+  busy(false); render();
+}
+function download(name, text){ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + text], {type: "text/csv;charset=utf-8"})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+const csv = rows => rows.map(r => r.map(c => '"' + String(c == null ? "" : c).replace(/"/g, '""') + '"').join(",")).join("\n");
+
+/* ================= Sửa / thêm sản phẩm ================= */
+let ed = null;
+function blankProduct(){ return {id:"", name:"", brand:"", cat:"whisky", sub:"", origin:"", abv:"", vol:"", desc:"", nose:"", palate:"", finish:"", serve:"", variants:[{label:"Chai 700ml", price:null, sku:""}], img:"", gallery:[], hidden:false, order: PR.length}; }
+function openEditor(id){
+  const p = id ? byId(id) : null;
+  ed = {isNew: !p, p: clone(p || blankProduct())};
+  ed.p.gallery = ed.p.gallery && ed.p.gallery.length ? ed.p.gallery : (ed.p.img ? [ed.p.img] : []);
+  drawEditor(); $("#dlg").hidden = false; document.body.style.overflow = "hidden";
+}
+function closeEditor(){ $("#dlg").hidden = true; document.body.style.overflow = ""; ed = null; }
+function field(k, label, opt){ opt = opt || {}; const v = ed.p[k] == null ? "" : ed.p[k];
+  return "<label>" + label + (opt.area ? '<textarea data-f="' + k + '" rows="' + (opt.rows || 3) + '">' + esc(v) + "</textarea>" : '<input type="text" data-f="' + k + '" value="' + esc(v) + '"' + (opt.list ? ' list="' + opt.list + '"' : "") + (opt.ph ? ' placeholder="' + esc(opt.ph) + '"' : "") + ">") + "</label>"; }
+function drawEditor(){
+  const p = ed.p, brands = [...new Set(PR.map(x => x.brand))].sort(), subs = [...new Set(PR.map(x => x.sub).filter(Boolean))].sort();
+  $("#dlgBox").innerHTML = '<div class="hd"><h2>' + (ed.isNew ? "Thêm sản phẩm" : esc(p.name)) + '</h2>' + (ed.isNew ? "" : '<button class="btn danger sm" type="button" data-act="del">Xoá</button>') +
+    '<button class="btn" type="button" data-act="close">Đóng</button><button class="btn pri" type="button" data-act="save">Lưu</button></div><div class="bd">' +
+    '<div class="sect"><h3>Thông tin chính</h3><div class="grid2">' + field("name", "Tên sản phẩm *", {ph: "vd. The Macallan 18 Sherry Oak"}) +
+      '<label>Mã (đường dẫn)<input type="text" data-f="id" value="' + esc(p.id) + '"' + (ed.isNew ? ' placeholder="tự tạo từ tên"' : " readonly") + "></label>" +
+      field("brand", "Thương hiệu *", {list: "dlBrands"}) +
+      '<label>Danh mục<select data-f="cat">' + Object.keys(CATS).map(k => '<option value="' + k + '"' + (k === p.cat ? " selected" : "") + ">" + CATS[k] + "</option>").join("") + "</select></label>" +
+      field("sub", "Dòng / phân loại", {list: "dlSubs", ph: "Single Malt, Blended Scotch, Vang đỏ…"}) + field("origin", "Xuất xứ", {ph: "Scotland"}) +
+    '</div><div class="grid3">' + field("abv", "Nồng độ", {ph: "40%"}) + field("vol", "Dung tích", {ph: "700ml"}) +
+      '<label>Thứ tự hiển thị<input type="number" data-f="order" value="' + esc(p.order ?? "") + '"></label></div>' +
+      '<label class="chk"><input type="checkbox" data-f="hidden"' + (p.hidden ? " checked" : "") + "> Ẩn sản phẩm khỏi website</label>" +
+      '<datalist id="dlBrands">' + brands.map(b => '<option value="' + esc(b) + '">').join("") + '</datalist><datalist id="dlSubs">' + subs.map(b => '<option value="' + esc(b) + '">').join("") + "</datalist></div>" +
+    '<div class="sect"><h3>Phiên bản &amp; giá</h3><p style="margin:-6px 0 0;color:var(--muted);font-size:.85rem">Giá để trống = Liên hệ. Phiên bản có chữ “Hộp quà” sẽ vào mục Quà Tết; nên gắn ảnh hộp quà tương ứng.</p>' +
+      '<div class="vrow" style="font-size:.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em"><span>Tên phiên bản</span><span>Giá (đ)</span><span>SKU Kho hàng</span><span>Ảnh</span><span></span></div>' +
+      p.variants.map((v, i) => '<div class="vrow"><input type="text" data-v="' + i + '" data-vk="label" value="' + esc(v.label) + '"><input type="text" inputmode="numeric" data-v="' + i + '" data-vk="price" value="' + (v.price == null ? "" : nf(v.price)) + '" placeholder="Liên hệ" style="text-align:right">' +
+        '<input type="text" data-v="' + i + '" data-vk="sku" value="' + esc(v.sku || "") + '"><div class="vimg">' + (v.img ? imgTag(v.img) : "") + '<button class="btn sm" type="button" data-vimg="' + i + '">' + (v.img ? "Đổi" : "Gắn") + '</button></div><button class="x" type="button" data-vdel="' + i + '" aria-label="Xoá phiên bản">×</button></div>').join("") +
+      '<div><button class="btn sm" type="button" data-act="vadd">+ Thêm phiên bản</button></div></div>' +
+    '<div class="sect"><h3>Hình ảnh</h3><div class="gal">' +
+      p.gallery.map((u, i) => '<div class="gi' + (u === p.img ? " main" : "") + '">' + (u === p.img ? '<span class="lb">Ảnh chính</span>' : "") + imgTag(u) +
+        '<div class="ops"><button type="button" data-gl="' + i + '" title="Sang trái">‹</button>' + (u === p.img ? "" : '<button type="button" data-gmain="' + i + '">Đặt chính</button>') + '<button type="button" data-gdel="' + i + '" title="Bỏ ảnh">✕</button></div></div>').join("") +
+      '</div><div class="drop" id="drop">Kéo thả ảnh vào đây hoặc <b>bấm để chọn ảnh</b> (nhiều ảnh cùng lúc)</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:16px"><label class="chk"><input type="checkbox" id="optStudio" checked> Tách nền trắng &amp; đặt lên phông studio Vĩnh Lợi</label><label class="chk"><input type="checkbox" id="optLogo" checked> Đóng logo Vĩnh Lợi</label></div>' +
+      '<p style="margin:0;color:var(--muted);font-size:.82rem">Ảnh được thu về 1200×1500, nén WebP (~150–400KB) và lưu trong Firestore. Nên dùng ảnh nền trắng, chai đứng thẳng, không dính logo cửa hàng khác.</p></div>' +
+    '<div class="sect"><h3>Giới thiệu &amp; hương vị</h3>' + field("desc", "Mô tả", {area: true, rows: 4}) + '<div class="grid2">' + field("nose", "Hương (Nose)", {area: true, rows: 2}) + field("palate", "Vị (Palate)", {area: true, rows: 2}) + field("finish", "Hậu vị (Finish)", {area: true, rows: 2}) + field("serve", "Cách thưởng thức", {area: true, rows: 2}) + "</div></div>" +
+    "</div>";
+  hydrate($("#dlgBox"));
+  const drop = $("#drop");
+  drop.addEventListener("click", () => { imgTarget = null; $("#file").click(); });
+  drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("on"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("on"));
+  drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("on"); imgTarget = null; uploadFiles([...e.dataTransfer.files]); });
+}
+function readEditor(){
+  const p = ed.p;
+  document.querySelectorAll("#dlgBox [data-f]").forEach(el => {
+    const k = el.dataset.f;
+    if (el.type === "checkbox") p[k] = el.checked;
+    else if (k === "order") p[k] = el.value === "" ? PR.length : Number(el.value);
+    else if (k === "id" && !ed.isNew) return;
+    else p[k] = el.value.trim();
+  });
+  document.querySelectorAll("#dlgBox [data-v]").forEach(el => {
+    const v = p.variants[+el.dataset.v], k = el.dataset.vk;
+    if (k === "price") { const raw = el.value.replace(/[^\d]/g, ""); v.price = raw ? Number(raw) : null; } else v[k] = el.value.trim();
+  });
+}
+async function saveEditor(){
+  readEditor();
+  const p = ed.p;
+  if (!p.name || !p.brand) return toast("Cần nhập tên và thương hiệu");
+  if (ed.isNew) { p.id = slug(p.id || p.name); if (!p.id) return toast("Mã sản phẩm không hợp lệ"); if (byId(p.id)) return toast("Mã “" + p.id + "” đã tồn tại – đổi tên hoặc mã"); }
+  p.variants = p.variants.filter(v => v.label);
+  if (!p.variants.length) return toast("Cần ít nhất 1 phiên bản");
+  p.variants.forEach(v => { if (!v.img) delete v.img; if (!v.sku) v.sku = p.name + " – " + v.label; });
+  if (!p.img && p.gallery.length) p.img = p.gallery[0];
+  if (p.img && p.gallery.indexOf(p.img) < 0) p.gallery.unshift(p.img);
+  p.updatedAt = new Date().toISOString();
+  busy(true);
+  try {
+    await B.saveProduct(p);
+    const i = PR.findIndex(x => x.id === p.id); if (i >= 0) PR[i] = p; else PR.push(p);
+    PR.sort(byOrder); toast("Đã lưu " + p.name); closeEditor(); render();
+  } catch(e) { console.error(e); toast("Lưu thất bại: " + errMsg(e)); }
+  busy(false);
+}
+
+/* ---------- ảnh: xử lý trên trình duyệt ---------- */
+let imgTarget = null, LOGO = null;
+const loadImg = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
+async function logo(){ if (!LOGO) LOGO = await loadImg("assets/logo-horizontal-dark.png").catch(() => null); return LOGO; }
+function cutout(c, thr){
+  const w = c.width, h = c.height, x = c.getContext("2d"), d = x.getImageData(0, 0, w, h), px = d.data;
+  const seen = new Uint8Array(w * h), q = new Int32Array(w * h); let qh = 0, qt = 0;
+  const light = i => px[i * 4] >= thr && px[i * 4 + 1] >= thr && px[i * 4 + 2] >= thr;
+  const push = i => { if (!seen[i] && light(i)) { seen[i] = 1; q[qt++] = i; } };
+  for (let i = 0; i < w; i++) { push(i); push((h - 1) * w + i); }
+  for (let j = 0; j < h; j++) { push(j * w); push(j * w + w - 1); }
+  while (qh < qt) { const i = q[qh++], cx = i % w; if (cx > 0) push(i - 1); if (cx < w - 1) push(i + 1); if (i >= w) push(i - w); if (i < w * (h - 1)) push(i + w); }
+  /* mặt nạ mềm 1px rồi khử viền trắng */
+  const m = document.createElement("canvas"); m.width = w; m.height = h;
+  const mx = m.getContext("2d"), md = mx.createImageData(w, h);
+  for (let i = 0; i < w * h; i++) { md.data[i * 4 + 3] = seen[i] ? 0 : 255; }
+  mx.putImageData(md, 0, 0);
+  const m2 = document.createElement("canvas"); m2.width = w; m2.height = h;
+  const m2x = m2.getContext("2d"); m2x.filter = "blur(1px)"; m2x.drawImage(m, 0, 0);
+  const a = m2x.getImageData(0, 0, w, h).data;
+  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (let i = 0; i < w * h; i++) {
+    const al = a[i * 4 + 3], f = al / 255;
+    if (f > 0.02) for (let k = 0; k < 3; k++) px[i * 4 + k] = Math.max(0, Math.min(255, (px[i * 4 + k] - (1 - f) * 255) / f));
+    px[i * 4 + 3] = al;
+    if (al > 24) { const cx = i % w, cy = (i / w) | 0; if (cx < x0) x0 = cx; if (cx > x1) x1 = cx; if (cy < y0) y0 = cy; if (cy > y1) y1 = cy; }
+  }
+  x.putImageData(d, 0, 0);
+  if (x1 < 0) return c;
+  const o = document.createElement("canvas"); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1;
+  o.getContext("2d").drawImage(c, x0, y0, o.width, o.height, 0, 0, o.width, o.height);
+  return o;
+}
+async function processImage(file, studio, withLogo){
+  const url = URL.createObjectURL(file), im = await loadImg(url); URL.revokeObjectURL(url);
+  const W = 1200, H = 1500, FLOOR = Math.round(H * 0.855);
+  let s = Math.min(1, 1600 / Math.max(im.width, im.height));
+  let c = document.createElement("canvas"); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+  c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+  const out = document.createElement("canvas"); out.width = W; out.height = H;
+  const g = out.getContext("2d"); g.imageSmoothingQuality = "high";
+  if (studio) {
+    c = cutout(c, 243);
+    const wall = g.createLinearGradient(0, 0, 0, FLOOR); wall.addColorStop(0, "#FCFAF5"); wall.addColorStop(1, "#F3EEE5");
+    g.fillStyle = wall; g.fillRect(0, 0, W, FLOOR);
+    const fl = g.createLinearGradient(0, FLOOR, 0, H); fl.addColorStop(0, "#EFE9DE"); fl.addColorStop(1, "#DED5C6");
+    g.fillStyle = fl; g.fillRect(0, FLOOR, W, H - FLOOR);
+    const lt = g.createRadialGradient(W / 2, H * 0.4, 10, W / 2, H * 0.4, W * 0.62); lt.addColorStop(0, "rgba(255,250,238,.55)"); lt.addColorStop(1, "rgba(255,250,238,0)");
+    g.fillStyle = lt; g.fillRect(0, 0, W, H);
+    const vg = g.createRadialGradient(W / 2, H * 0.45, W * 0.45, W / 2, H * 0.45, W * 0.95); vg.addColorStop(0, "rgba(60,45,25,0)"); vg.addColorStop(1, "rgba(60,45,25,.16)");
+    g.fillStyle = vg; g.fillRect(0, 0, W, H);
+    g.fillStyle = "#DED5C6"; g.fillRect(0, FLOOR, W, 1);
+    const k = Math.min(W * 0.84 / c.width, H * 0.76 / c.height), pw = c.width * k, ph = c.height * k, px0 = (W - pw) / 2, py0 = FLOOR - ph;
+    g.save(); g.filter = "blur(18px)"; g.fillStyle = "rgba(48,38,28,.30)"; g.beginPath(); g.ellipse(W / 2, FLOOR + 6, pw * 0.42, 16, 0, 0, Math.PI * 2); g.fill(); g.restore();
+    g.save(); g.filter = "blur(5px)"; g.fillStyle = "rgba(48,38,28,.45)"; g.beginPath(); g.ellipse(W / 2, FLOOR + 1, pw * 0.3, 5, 0, 0, Math.PI * 2); g.fill(); g.restore();
+    /* phản chiếu mặt bàn */
+    const r = document.createElement("canvas"); r.width = Math.round(pw); r.height = Math.round(Math.min(ph, H - FLOOR));
+    const rx = r.getContext("2d"); rx.translate(0, ph); rx.scale(1, -1); rx.drawImage(c, 0, 0, pw, ph); rx.setTransform(1, 0, 0, 1, 0, 0);
+    rx.globalCompositeOperation = "destination-in"; const rg = rx.createLinearGradient(0, 0, 0, r.height); rg.addColorStop(0, "rgba(0,0,0,.2)"); rg.addColorStop(1, "rgba(0,0,0,0)"); rx.fillStyle = rg; rx.fillRect(0, 0, r.width, r.height);
+    g.drawImage(r, px0, FLOOR + 1);
+    g.filter = "contrast(1.04) saturate(1.05)"; g.drawImage(c, px0, py0, pw, ph); g.filter = "none";
+  } else {
+    g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+    const k = Math.min(W / c.width, H / c.height), pw = c.width * k, ph = c.height * k;
+    g.drawImage(c, (W - pw) / 2, (H - ph) / 2, pw, ph);
+  }
+  if (withLogo) { const L = await logo(); if (L) { const lw = 230, lh = L.height * lw / L.width; g.globalAlpha = 0.78; g.drawImage(L, W - lw - 36, H - lh - 30, lw, lh); g.globalAlpha = 1; } }
+  let q = 0.86, data = out.toDataURL("image/webp", q);
+  if (data.indexOf("data:image/webp") !== 0) data = out.toDataURL("image/jpeg", q);
+  const type = data.slice(5, data.indexOf(";"));
+  while (data.length > 850000 && q > 0.4) { q -= 0.08; data = out.toDataURL(type, q); }
+  return data;
+}
+async function uploadFiles(files){
+  files = files.filter(f => /^image\//.test(f.type)); if (!files.length || !ed) return;
+  readEditor();
+  const studio = $("#optStudio").checked, lg = $("#optLogo").checked, base = slug(ed.p.id || ed.p.name) || "sp";
+  busy(true);
+  try {
+    for (const f of imgTarget != null ? files.slice(0, 1) : files) {
+      const data = await processImage(f, studio, lg);
+      const key = base + "-" + Date.now().toString(36);
+      await B.saveImage(key, data); imgCache[key] = data;
+      const ref = "fs:" + key;
+      if (imgTarget != null) { ed.p.variants[imgTarget].img = ref; if (ed.p.gallery.indexOf(ref) < 0) ed.p.gallery.push(ref); }
+      else { ed.p.gallery.push(ref); if (!ed.p.img) ed.p.img = ref; }
+    }
+    if (imgTarget == null && files.length) { delete ed.p.cut; }
+    toast("Đã tải ảnh lên – nhớ bấm Lưu sản phẩm");
+  } catch(e) { console.error(e); toast("Lỗi xử lý ảnh: " + errMsg(e)); }
+  busy(false); imgTarget = null; drawEditor();
+}
+$("#file").addEventListener("change", e => { uploadFiles([...e.target.files]); e.target.value = ""; });
+
+/* ================= Báo cáo ================= */
+let rDays = 30, rMetric = "sessions", EV = null, EVkey = "";
+function dayKey(ts){ const d = new Date(ts); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+async function loadEvents(){
+  const since = new Date(Date.now() - rDays * 864e5); since.setHours(0, 0, 0, 0);
+  const key = B.mode + rDays;
+  if (EV && EVkey === key) return EV;
+  EV = await B.events(since.toISOString()); EVkey = key; return EV;
+}
+function count(arr, f){ const m = {}; arr.forEach(e => { const k = f(e); if (k == null || k === "") return; m[k] = (m[k] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); }
+function hbars(rows, opt){
+  opt = opt || {}; if (!rows.length) return '<div class="empty">Chưa có dữ liệu trong khoảng này.</div>';
+  const max = rows[0][1] || 1;
+  return '<div class="hb">' + rows.slice(0, opt.n || 10).map(r => '<span class="l" title="' + esc(r[0]) + '">' + esc(opt.label ? opt.label(r[0]) : r[0]) + '</span><span class="v">' + nf(r[1]) + (opt.share ? ' <small style="color:var(--muted)">' + pct(r[1], opt.share) + "</small>" : "") + '</span><span class="t"><i style="width:' + (r[1] / max * 100).toFixed(1) + '%"></i></span>').join("") + "</div>";
+}
+const pname = id => { const p = byId(id); return p ? p.name : id; };
+async function renderReports(){
+  $("#main").innerHTML = '<div class="bar"><h2>Báo cáo</h2><div class="seg" id="rDays">' + [[7,"7 ngày"],[30,"30 ngày"],[90,"90 ngày"]].map(d => '<button type="button" data-days="' + d[0] + '" aria-pressed="' + (d[0] === rDays) + '">' + d[1] + "</button>").join("") + '</div><button class="btn" type="button" data-act="reload-ev">Làm mới</button></div><div class="empty">Đang tải dữ liệu…</div>';
+  let E;
+  try { E = await loadEvents(); }
+  catch(e) { console.error(e); $("#main").lastChild.outerHTML = '<div class="note">Không đọc được thống kê: ' + esc(errMsg(e)) + "</div>"; return; }
+  if (tab !== "reports") return;
+  const by = t => E.filter(e => e.t === t);
+  const visits = by("visit"), views = by("view"), clicks = by("click"), carts = by("cart"), orders = by("order"), searches = by("search"), wishes = by("wish");
+  const sess = new Set(E.map(e => e.sid)).size, orderSess = new Set(orders.map(e => e.sid)).size, cartSess = new Set(carts.map(e => e.sid)).size;
+  const revenue = orders.reduce((s, e) => s + (e.total || 0), 0);
+  /* theo ngày */
+  const days = []; for (let i = rDays - 1; i >= 0; i--) days.push(dayKey(Date.now() - i * 864e5));
+  const daily = {}; days.forEach(d => daily[d] = {sessions: new Set(), views: 0, carts: 0, orders: 0});
+  E.forEach(e => { const d = daily[dayKey(e.ts)]; if (!d) return; d.sessions.add(e.sid); if (e.t === "view") d.views++; if (e.t === "cart") d.carts++; if (e.t === "order") d.orders++; });
+  /* theo sản phẩm */
+  const ps = {}; const P0 = id => ps[id] || (ps[id] = {id, views: 0, clicks: 0, carts: 0, wish: 0});
+  views.forEach(e => P0(e.id).views++); clicks.forEach(e => P0(e.id).clicks++); carts.forEach(e => P0(e.id).carts += (e.qty || 1)); wishes.forEach(e => P0(e.id).wish++);
+  const prows = Object.values(ps).filter(r => r.id).sort((a, b) => b.views - a.views);
+  const brandRows = count(views, e => (byId(e.id) || {}).brand), catRows = count(views, e => CATS[(byId(e.id) || {}).cat]);
+  const giftViews = views.filter(e => { const p = byId(e.id); return p && (/hộp quà/i.test(p.name) || p.variants.some(v => /hộp quà/i.test(v.label))); }).length;
+  const qRows = count(searches, e => (e.q || "").toLowerCase().trim()), zero = count(searches.filter(e => !e.n), e => (e.q || "").toLowerCase().trim());
+  const refRows = count(visits, e => e.ref || "(trực tiếp)"), devRows = count(visits, e => e.dev === "mobile" ? "Điện thoại" : "Máy tính");
+  const fromRows = count(clicks, e => ({home: "Trang chủ", catalog: "Danh mục", banner: "Slider đầu trang", search: "Kết quả tìm kiếm", product: "Gợi ý trong trang SP", blog: "Bài viết"})[e.from] || e.from);
+  const coldRows = prows.filter(r => r.views >= 5 && !r.carts).slice(0, 8);
+  const noImg = PR.filter(p => !p.img).length, contact = PR.filter(p => p.variants.some(v => v.price == null)).length, hidden = PR.filter(p => p.hidden).length;
+  const neverSeen = PR.filter(p => !p.hidden && !ps[p.id]).length;
+
+  $("#main").innerHTML = '<div class="bar"><h2>Báo cáo</h2><div class="seg" id="rDays">' + [[7,"7 ngày"],[30,"30 ngày"],[90,"90 ngày"]].map(d => '<button type="button" data-days="' + d[0] + '" aria-pressed="' + (d[0] === rDays) + '">' + d[1] + "</button>").join("") + '</div><button class="btn" type="button" data-act="csv-report">Tải CSV sản phẩm</button><button class="btn" type="button" data-act="reload-ev">Làm mới</button></div>' +
+    (B.mode === "demo" ? '<div class="note">Đây là <b>số liệu mẫu</b> để xem bố cục. Số thật xuất hiện khi website chạy trên Firebase và có khách truy cập.</div>' : "") +
+    '<div class="kpis">' +
+      kpi("Phiên truy cập", nf(sess), nf(visits.length) + " lượt vào web") +
+      kpi("Lượt xem sản phẩm", nf(views.length), nf(clicks.length) + " lượt click thẻ SP") +
+      kpi("Thêm vào giỏ", nf(carts.length), pct(cartSess, sess) + " phiên có thêm giỏ") +
+      kpi("Đơn gửi qua Zalo", nf(orders.length), "chuyển đổi " + pct(orderSess, sess)) +
+      kpi("Giá trị đơn (tạm tính)", revenue ? (revenue / 1e6).toLocaleString("vi-VN", {maximumFractionDigits: 1}) + " tr" : "0", orders.length ? "TB " + vnd(Math.round(revenue / orders.length / 1000) * 1000) + "/đơn" : "chưa có đơn") +
+      kpi("Bấm Zalo / Hotline", nf(by("zalo").length) + " / " + nf(by("call").length), nf(by("fb").length) + " lượt sang Fanpage") +
+    "</div>" +
+    '<div class="rgrid">' +
+      '<div class="rcard wide"><div class="bar" style="margin-bottom:6px"><h3 style="margin-right:auto">Diễn biến theo ngày</h3><div class="seg" id="rMetric">' + [["sessions","Phiên"],["views","Lượt xem SP"],["carts","Thêm giỏ"],["orders","Đơn Zalo"]].map(m => '<button type="button" data-metric="' + m[0] + '" aria-pressed="' + (m[0] === rMetric) + '">' + m[1] + "</button>").join("") + '</div></div><div class="chart" id="chart"></div></div>' +
+      '<div class="rcard wide"><h3>Hiệu quả từng sản phẩm</h3><p class="d">Xem → thêm giỏ. Sản phẩm xem nhiều mà tỉ lệ thêm giỏ thấp nên xem lại giá, ảnh hoặc mô tả.</p><div class="scroll"><table class="tbl"><thead><tr><th>#</th><th>Sản phẩm</th><th class="num">Lượt xem</th><th class="num">Click thẻ</th><th class="num">Thêm giỏ</th><th class="num">Tỉ lệ thêm giỏ</th><th class="num">Yêu thích</th></tr></thead><tbody>' +
+        (prows.slice(0, 15).map((r, i) => "<tr><td>" + (i + 1) + "</td><td>" + esc(pname(r.id)) + '</td><td class="num">' + nf(r.views) + '</td><td class="num">' + nf(r.clicks) + '</td><td class="num">' + nf(r.carts) + '</td><td class="num">' + pct(r.carts, r.views) + '</td><td class="num">' + nf(r.wish) + "</td></tr>").join("") || '<tr><td colspan="7" class="empty">Chưa có dữ liệu.</td></tr>') + "</tbody></table></div></div>" +
+      rcard("Thêm giỏ nhiều nhất", "Số chai được thêm vào giỏ.", hbars(prows.filter(r => r.carts).sort((a, b) => b.carts - a.carts).map(r => [r.id, r.carts]), {label: pname})) +
+      rcard("Xem nhiều nhưng chưa ai thêm giỏ", "≥ 5 lượt xem, 0 lượt thêm giỏ – cơ hội tối ưu.", hbars(coldRows.map(r => [r.id, r.views]), {label: pname})) +
+      rcard("Từ khoá tìm kiếm", "Khách đang tìm gì trên web.", hbars(qRows)) +
+      rcard("Tìm không ra kết quả", "Gợi ý sản phẩm nên nhập thêm hoặc đặt lại tên.", hbars(zero)) +
+      rcard("Quan tâm theo thương hiệu", "Lượt xem sản phẩm, gộp theo thương hiệu.", hbars(brandRows, {share: views.length})) +
+      rcard("Quan tâm theo danh mục", "Hộp quà Tết: " + nf(giftViews) + " lượt xem (" + pct(giftViews, views.length) + ").", hbars(catRows, {share: views.length})) +
+      rcard("Nguồn truy cập", "Khách đến từ đâu.", hbars(refRows, {share: visits.length})) +
+      rcard("Thiết bị & vị trí click", "", hbars(devRows, {share: visits.length}) + '<div style="height:14px"></div>' + hbars(fromRows, {share: clicks.length})) +
+      rcard("Sản phẩm được yêu thích", "Bấm trái tim.", hbars(prows.filter(r => r.wish).sort((a, b) => b.wish - a.wish).map(r => [r.id, r.wish]), {label: pname})) +
+      rcard("Chất lượng dữ liệu", "Việc cần làm trong danh mục.", '<div class="hb">' + [["Sản phẩm chưa có ảnh", noImg], ["Có phiên bản giá liên hệ", contact], ["Đang ẩn", hidden], ["Không ai xem trong kỳ", neverSeen]].map(r => '<span class="l">' + r[0] + '</span><span class="v">' + nf(r[1]) + "</span>").join("") + "</div>") +
+      '<div class="rcard wide"><h3>Báo cáo nên bổ sung tiếp</h3><p class="d">Gợi ý theo dữ liệu đang có – có thể làm thêm khi cần.</p><ul class="ideas">' +
+        ["Phễu chuyển đổi: vào web → xem SP → thêm giỏ → gửi đơn Zalo", "Doanh thu thực tế: đối chiếu đơn Zalo với đơn đã chốt trên shopvinhloi", "So sánh giá web với giá Kho hàng – cảnh báo lệch giá", "Sản phẩm sắp hết hàng nhưng vẫn được xem nhiều", "Hiệu quả slider & mega menu (click theo vị trí)", "Mùa vụ: Quà Tết, Trung thu – so sánh cùng kỳ", "Khách quay lại (cùng thiết bị) và giỏ hàng bỏ dở", "Bài viết blog dẫn tới xem sản phẩm nhiều nhất", "Hiệu quả từ Facebook / Zalo / Google theo chiến dịch (UTM)", "Giờ cao điểm trong ngày để trực Zalo"].map(x => "<li>" + x + "</li>").join("") + "</ul></div>" +
+    "</div>";
+  drawChart(days, daily);
+}
+const kpi = (l, v, s) => '<div class="kpi"><span>' + l + "</span><b>" + v + "</b><small>" + s + "</small></div>";
+const rcard = (h, d, body) => '<div class="rcard"><h3>' + h + "</h3>" + (d ? '<p class="d">' + d + "</p>" : '<div style="height:10px"></div>') + body + "</div>";
+function drawChart(days, daily){
+  const el = $("#chart"); if (!el) return;
+  const vals = days.map(d => rMetric === "sessions" ? daily[d].sessions.size : daily[d][rMetric]);
+  const W = 1000, H = 240, L = 40, R = 8, T = 12, Bm = 28, max = Math.max(1, ...vals);
+  const nice = (m => { const p = Math.pow(10, Math.floor(Math.log10(m))); const f = m / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; })(max);
+  const bw = (W - L - R) / days.length, y = v => T + (H - T - Bm) * (1 - v / nice);
+  let s = '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" role="img" aria-label="Biểu đồ theo ngày">';
+  for (let i = 0; i <= 4; i++) { const v = nice * i / 4, yy = y(v); s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="#EFEBE3"/><text x="' + (L - 6) + '" y="' + (yy + 4) + '" text-anchor="end" font-size="11" fill="#7C847F">' + nf(v) + "</text>"; }
+  const step = Math.ceil(days.length / 8);
+  vals.forEach((v, i) => {
+    const x = L + i * bw, h = (H - T - Bm) * v / nice, gap = Math.min(2, bw * 0.2);
+    s += '<rect x="' + (x + gap / 2) + '" y="' + (y(v)) + '" width="' + Math.max(1, bw - gap) + '" height="' + Math.max(0, h) + '" rx="' + Math.min(3, bw / 4) + '" fill="#1F6B57"/>';
+    s += '<rect x="' + x + '" y="' + T + '" width="' + bw + '" height="' + (H - T - Bm) + '" fill="transparent" data-i="' + i + '"/>';
+    if (i % step === 0) s += '<text x="' + (x + bw / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="#7C847F">' + days[i].slice(8) + "/" + days[i].slice(5, 7) + "</text>";
+  });
+  el.innerHTML = s + '</svg><div class="tip" hidden></div>';
+  const tip = el.querySelector(".tip"), lab = {sessions: "phiên", views: "lượt xem", carts: "lượt thêm giỏ", orders: "đơn"}[rMetric];
+  el.querySelector("svg").addEventListener("mousemove", e => {
+    const i = e.target.dataset && e.target.dataset.i; if (i == null) { tip.hidden = true; return; }
+    const r = el.getBoundingClientRect(), d = days[+i];
+    tip.hidden = false; tip.textContent = d.slice(8) + "/" + d.slice(5, 7) + ": " + nf(vals[+i]) + " " + lab;
+    tip.style.left = (e.clientX - r.left) + "px"; tip.style.top = (e.clientY - r.top) + "px";
+  });
+  el.querySelector("svg").addEventListener("mouseleave", () => tip.hidden = true);
+}
+
+/* ================= Cài đặt ================= */
+function renderSettings(){
+  const n = (window.VL_PRODUCTS || []).length;
+  $("#main").innerHTML = '<div class="bar"><h2>Cài đặt</h2></div><div class="rgrid">' +
+    '<div class="rcard"><h3>Kết nối</h3><p class="d">Chế độ: <b>' + (B.mode === "demo" ? "Xem thử (không lưu)" : "Firebase · " + esc(B.project)) + '</b><br>Đăng nhập: ' + esc(user.email) + "</p>" +
+      '<p class="d">Dữ liệu nằm trong dự án Firebase riêng của website: <code>web_meta/catalog</code> (cả danh mục trong 1 bản ghi), <code>web_images</code> (ảnh tải lên), <code>web_events</code> (thống kê).</p></div>' +
+    '<div class="rcard"><h3>Đồng bộ danh mục</h3><p class="d">Đưa ' + n + ' sản phẩm của bản website tĩnh lên Firestore. Sản phẩm đã có sẽ được <b>giữ nguyên</b>, chỉ thêm sản phẩm còn thiếu.</p><button class="btn gold" type="button" data-act="seed">Nhập sản phẩm còn thiếu</button>' +
+      '<p class="d" style="margin-top:12px">Tải bản sao lưu toàn bộ danh mục đang có trên Firestore (JSON).</p><button class="btn" type="button" data-act="backup">Tải bản sao lưu</button></div>' +
+    '<div class="rcard"><h3>Đồng bộ về GitHub</h3><p class="d">Tải file <code>products.js</code> từ dữ liệu hiện tại, chép đè vào <code>website/assets/products.js</code> ở thư mục nguồn, chạy <code>node tools/seo.js</code> và <code>python tools/deploy.py</code> rồi Commit + Push thư mục <code>D:\Ruouvinhloi.com\github</code>: bản dự phòng và các trang SEO tĩnh sẽ khớp với giá mới. Nên làm sau mỗi đợt sửa giá lớn.</p><button class="btn" type="button" data-act="export-js">Tải products.js</button></div>' +
+    '<div class="rcard wide"><h3>Thêm người quản trị</h3><p class="d">1. Firebase Console › Authentication › Users › <b>Add user</b> (email + mật khẩu).<br>2. Thêm email đó vào danh sách trong <code>isAdmin()</code> của file <code>firebase/firestore.rules</code>.<br>3. Chạy <code>firebase deploy --only firestore</code>. Tài khoản không có trong danh sách vẫn đăng nhập được nhưng không sửa được gì.</p></div></div>';
+}
+
+/* ================= Hành động chung ================= */
+document.addEventListener("click", async e => {
+  const t = e.target.closest("[data-act],[data-edit],[data-hide],[data-days],[data-metric],[data-vdel],[data-vimg],[data-gl],[data-gmain],[data-gdel]"); if (!t) return;
+  if (t.dataset.edit) return openEditor(t.dataset.edit);
+  if (t.dataset.hide) { const p = byId(t.dataset.hide); p.hidden = !p.hidden; p.updatedAt = new Date().toISOString(); try { await B.saveProduct(p); toast((p.hidden ? "Đã ẩn " : "Đã hiện ") + p.name); } catch(x) { p.hidden = !p.hidden; toast("Lỗi: " + errMsg(x)); } return render(); }
+  if (t.dataset.days) { rDays = +t.dataset.days; return renderReports(); }
+  if (t.dataset.metric) { rMetric = t.dataset.metric; return renderReports(); }
+  if (t.dataset.vdel) { readEditor(); ed.p.variants.splice(+t.dataset.vdel, 1); return drawEditor(); }
+  if (t.dataset.vimg) { readEditor(); imgTarget = +t.dataset.vimg; return $("#file").click(); }
+  if (t.dataset.gl) { readEditor(); const i = +t.dataset.gl, g = ed.p.gallery; if (i > 0) [g[i - 1], g[i]] = [g[i], g[i - 1]]; return drawEditor(); }
+  if (t.dataset.gmain) { readEditor(); ed.p.img = ed.p.gallery[+t.dataset.gmain]; delete ed.p.cut; return drawEditor(); }
+  if (t.dataset.gdel) { readEditor(); const u = ed.p.gallery.splice(+t.dataset.gdel, 1)[0]; if (u === ed.p.img) { ed.p.img = ed.p.gallery[0] || ""; delete ed.p.cut; } ed.p.variants.forEach(v => { if (v.img === u) delete v.img; }); return drawEditor(); }
+  const a = t.dataset.act;
+  if (a === "new") openEditor(null);
+  if (a === "close") closeEditor();
+  if (a === "save") saveEditor();
+  if (a === "vadd") { readEditor(); ed.p.variants.push({label: "", price: null, sku: ""}); drawEditor(); }
+  if (a === "del") {
+    if (!confirm("Xoá hẳn “" + ed.p.name + "” khỏi website? (Có thể chọn Ẩn thay vì xoá)")) return;
+    busy(true); try { await B.deleteProduct(ed.p.id); PR = PR.filter(x => x.id !== ed.p.id); toast("Đã xoá"); closeEditor(); render(); } catch(x) { toast("Lỗi: " + errMsg(x)); } busy(false);
+  }
+  if (a === "save-prices") savePrices();
+  if (a === "csv-prices") download("bang-gia-vinh-loi.csv", csv([["Mã","Sản phẩm","Phiên bản","SKU","Giá"]].concat([].concat(...PR.map(p => p.variants.map(v => [p.id, p.name, v.label, v.sku, v.price ?? ""]))))));
+  if (a === "seed") {
+    const have = new Set(PR.map(p => p.id)), add = (window.VL_PRODUCTS || []).map((p, i) => Object.assign(clone(p), {order: i, hidden: false, updatedAt: new Date().toISOString()})).filter(p => !have.has(p.id));
+    if (!add.length) return toast("Firestore đã có đủ sản phẩm");
+    if (!confirm("Nhập " + add.length + " sản phẩm lên Firestore?")) return;
+    busy(true); try { await B.saveMany(add); PR = PR.concat(add).sort(byOrder); toast("Đã nhập " + add.length + " sản phẩm"); render(); } catch(x) { console.error(x); toast("Lỗi: " + errMsg(x)); } busy(false);
+  }
+  if (a === "backup") { const b = document.createElement("a"); b.href = URL.createObjectURL(new Blob([JSON.stringify(PR, null, 1)], {type: "application/json"})); b.download = "web_products-" + dayKey(Date.now()) + ".json"; b.click(); }
+  if (a === "export-js") {
+    const live = PR.filter(p => !p.hidden).map(p => { const o = clone(p); delete o.hidden; delete o.updatedAt; return o; });
+    const b = document.createElement("a");
+    b.href = URL.createObjectURL(new Blob(["/* Xuất từ trang quản trị " + new Date().toISOString().slice(0, 10) + " – bản dự phòng khi không kết nối được Firebase */\nwindow.VL_PRODUCTS = " + JSON.stringify(live) + ";\n"], {type: "text/javascript"}));
+    b.download = "products.js"; b.click();
+    toast("Đã tải products.js (" + live.length + " sản phẩm)");
+  }
+  if (a === "reload-ev") { EV = null; renderReports(); }
+  if (a === "csv-report") {
+    const E = EV || []; const ps = {};
+    E.forEach(ev => { if (!ev.id) return; const r = ps[ev.id] || (ps[ev.id] = {view: 0, click: 0, cart: 0, wish: 0}); if (r[ev.t] != null) r[ev.t] += ev.t === "cart" ? (ev.qty || 1) : 1; });
+    download("bao-cao-san-pham-" + rDays + "-ngay.csv", csv([["Mã","Sản phẩm","Lượt xem","Click","Thêm giỏ","Yêu thích"]].concat(Object.entries(ps).sort((x, y) => y[1].view - x[1].view).map(([id, r]) => [id, pname(id), r.view, r.click, r.cart, r.wish]))));
+  }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && ed) closeEditor(); });
+$("#dlg").addEventListener("click", e => { if (e.target.id === "dlg") closeEditor(); });
+
+boot();
+</script>
+</body>
+</html>
