@@ -36,7 +36,7 @@ var CATS = {
   other: {slug:"sake-set-qua", name:"Sake & set quà", h1:"Sake & set quà", kw:"rượu sake, set quà",
     intro:["Sake Nhật Bản, đồ uống không cồn và các set quà đóng gói sẵn để biếu tặng.",
       "Sake có thể uống lạnh hoặc hâm ấm, hợp sashimi, hải sản và các món lẩu. Set quà tiện cho dịp lễ Tết, cảm ơn đối tác và người thân."]},
-  gift: {slug:"qua-tet", name:"Quà Tết 2026", h1:"Hộp quà rượu Tết", kw:"hộp quà rượu Tết",
+  gift: {slug:"qua-tet", name:"Quà Tết", h1:"Hộp quà rượu Tết", kw:"hộp quà rượu Tết",
     intro:["Hộp quà rượu ngoại để biếu Tết, tặng đối tác và cảm ơn khách hàng: Chivas, Johnnie Walker, Macallan, Glenfiddich, Ballantine's và nhiều thương hiệu khác. Giá hiển thị là giá của đúng phiên bản hộp quà.",
       "Chọn theo ngân sách bằng bộ lọc khoảng giá. Đặt số lượng lớn hoặc cần xuất hoá đơn VAT, hãy để lại ghi chú khi đặt hàng để Vĩnh Lợi gọi lại báo giá."]},
   rare: {slug:"ruou-quy-hiem", name:"Old & Rare", h1:"Rượu quý hiếm – Old & Rare", kw:"rượu quý hiếm, rượu sưu tầm",
@@ -84,6 +84,17 @@ function giftView(p){
   if (GIFT_RE.test(p.name)) return p;
   var v = giftVariant(p);
   return v ? Object.assign({}, p, {img: v.img || p.img, _v: v}) : p;
+}
+/* ảnh nhỏ do tools/thumbs.py tạo: k = "t" (thẻ, rộng 480) hoặc "m" (trang sản phẩm, rộng 800); ảnh tải lên từ quản trị giữ nguyên */
+function thumb(u, k){
+  u = String(u || "");
+  if (/^images\/[^\/]+\.jpg$/.test(u)) return u.replace("images/", "images/" + (k || "t") + "/").replace(/jpg$/, "webp");
+  return u.replace(/^images\/cut\/([^\/]+\.webp)$/, "images/cut/s/$1");
+}
+/* bài viết có nhắc tới sản phẩm (hoặc bản chai thường của hộp quà) */
+function postsOf(p){
+  var ids = [p.id].concat(p.base || []);
+  return POSTS.filter(function(a){ return ids.some(function(i){ return (a.related || []).indexOf(i) >= 0 || a.body.indexOf("[[" + i + "]]") >= 0; }); }).slice(0, 4);
 }
 function regionOf(p){ return p.sub === "Single Malt" ? (REGION_OF[p.brand] || (p.id === "ballantines-glenburgie-15" ? "speyside" : "")) : ""; }
 function money(n){
@@ -242,12 +253,16 @@ function productCrumbs(p){
   c.push([p.name, productUrl(p.id)]);
   return c;
 }
+/* Google cắt tiêu đề dài: lấy mẫu đầu tiên vừa khoảng 65 ký tự */
+function fitTitle(L){ return L.filter(function(t){ return t.length <= 65; })[0] || L[L.length - 1]; }
 function productMeta(p){
   var pr = p.variants[0].price, u = productUrl(p.id), seller = {"@type":"Organization", name:STORE}, offers = p.variants.filter(function(v){ return v.price != null; });
   var prices = offers.map(function(v){ return v.price; });
   var pics = (p.gallery && p.gallery.length ? p.gallery : [p.img]).filter(function(x){ return x && x.indexOf("fs:") !== 0; }).map(abs);
-  return {title:p.name + " chính hãng" + (pr != null ? " – giá " + vnd(pr) : "") + " | " + STORE, url:u, type:"product",
-    image: p.img && p.img.indexOf("fs:") !== 0 ? p.img : "", desc:clip(p.name + (pr != null ? " giá " + vnd(pr) : "") + ". " + p.desc, 158),
+  var gia = pr != null ? " – giá " + vnd(pr) : "", d = p.name + (pr != null ? " giá " + vnd(pr) : "") + ". " + p.desc;
+  if (d.length < 115) d += " Hàng nhập khẩu chính ngạch, giao tận nơi.";
+  return {title:fitTitle([p.name + " chính hãng" + gia + " | " + STORE, p.name + " chính hãng" + gia, p.name + gia]), url:u, type:"product",
+    image: p.img && p.img.indexOf("fs:") !== 0 ? p.img : "", desc:clip(d, 158),
     ld:{"@context":"https://schema.org", "@graph":[
       {"@type":"Product", name:p.name, sku:p.id, description:p.desc, image:pics.length ? pics : undefined, brand:p.brand ? {"@type":"Brand", name:p.brand} : undefined, category:p.sub, url:abs(u),
         offers: !offers.length ? undefined : offers.length === 1
@@ -257,7 +272,7 @@ function productMeta(p){
 }
 function postMeta(a){
   var c = byId[a.cover], u = postUrl(a.id), im = c && c.img && c.img.indexOf("fs:") !== 0 ? c.img : "";
-  return {title:a.title + " | " + STORE, url:u, desc:clip(a.excerpt, 158), image:im, type:"article",
+  return {title:fitTitle([a.title + " | " + STORE, a.title]), url:u, desc:clip(a.excerpt, 158), image:im, type:"article",
     ld:{"@context":"https://schema.org", "@graph":[
       {"@type":"BlogPosting", headline:a.title, description:a.excerpt, datePublished:a.date, dateModified:a.date, image:abs(im || "assets/og-cover.jpg"), mainEntityOfPage:abs(u),
         author:{"@type":"Organization", name:STORE}, publisher:{"@type":"Organization", name:STORE, logo:{"@type":"ImageObject", url:abs("assets/logo-emblem-navy.png")}}},
@@ -268,7 +283,7 @@ function catalogMeta(st){
   var kw = st.brand || st.region || st.sub ? t : st.cat === "all" && (st.min || st.max != null) ? t : (CATS[st.cat] || CATS.all).kw;
   var lead = introOf(st)[0] || "";
   return {title:(st.q || st.cat === "wish" ? t : t + (t.length < 34 ? " chính hãng, giá tốt" : " chính hãng")) + " | " + STORE, url:page, type:"website",
-    desc:clip(st.q || st.cat === "wish" ? t + " tại " + STORE + "." : "Bảng giá " + kw.charAt(0).toLowerCase() + kw.slice(1) + " tại " + STORE + ": " + L.length + " sản phẩm" + from + ". " + lead, 158),
+    desc:clip(st.q || st.cat === "wish" ? t + " tại " + STORE + "." : "Bảng giá " + kw.replace(/^(Rượu|Vang|Set|Whisky) /, function(m){ return m.toLowerCase(); }) + " tại " + STORE + ": " + L.length + " sản phẩm" + from + ". " + lead, 158),
     noindex: !!st.q || st.cat === "wish",
     ld: st.q || st.cat === "wish" ? null : {"@context":"https://schema.org", "@graph":[
       {"@type":"CollectionPage", name:t, url:abs(page), isPartOf:{"@type":"WebSite", name:STORE, url:SITE},
@@ -276,7 +291,7 @@ function catalogMeta(st){
       crumbLd([["Trang chủ", ""], [t, page]])]}};
 }
 var HOME = {title:"Rượu Vĩnh Lợi – Whisky, Cognac, Vang nhập khẩu chính hãng", url:"", type:"website", image:"", ld:null,
-  desc:"Rượu Vĩnh Lợi – rượu ngoại nhập khẩu chính ngạch từ 1990: whisky Macallan, Chivas, Johnnie Walker, Hibiki, cognac Hennessy, vang Pháp, Ý, Chile và hộp quà Tết. Giá niêm yết rõ ràng, giao tận nơi."};
+  desc:"Rượu ngoại nhập khẩu chính ngạch từ 1990: whisky Macallan, Chivas, Hibiki, cognac Hennessy, vang Pháp, Ý, Chile và hộp quà Tết. Giá niêm yết, giao tận nơi."};
 function blogMeta(){
   return {title:"Tin tức & kiến thức về rượu | " + STORE, url:"tin-tuc/", type:"website", image:"",
     desc:"Kiến thức whisky, cognac, rượu vang: cách đọc nhãn, phân biệt dòng rượu, thưởng thức và chọn quà biếu Tết.",
@@ -307,6 +322,6 @@ function landings(){
 
 window.VL_ROUTES = {SITE:SITE, CATS:CATS, PRICES:PRICES, REGIONS:REGIONS, GIFT_RE:GIFT_RE, use:use, blank:blank, url:url, parse:parse, filter:filter, meta:meta, landings:landings,
   productUrl:productUrl, postUrl:postUrl, productCrumbs:productCrumbs, titleOf:titleOf, introOf:introOf, priceName:priceName, money:money, shown:shown,
-  fold:fold, slug:slug, abs:abs, vnd:vnd, clip:clip, price:price, isGift:isGift, giftVariant:giftVariant, giftView:giftView, regionOf:regionOf,
+  fold:fold, slug:slug, abs:abs, thumb:thumb, postsOf:postsOf, vnd:vnd, clip:clip, price:price, isGift:isGift, giftVariant:giftVariant, giftView:giftView, regionOf:regionOf,
   brandCount:function(b){ return brandInfo[b] ? brandInfo[b].n : 0; }};
 })();
