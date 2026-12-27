@@ -67,6 +67,7 @@ a{color:inherit}
 .search input{background:transparent;border:0;outline:0;color:#fff;padding:8px 6px;width:100%;min-width:0;font-size:16px;-webkit-appearance:none;appearance:none}
 .search input::-webkit-search-cancel-button{display:none}
 .search input::placeholder{color:#9DB3A8}
+.search input:placeholder-shown+.sx{display:none}
 .search>button{flex:none;border:0;background:transparent;color:#C7D3CC;cursor:pointer;display:grid;place-items:center;padding:6px;min-width:32px;min-height:32px}
 /* gợi ý tìm kiếm */
 .sg{position:absolute;top:calc(100% + 8px);right:0;width:min(420px,92vw);max-height:min(560px,70vh);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.28);z-index:65;padding:8px 0}
@@ -532,7 +533,7 @@ footer .copy{border-top:1px solid rgba(255,255,255,.1);text-align:center;padding
   <div class="wrap hdr-in">
     <a class="logo" href="./" aria-label="Rượu Vĩnh Lợi – trang chủ"><img src="assets/logo-horizontal.webp" alt="Rượu Vĩnh Lợi" width="1452" height="600"></a>
     <div class="tools">
-      <form class="search" id="searchForm" role="search"><label class="vh" for="q">Tìm rượu</label><input id="q" type="search" enterkeyhint="search" placeholder="Tìm tên rượu, giá…" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="sg1"><button type="submit" aria-label="Tìm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>
+      <form class="search" id="searchForm" role="search"><label class="vh" for="q">Tìm rượu</label><input id="q" type="search" enterkeyhint="search" placeholder="Tìm tên rượu, giá…" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="sg1"><button class="sx" type="button" aria-label="Xoá từ khoá"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="submit" aria-label="Tìm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>
       <button class="pill-zalo hot" type="button" data-hotline><span class="z"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span class="t">Hotline</span></button>
       <button class="pill-zalo" type="button" data-zalo><span class="z">Zalo</span><span class="t">Liên hệ Zalo</span></button>
       <a class="icon-btn" href="https://www.facebook.com/ruouVinhLoi" target="_blank" rel="noopener" aria-label="Fanpage Facebook Rượu Vĩnh Lợi" title="Fanpage Facebook"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></svg></a>
@@ -540,7 +541,7 @@ footer .copy{border-top:1px solid rgba(255,255,255,.1);text-align:center;padding
       <button class="icon-btn" type="button" id="cartBtn" aria-label="Giỏ hàng"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5.2 3l.6 3H21l-2.4 8.4a2 2 0 0 1-1.9 1.6H8.4a2 2 0 0 1-2-1.6L4.4 4.8H2V3h3.2z"/></svg><span class="n" id="cartN" hidden>0</span></button>
       <button class="icon-btn burger" type="button" id="burger" aria-label="Mở menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
-    <div class="msearch"><form class="search" id="searchForm2" role="search"><label class="vh" for="q2">Tìm rượu</label><input id="q2" type="search" enterkeyhint="search" placeholder="Tìm tên rượu, khoảng giá…" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="sg2"><button type="submit" aria-label="Tìm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form></div>
+    <div class="msearch"><form class="search" id="searchForm2" role="search"><label class="vh" for="q2">Tìm rượu</label><input id="q2" type="search" enterkeyhint="search" placeholder="Tìm tên rượu, khoảng giá…" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="sg2"><button class="sx" type="button" aria-label="Xoá từ khoá"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="submit" aria-label="Tìm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form></div>
     <nav class="mainnav" id="mainnav" aria-label="Danh mục"></nav>
   </div>
 </header>
@@ -1263,6 +1264,9 @@ function doSearch(e, inp){
   inp.addEventListener("focus", function(){ openSg(inp); });
   inp.addEventListener("click", function(){ if (!sgInp) openSg(inp); });
   inp.addEventListener("input", function(){ openSg(inp); });
+  var sx = $(f[0]).querySelector(".sx");
+  sx.addEventListener("mousedown", function(e){ e.preventDefault(); }); /* giữ con trỏ và bàn phím điện thoại */
+  sx.addEventListener("click", function(){ inp.value = ""; inp.focus(); openSg(inp); });
   inp.addEventListener("keydown", function(e){
     if (e.key === "Escape" && sgInp) { e.stopPropagation(); closeSg(); return; }
     if ((e.key !== "ArrowDown" && e.key !== "ArrowUp") || e.isComposing) return;
