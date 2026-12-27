@@ -862,7 +862,7 @@ function renderSettings(){
   $("#main").innerHTML = '<div class="bar"><h2>Cài đặt</h2></div><div class="rgrid">' +
     '<div class="rcard"><h3>Kết nối</h3><p class="d">Chế độ: <b>' + (B.mode === "demo" ? "Xem thử (không lưu)" : "Firebase · " + esc(B.project)) + '</b><br>Đăng nhập: ' + esc(user.email) + "</p>" +
       '<p class="d">Dữ liệu nằm trong dự án Firebase riêng của website: <code>web_meta/catalog</code> (cả danh mục trong 1 bản ghi), <code>web_images</code> (ảnh tải lên), <code>web_events</code> (thống kê), <code>web_orders</code> (đơn hàng).</p></div>' +
-    '<div class="rcard"><h3>Báo đơn mới về email / Telegram</h3><p class="d">Nhận thông báo trên điện thoại kể cả khi không mở trang này. Cách tạo địa chỉ (khoảng 5 bước, miễn phí): xem đầu file <code>firebase/thong-bao-don-hang.gs</code>.</p><label>Địa chỉ Google Apps Script<input type="text" id="nUrl" placeholder="https://script.google.com/macros/s/…/exec"></label><div style="display:flex;gap:8px;margin-top:10px"><button class="btn gold" type="button" data-act="save-notify">Lưu</button><button class="btn" type="button" data-act="test-notify">Gửi thử</button></div></div>' +
+    '<div class="rcard"><h3>Báo đơn mới về email / Telegram</h3><p class="d">Nhận thông báo trên điện thoại kể cả khi không mở trang này. Cách tạo địa chỉ (khoảng 5 bước, miễn phí): xem đầu file <code>firebase/thong-bao-don-hang.gs</code>.</p><label>Địa chỉ Google Apps Script<input type="text" id="nUrl" placeholder="https://script.google.com/macros/s/…/exec"></label><div style="display:flex;gap:8px;margin-top:10px"><button class="btn gold" type="button" data-act="save-notify">Lưu</button><button class="btn" type="button" data-act="test-notify">Gửi thử</button></div><div id="nTest" role="status"></div></div>' +
     '<div class="rcard"><h3>Đồng bộ danh mục</h3><p class="d">Đưa ' + n + ' sản phẩm của bản website tĩnh lên Firestore. Sản phẩm đã có sẽ được <b>giữ nguyên</b>, chỉ thêm sản phẩm còn thiếu.</p><button class="btn gold" type="button" data-act="seed">Nhập sản phẩm còn thiếu</button>' +
       '<p class="d" style="margin-top:12px">Tải bản sao lưu toàn bộ danh mục đang có trên Firestore (JSON).</p><button class="btn" type="button" data-act="backup">Tải bản sao lưu</button></div>' +
     '<div class="rcard"><h3>Đồng bộ về GitHub</h3><p class="d">Tải file <code>products.js</code> từ dữ liệu hiện tại, chép đè vào <code>website/assets/products.js</code> ở thư mục nguồn, chạy <code>node tools/seo.js</code> và <code>python tools/deploy.py</code> rồi Commit + Push thư mục <code>D:\Ruouvinhloi.com\github</code>: bản dự phòng và các trang SEO tĩnh sẽ khớp với giá mới. Nên làm sau mỗi đợt sửa giá lớn.</p><button class="btn" type="button" data-act="export-js">Tải products.js</button></div>' +
@@ -895,7 +895,16 @@ document.addEventListener("click", async e => {
   }
   if (a === "test-notify") {
     const u = $("#nUrl").value.trim(); if (!u) return toast("Chưa có địa chỉ");
-    try { await fetch(u, {method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify({code: "THU-NGHIEM", name: "Đơn thử từ trang quản trị", phone: "0900000000", addr: "", note: "Nhận được tin này là đã kết nối xong", items: [{name: "Sản phẩm thử", label: "", price: 100000, qty: 1}], total: 100000, n: 1})}); toast("Đã gửi. Kiểm tra hộp thư (cả mục Spam) sau ít giây"); } catch(x) { toast("Không gửi được: " + (x.message || x)); } return;
+    const box = $("#nTest"), say = (h, good) => { if (box) box.innerHTML = '<div class="note' + (good ? " info" : "") + '" style="margin:12px 0 0">' + h + "</div>"; };
+    say("Đang gửi thử…", true); t.disabled = true;
+    try { const r = await fetch(u, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify({code: "THU-NGHIEM", name: "Đơn thử từ trang quản trị", phone: "0900000000", addr: "", note: "Nhận được tin này là đã kết nối xong", items: [{name: "Sản phẩm thử", label: "", price: 100000, qty: 1}], total: 100000, n: 1})}), txt = await r.text();
+      let k = null; try { k = JSON.parse(txt); } catch(x) {}
+      if (k && k.email) { const good = s => /^ok/.test(s || ""), line = (n, s) => "<b>" + n + ":</b> " + (good(s) ? "đã gửi" + (s.length > 4 ? " tới " + esc(s.slice(4)) : "") : esc(s || "không rõ"));
+        say(line("Email", k.email) + "<br>" + line("Telegram", k.telegram) + (good(k.email) ? "<br>Không thấy email? Xem mục Spam và đúng tài khoản Gmail ghi ở trên." : ""), good(k.email) && good(k.telegram)); }
+      else if (txt.trim() === "ok") say("Script đã nhận tin nhưng không cho biết kết quả: đang chạy <b>bản cũ</b> (hoặc đã quá 30 tin trong giờ này). Dán lại file <code>thong-bao-don-hang.gs</code> mới, rồi Deploy › Manage deployments › bút chì › New version › Deploy.");
+      else say("Địa chỉ này không trả lời đúng. Kiểm tra lại địa chỉ kết thúc bằng <code>/exec</code>.");
+    } catch(x) { say("Không gọi được script. Khi triển khai, mục “Ai có quyền truy cập” phải chọn <b>Bất kỳ ai</b> (Anyone)."); }
+    t.disabled = false; return;
   }
   if (a === "close") closeEditor();
   if (a === "save") saveEditor();
