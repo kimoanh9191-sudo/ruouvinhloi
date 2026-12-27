@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<base href="../">
 <meta charset="utf-8">
+<base href="../">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Johnnie Walker Gold Label Reserve 1L chính hãng – giá 1.544.000₫ | Rượu Vĩnh Lợi</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="Johnnie Walker Gold Label Reserve 1L chính hãng – giá 1.544.000₫ | Rượu Vĩnh Lợi">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ruouvinhloi.com/images/jw-gold-1l.jpg">
-<script type="application/ld+json" id="ldPage">{"@context":"https://schema.org","@graph":[{"@type":"Product","name":"Johnnie Walker Gold Label Reserve 1L","sku":"jw-gold-1l","description":"Gold Label Reserve chai 1 lít, vị mật ong, vani và trái cây. Hàng nhập khẩu chính ngạch, có tem phụ – thích hợp thưởng thức và biếu tặng.","image":["https://ruouvinhloi.com/images/jw-gold-1l.jpg"],"brand":{"@type":"Brand","name":"Johnnie Walker"},"category":"Blended Scotch","offers":{"@type":"Offer","priceCurrency":"VND","price":1544000,"availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","url":"https://ruouvinhloi.com/sp/jw-gold-1l.html"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://ruouvinhloi.com/"},{"@type":"ListItem","position":2,"name":"Rượu Whisky","item":"https://ruouvinhloi.com/"},{"@type":"ListItem","position":3,"name":"Johnnie Walker Gold Label Reserve 1L","item":"https://ruouvinhloi.com/sp/jw-gold-1l.html"}]}]}</script>
+<script type="application/ld+json" id="ldPage">{"@context":"https://schema.org","@graph":[{"@type":"Product","name":"Johnnie Walker Gold Label Reserve 1L","sku":"jw-gold-1l","description":"Gold Label Reserve chai 1 lít, vị mật ong, vani và trái cây. Hàng nhập khẩu chính ngạch, có tem phụ – thích hợp thưởng thức và biếu tặng.","image":["https://ruouvinhloi.com/images/jw-gold-1l.jpg"],"brand":{"@type":"Brand","name":"Johnnie Walker"},"category":"Blended Scotch","url":"https://ruouvinhloi.com/sp/jw-gold-1l.html","offers":{"@type":"Offer","priceCurrency":"VND","price":1544000,"availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","url":"https://ruouvinhloi.com/sp/jw-gold-1l.html","seller":{"@type":"Organization","name":"Rượu Vĩnh Lợi"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://ruouvinhloi.com/"},{"@type":"ListItem","position":2,"name":"Rượu Whisky","item":"https://ruouvinhloi.com/danh-muc/ruou-whisky.html"},{"@type":"ListItem","position":3,"name":"Johnnie Walker","item":"https://ruouvinhloi.com/thuong-hieu/johnnie-walker.html"},{"@type":"ListItem","position":4,"name":"Johnnie Walker Gold Label Reserve 1L","item":"https://ruouvinhloi.com/sp/jw-gold-1l.html"}]}]}</script>
 <!--SEO:END-->
 <meta name="theme-color" content="#0E2B23">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Cormorant+Garamond:wght@600;700&display=swap">
 <style>
-/* Layout: header xanh than 2 tầng + dải đồng; trang chủ xen kẽ khối nền cát sáng và khối tối; danh mục, chi tiết, blog là các "trang" theo hash. Một theme cố định. */
+/* Layout: header xanh than 2 tầng + dải đồng; trang chủ xen kẽ khối nền cát sáng và khối tối; mỗi danh mục, sản phẩm, bài viết có địa chỉ thật (assets/routes.js), chuyển trang bằng History API. Một theme cố định. */
 :root{
   color-scheme:light;
   --navy:#0E2B23; --navy-2:#153A2F; --navy-3:#1F4D3E;
@@ -61,10 +61,25 @@ a{color:inherit}
 .logo{grid-row:span 2;display:block}
 .logo img{height:64px;width:auto}
 .tools{display:flex;justify-content:flex-end;align-items:center;gap:10px}
-.search{display:flex;align-items:center;background:rgba(255,255,255,.09);border-radius:999px;padding:0 6px 0 14px;width:min(280px,40vw)}
-.search input{background:transparent;border:0;outline:0;color:#fff;padding:8px 6px;width:100%;font-size:.9rem}
+.search{position:relative;display:flex;align-items:center;background:rgba(255,255,255,.09);border-radius:999px;padding:0 6px 0 14px;width:min(280px,40vw)}
+.search input{background:transparent;border:0;outline:0;color:#fff;padding:8px 6px;width:100%;min-width:0;font-size:16px;-webkit-appearance:none;appearance:none}
+.search input::-webkit-search-cancel-button{display:none}
 .search input::placeholder{color:#9DB3A8}
-.search button{border:0;background:transparent;color:#C7D3CC;cursor:pointer;display:grid;place-items:center;padding:6px}
+.search>button{flex:none;border:0;background:transparent;color:#C7D3CC;cursor:pointer;display:grid;place-items:center;padding:6px;min-width:32px;min-height:32px}
+/* gợi ý tìm kiếm */
+.sg{position:absolute;top:calc(100% + 8px);right:0;width:min(420px,92vw);max-height:min(560px,70vh);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.28);z-index:65;padding:8px 0}
+.sg-h{padding:8px 16px 4px;font:600 .78rem var(--f-cond);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sg-chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 16px 8px}
+.sg-chips a{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.88rem;text-decoration:none;background:#FAF8F4}
+.sg-row{display:flex;align-items:center;gap:12px;padding:8px 16px;text-decoration:none;min-height:44px}
+.sg-row img{width:38px;height:48px;object-fit:cover;border-radius:6px;flex:none;background:#F7F4EE}
+.sg-row svg{flex:none;color:var(--muted)}
+.sg-row span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sg-row b{font:600 1rem var(--f-cond);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sg-row small{color:var(--muted);white-space:nowrap}
+.sg-row.all{border-top:1px solid var(--line);margin-top:4px;font-weight:600;color:var(--orange-2)}
+.sg a:hover,.sg a.on{background:#F6EFE0}
+.sg-none{padding:10px 16px;color:var(--muted);font-size:.9rem}
 .pill-zalo{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.09);border:0;color:#fff;border-radius:999px;padding:8px 14px;font:600 .9rem var(--f-cond);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
 .pill-zalo .z{width:20px;height:20px;border-radius:6px;background:#0068FF;color:#fff;display:grid;place-items:center;font:700 .62rem var(--f-body)}
 .pill-zalo.hot .z{background:var(--wine,#7B2232);border-radius:50%}
@@ -91,13 +106,13 @@ a{color:inherit}
 .mg-col h4,.mg-head{display:block;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--red);font:600 1.2rem var(--f-cond);text-transform:uppercase;letter-spacing:.02em;color:var(--red);text-decoration:none}
 .mg-col a,.mg-col button{display:block;background:none;border:0;padding:3px 0;text-align:left;cursor:pointer;font:600 .98rem var(--f-cond);text-transform:uppercase;letter-spacing:.02em;color:var(--ink);text-decoration:none}
 .mg-col a:hover,.mg-col button:hover{color:var(--orange-2)}
-.mg-col button.mg-head{font:600 1.2rem var(--f-cond);color:var(--red);padding:0 0 8px;border-bottom:1px solid var(--red)}
-.mg-col button.sm{font:500 .86rem var(--f-cond);color:#55545A;padding:3px 0 3px 8px}
+.mg-col .mg-head{font:600 1.2rem var(--f-cond);color:var(--red);padding:0 0 8px;border-bottom:1px solid var(--red)}
+.mg-col .sm{font:500 .86rem var(--f-cond);color:#55545A;padding:3px 0 3px 8px}
 .mg-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 26px}
 .mg-cols>div{margin-bottom:8px}
 .mg-gifts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 34px}
-.mg-gifts button.mg-head{width:100%;background:none;border-left:0;border-right:0;border-top:0;cursor:pointer;text-align:left;margin:0 0 14px}
-.mg-gifts button.mg-head:hover{color:var(--orange-2)}
+.mg-gifts .mg-head{width:100%;background:none;border-left:0;border-right:0;border-top:0;cursor:pointer;text-align:left;margin:0 0 14px}
+.mg-gifts .mg-head:hover{color:var(--orange-2)}
 .burger{display:none}
 @media (max-width:900px){
   .hdr-in{grid-template-columns:auto 1fr auto;padding-block:8px}
@@ -117,7 +132,10 @@ a{color:inherit}
   .mg-grid,.mg-cols,.mg-gifts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
   .mg-col.s3,.mg-col.s2{grid-column:1/-1}
   .mg-col a,.mg-col button{overflow-wrap:anywhere}
-  .msearch{display:flex!important}
+  .msearch{display:block!important}
+  .msearch .sg{left:0;right:0;width:auto}
+  .msearch .search>button{min-width:42px;min-height:42px}
+  .fields input,.fields textarea,.fsel,.pr-form input{font-size:16px!important}
 }
 @media (max-width:560px){
   .tools .pill-zalo{display:none} /* đã có nút nổi Hotline + Zalo ở góc phải */
@@ -251,7 +269,7 @@ a{color:inherit}
 .bs-row{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/3);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
 .bs-row::-webkit-scrollbar{display:none}
 @media (max-width:760px){.bs-row{grid-auto-columns:72%}}
-.bs{scroll-snap-align:start;display:grid;justify-items:center;text-align:center;gap:8px;cursor:pointer;border:0;background:transparent;color:inherit;padding:0}
+.bs{text-decoration:none;scroll-snap-align:start;display:grid;justify-items:center;text-align:center;gap:8px;cursor:pointer;border:0;background:transparent;color:inherit;padding:0}
 .bs .pic{height:330px;display:grid;place-items:end center;width:100%;background:radial-gradient(50% 40% at 50% 70%,rgba(240,207,115,.18),transparent 70%)}
 .bs .pic img{max-height:310px;width:auto;filter:drop-shadow(0 18px 22px rgba(0,0,0,.5));-webkit-box-reflect:below 2px linear-gradient(transparent 80%,rgba(255,255,255,.15))}
 .bs h3{margin:18px 0 0;font:600 1.15rem/1.2 var(--f-cond);text-transform:uppercase;letter-spacing:.03em}
@@ -260,7 +278,7 @@ a{color:inherit}
 .bs-nav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer;font-size:1.3rem}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px}
 @media (max-width:760px){.tiles{grid-template-columns:1fr}}
-.tile{position:relative;overflow:hidden;min-height:330px;border:0;padding:28px 24px;text-align:left;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.tile{text-decoration:none;position:relative;overflow:hidden;min-height:330px;border:0;padding:28px 24px;text-align:left;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .tile h3{margin:0;position:relative;z-index:2;font:700 clamp(1.9rem,3vw,2.5rem)/.95 var(--f-cond);text-transform:uppercase}
 .tile h3 em{font-style:normal;color:var(--gold)}
 .tile .btn{position:relative;z-index:2;padding:8px 18px;font-size:.82rem}
@@ -284,7 +302,7 @@ a{color:inherit}
 .bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 @media (max-width:900px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.bgrid{grid-template-columns:1fr}}
-.bcover{position:relative;display:block;width:100%;border:0;padding:6px;background:var(--navy-2);border-radius:16px;overflow:hidden;cursor:pointer}
+.bcover{text-decoration:none;position:relative;display:block;width:100%;border:0;padding:6px;background:var(--navy-2);border-radius:16px;overflow:hidden;cursor:pointer}
 .bcover .art{position:relative;aspect-ratio:16/9;border-radius:12px 12px 0 0;overflow:hidden;background:radial-gradient(70% 90% at 50% 40%,#3E6B5A 0%,#1F4D3E 55%,#153A2F 100%)}
 .bcover .art::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,226,150,.6) 1px,transparent 1.5px);background-size:30px 30px;opacity:.15}
 .bcover .art img{position:absolute;left:50%;bottom:-2%;height:96%;width:auto;transform:translateX(-50%);filter:drop-shadow(0 10px 16px rgba(0,0,0,.5))}
@@ -309,6 +327,25 @@ a{color:inherit}
 .fbtn[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .count-line{margin:18px 0 12px;color:var(--muted);font-size:.9rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .clear{border:0;background:var(--orange);color:#fff;border-radius:999px;padding:3px 10px;font-size:.78rem;cursor:pointer}
+/* khoảng giá */
+.pr-band{background:#fff;border-bottom:1px solid var(--line);padding-block:20px}
+.pr-band h2{margin:0 0 12px;font:700 1.25rem var(--f-cond);text-transform:uppercase;letter-spacing:.03em;color:var(--red)}
+.pr-row{display:flex;flex-wrap:wrap;gap:8px}
+.pr-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:.92rem;font-weight:500;text-decoration:none;white-space:nowrap;cursor:pointer}
+.pr-chip small{color:var(--muted);font-weight:400}
+.pr-chip:hover{border-color:var(--orange)}
+.pr-chip[aria-current="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.pr-chip[aria-current="true"] small{color:#C7D3CC}
+.pr-chip.off{opacity:.45}
+.pr-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:.9rem;color:var(--muted)}
+.pr-form input{width:130px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink)}
+.pr-form .btn{padding:8px 16px;font-size:.85rem}
+@media (max-width:680px){.pr-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.pr-row::-webkit-scrollbar{display:none}.pr-form>span:first-child{flex-basis:100%;margin-bottom:-4px}.pr-form input{flex:1 1 90px;width:auto;min-width:0}.frow .fsel{flex:1 1 40%;min-width:0;text-overflow:ellipsis}}
+.cat-intro{margin-top:26px}
+.cat-intro p{margin:0 0 10px;max-width:80ch;line-height:1.75}
+.cat-intro p:last-child{margin:0}
+.links-row{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.92rem;margin-top:14px}
+.links-row a{color:var(--orange-2)}
 .empty{padding:50px 16px;text-align:center;color:var(--muted);background:#fff;border-radius:var(--r)}
 
 /* ===== Product page ===== */
@@ -376,14 +413,14 @@ a{color:inherit}
 .blist-title{font:400 1.8rem var(--f-cond);text-transform:uppercase;letter-spacing:.04em;margin:8px 0 20px}
 .feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
 @media (max-width:860px){.feat{grid-template-columns:1fr}}
-.feat-card{position:relative;border:0;padding:0;border-radius:12px;overflow:hidden;cursor:pointer;background:var(--navy-2);text-align:left;color:#fff;min-height:340px}
+.feat-card{display:block;text-decoration:none;position:relative;border:0;padding:0;border-radius:12px;overflow:hidden;cursor:pointer;background:var(--navy-2);text-align:left;color:#fff;min-height:340px}
 .feat-card .bcover{position:absolute;inset:0;border-radius:0;padding:0}
 .feat-card .bcover .art{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
 .feat-card .bcover .band{display:none}
 .feat-card .ov{position:absolute;inset:auto 0 0;padding:70px 20px 20px;background:linear-gradient(180deg,transparent,rgba(2,6,15,.88))}
 .feat-card h3{margin:0 0 6px;font:600 1.5rem/1.2 var(--f-cond)}
 .latest h3.lt{margin:0 0 14px;font:600 1.4rem var(--f-serif);text-transform:uppercase;color:var(--red);letter-spacing:.04em}
-.li{display:grid;grid-template-columns:140px minmax(0,1fr);gap:14px;margin-bottom:16px;cursor:pointer;border:0;background:none;padding:0;text-align:left}
+.li{text-decoration:none;color:inherit;display:grid;grid-template-columns:140px minmax(0,1fr);gap:14px;margin-bottom:16px;cursor:pointer;border:0;background:none;padding:0;text-align:left}
 .li .bcover{padding:3px;border-radius:8px}
 .li .bcover .art{border-radius:6px}
 .li .bcover .band{display:none}
@@ -448,6 +485,20 @@ footer .copy{border-top:1px solid rgba(255,255,255,.1);text-align:center;padding
 .fields{display:grid;gap:8px;padding:16px 18px}
 .fields label{display:grid;gap:4px;font-size:.8rem;color:var(--muted)}
 .fields input,.fields textarea{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#FAF8F6}
+.fields .req{color:var(--red)}
+.fields .bad{border-color:#B3261E;background:#FDF3F2}
+.fields .er{color:#B3261E;font-size:.8rem}
+.fields .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lk2{border:0;background:none;color:var(--orange-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:.88rem;padding:4px;justify-self:center}
+.df .btn{padding:13px 22px;font-size:1rem}
+.df .btn[disabled]{opacity:.6;cursor:default}
+.done{padding:26px 20px;display:grid;gap:14px;text-align:center;justify-items:center}
+.done .ok{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}
+.done h3{margin:0;font:700 1.6rem var(--f-cond);text-transform:uppercase}
+.done .code{font:700 1.5rem var(--f-cond);letter-spacing:.06em;background:#FAF4E6;border:1px dashed #D9C08A;border-radius:10px;padding:8px 18px;user-select:all}
+.done p{margin:0;color:var(--muted);max-width:36ch}
+.done ul{list-style:none;margin:0;padding:12px 14px;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;font-size:.9rem;display:grid;gap:6px}
+.done li{display:flex;justify-content:space-between;gap:12px}
 .df{border-top:1px solid var(--line);padding:14px 18px;display:grid;gap:10px}
 .total{display:flex;justify-content:space-between;font:600 1.25rem var(--f-cond)}
 .total small{display:block;font:400 .8rem var(--f-body);color:var(--muted)}
@@ -477,9 +528,9 @@ footer .copy{border-top:1px solid rgba(255,255,255,.1);text-align:center;padding
 
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a class="logo" href="#" aria-label="Rượu Vĩnh Lợi – trang chủ"><img src="assets/logo-horizontal.png" alt="Rượu Vĩnh Lợi" width="1452" height="600"></a>
+    <a class="logo" href="./" aria-label="Rượu Vĩnh Lợi – trang chủ"><img src="assets/logo-horizontal.png" alt="Rượu Vĩnh Lợi" width="1452" height="600"></a>
     <div class="tools">
-      <form class="search" id="searchForm" role="search"><label class="vh" for="q">Tìm rượu</label><input id="q" placeholder="Tìm kiếm…" autocomplete="off"><button type="submit" aria-label="Tìm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>
+      <form class="search" id="searchForm" role="search"><label class="vh" for="q">Tìm rượu</label><input id="q" type="search" enterkeyhint="search" placeholder="Tìm tên rượu, giá…" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="sg1"><button type="submit" aria-label="Tìm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>
       <button class="pill-zalo hot" type="button" data-hotline><span class="z"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span class="t">Hotline</span></button>
       <button class="pill-zalo" type="button" data-zalo><span class="z">Zalo</span><span class="t">Liên hệ Zalo</span></button>
       <a class="icon-btn" href="https://www.facebook.com/ruouVinhLoi" target="_blank" rel="noopener" aria-label="Fanpage Facebook Rượu Vĩnh Lợi" title="Fanpage Facebook"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></svg></a>
@@ -487,13 +538,13 @@ footer .copy{border-top:1px solid rgba(255,255,255,.1);text-align:center;padding
       <button class="icon-btn" type="button" id="cartBtn" aria-label="Giỏ hàng"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5.2 3l.6 3H21l-2.4 8.4a2 2 0 0 1-1.9 1.6H8.4a2 2 0 0 1-2-1.6L4.4 4.8H2V3h3.2z"/></svg><span class="n" id="cartN" hidden>0</span></button>
       <button class="icon-btn burger" type="button" id="burger" aria-label="Mở menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
-    <div class="msearch"><form class="search" id="searchForm2" role="search"><label class="vh" for="q2">Tìm rượu</label><input id="q2" placeholder="Tìm kiếm…" autocomplete="off"><button type="submit" aria-label="Tìm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form></div>
+    <div class="msearch"><form class="search" id="searchForm2" role="search"><label class="vh" for="q2">Tìm rượu</label><input id="q2" type="search" enterkeyhint="search" placeholder="Tìm tên rượu, khoảng giá…" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="sg2"><button type="submit" aria-label="Tìm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form></div>
     <nav class="mainnav" id="mainnav" aria-label="Danh mục"></nav>
   </div>
 </header>
 <div class="strip"><div class="wrap"><b>Chính hãng</b><span>Rượu nhập khẩu chính ngạch · Giao tận nơi · Hộp quà Tết 2026</span></div></div>
 
-<main id="view"><div class="page-sand"><div class="wrap"><nav class="crumbs"><a href="./">Trang chủ</a> › <span>Rượu Whisky</span> › <span>Johnnie Walker Gold Label Reserve 1L</span></nav>
+<main id="view"><div class="page-sand"><div class="wrap"><nav class="crumbs" aria-label="Đường dẫn"><a href="./">Trang chủ</a> › <a href="danh-muc/ruou-whisky.html">Rượu Whisky</a> › <a href="thuong-hieu/johnnie-walker.html">Johnnie Walker</a> › <span>Johnnie Walker Gold Label Reserve 1L</span></nav>
 <article class="panel"><h1>Johnnie Walker Gold Label Reserve 1L</h1><img src="images/jw-gold-1l.jpg" alt="Johnnie Walker Gold Label Reserve 1L" width="500" height="625" style="max-width:360px">
 <p><b>Giá: 1.544.000₫</b></p>
 
@@ -505,7 +556,7 @@ footer .copy{border-top:1px solid rgba(255,255,255,.1);text-align:center;padding
 <h3>Thưởng thức &amp; kết hợp món ăn</h3><p><b>Cách dùng:</b> Uống thẳng hoặc thêm vài giọt nước / một viên đá lớn.</p><p><b>Kết hợp món ăn:</b> Hợp với đồ nướng, sườn nướng mật ong, các món thịt kho, hạt điều rang, sô-cô-la sữa và trái cây sấy.</p><p><b>Mẹo nhỏ:</b> dùng ly miệng hẹp để giữ hương; nhấp một ngụm nhỏ, giữ trong miệng vài giây rồi mới nuốt. Thêm vài giọt nước lọc giúp "mở" hương rượu, còn một viên đá lớn giúp rượu dịu hơn mà không bị loãng nhanh.</p>
 <h3>Phiên bản &amp; mua hàng</h3><p>Đây là lựa chọn quà biếu được ưa chuộng; liên hệ Vĩnh Lợi để được tư vấn túi, hộp quà đi kèm.</p><p>Sản phẩm là hàng nhập khẩu chính ngạch, giá niêm yết rõ ràng. Liên hệ Zalo để nhận báo giá số lượng lớn, giá đại lý hoặc xuất hoá đơn VAT.</p>
 <h3>Bảo quản</h3><p>Bảo quản chai đứng, nơi khô ráo, tránh ánh nắng trực tiếp và nhiệt độ cao. Rượu mạnh chưa mở giữ chất lượng gần như vô thời hạn; sau khi mở nên đậy kín và dùng trong vòng 1–2 năm, khi còn dưới 1/3 chai nên dùng trong vài tháng.</p>
-</article></div></div></main>
+</article><h2 class="sec-title" style="margin-top:36px">Sản phẩm liên quan</h2><div class="vgrid"><article class="vcard"><a class="im" href="sp/jw-red.html"><img loading="lazy" src="images/jw-red.jpg" alt="Johnnie Walker Red Label" width="1000" height="1250"></a><div class="info"><div class="price">430.000₫</div><h3 class="pname"><a href="sp/jw-red.html">Johnnie Walker Red Label</a></h3></div></article><article class="vcard"><a class="im" href="sp/jw-red-hop-qua.html"><img loading="lazy" src="images/jw-red__hop-qua.jpg" alt="Johnnie Walker Red Label Hộp quà" width="1000" height="1250"></a><div class="info"><div class="price">500.000₫</div><h3 class="pname"><a href="sp/jw-red-hop-qua.html">Johnnie Walker Red Label Hộp quà</a></h3></div></article><article class="vcard"><a class="im" href="sp/jw-black.html"><img loading="lazy" src="images/jw-black.jpg" alt="Johnnie Walker Black Label 12" width="1000" height="1250"></a><div class="info"><div class="price">700.000₫</div><h3 class="pname"><a href="sp/jw-black.html">Johnnie Walker Black Label 12</a></h3></div></article><article class="vcard"><a class="im" href="sp/jw-black-hop-qua.html"><img loading="lazy" src="images/jw-black__hop-qua.jpg" alt="Johnnie Walker Black Label 12 Hộp quà" width="1000" height="1250"></a><div class="info"><div class="price">950.000₫</div><h3 class="pname"><a href="sp/jw-black-hop-qua.html">Johnnie Walker Black Label 12 Hộp quà</a></h3></div></article><article class="vcard"><a class="im" href="sp/jw-black-ruby.html"><img loading="lazy" src="images/jw-black-ruby.jpg" alt="Johnnie Walker Black Ruby" width="1000" height="1250"></a><div class="info"><div class="price">800.000₫</div><h3 class="pname"><a href="sp/jw-black-ruby.html">Johnnie Walker Black Ruby</a></h3></div></article><article class="vcard"><a class="im" href="sp/jw-black-ruby-hop-qua.html"><img loading="lazy" src="images/jw-black-ruby__hop-qua.jpg" alt="Johnnie Walker Black Ruby Hộp quà" width="1000" height="1250"></a><div class="info"><div class="price">930.000₫</div><h3 class="pname"><a href="sp/jw-black-ruby-hop-qua.html">Johnnie Walker Black Ruby Hộp quà</a></h3></div></article><article class="vcard"><a class="im" href="sp/jw-double-black.html"><img loading="lazy" src="images/jw-double-black.jpg" alt="Johnnie Walker Double Black" width="1000" height="1250"></a><div class="info"><div class="price">1.050.000₫</div><h3 class="pname"><a href="sp/jw-double-black.html">Johnnie Walker Double Black</a></h3></div></article><article class="vcard"><a class="im" href="sp/jw-double-black-hop-qua.html"><img loading="lazy" src="images/jw-double-black__hop-qua.jpg" alt="Johnnie Walker Double Black Hộp quà" width="1000" height="1250"></a><div class="info"><div class="price">1.150.000₫</div><h3 class="pname"><a href="sp/jw-double-black-hop-qua.html">Johnnie Walker Double Black Hộp quà</a></h3></div></article></div></div></div></main>
 
 <section class="store" id="cua-hang" aria-labelledby="storeTitle"><div class="wrap in">
   <div class="info">
@@ -520,8 +571,8 @@ footer .copy{border-top:1px solid rgba(255,255,255,.1);text-align:center;padding
 <footer>
   <div class="wrap cols">
     <div><img src="assets/logo-horizontal.png" alt="Rượu Vĩnh Lợi" style="height:60px;width:auto;margin-bottom:14px"><p style="margin:0 0 8px">Whisky, cognac, vang và hộp quà nhập khẩu chính ngạch.</p><a href="#cua-hang" data-sec="cua-hang" style="display:flex;gap:6px;align-items:flex-start;margin-bottom:12px"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>9B Phan Bội Châu, P. Cửa Nam, Hà Nội</a><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-orange" type="button" data-hotline>Gọi Hotline</button><button class="btn btn-orange" type="button" data-zalo>Liên hệ Zalo</button></div></div>
-    <div><h4>Danh mục</h4><button class="lk" type="button" data-nav="whisky">Rượu Whisky</button><button class="lk" type="button" data-nav="cognac">Cognac</button><button class="lk" type="button" data-nav="red">Rượu vang</button><button class="lk" type="button" data-nav="gift">Quà Tết</button></div>
-    <div><h4>Khám phá</h4><a href="#san-pham" data-nav="all">Tất cả sản phẩm</a><a href="#thuong-hieu" data-jump="brands">Thương hiệu</a><a href="#tin-tuc">Tin tức &amp; kiến thức</a><h4 style="margin-top:18px">Kết nối</h4><a href="https://www.facebook.com/ruouVinhLoi" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></svg>Fanpage Rượu Vĩnh Lợi</a></div>
+    <div><h4>Danh mục</h4><a href="danh-muc/ruou-whisky.html">Rượu Whisky</a><a href="danh-muc/ruou-cognac.html">Cognac</a><a href="danh-muc/ruou-vang-do.html">Rượu vang đỏ</a><a href="danh-muc/ruou-vang-trang.html">Rượu vang trắng</a><a href="danh-muc/vang-no-vang-ngot.html">Vang nổ &amp; vang ngọt</a><a href="danh-muc/ruou-manh.html">Vodka, Gin, Rum, Tequila</a><a href="danh-muc/ruou-mui-ruou-sua.html">Rượu mùi &amp; rượu sữa</a><a href="danh-muc/qua-tet.html">Quà Tết</a></div>
+    <div><h4>Khám phá</h4><a href="danh-muc/tat-ca-san-pham.html">Tất cả sản phẩm</a><a href="./#thuong-hieu" data-jump="brands">Thương hiệu</a><a href="tin-tuc/">Tin tức &amp; kiến thức</a><h4 style="margin-top:18px">Kết nối</h4><a href="https://www.facebook.com/ruouVinhLoi" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></svg>Fanpage Rượu Vĩnh Lợi</a></div>
     <div><h4>Lưu ý</h4><p class="warn">Sản phẩm không dành cho người dưới 18 tuổi và phụ nữ đang mang thai. Uống rượu bia có hại cho sức khoẻ. Đã uống rượu bia, không lái xe.</p></div>
   </div>
   <div class="copy">© 2026 Rượu Vĩnh Lợi</div>
@@ -552,34 +603,33 @@ footer .copy{border-top:1px solid rgba(255,255,255,.1);text-align:center;padding
   </div>
 </div>
 
-<script>window.VL_START="jw-gold-1l";</script>
 <script src="assets/products.js"></script>
 <script src="assets/blog.js"></script>
 <script src="assets/content.js"></script>
+<script src="assets/routes.js"></script>
+<script src="assets/search.js"></script>
 <script src="assets/firebase-config.js"></script>
 <script src="assets/vl-cloud.js"></script>
 <script>
 (function(){
 "use strict";
 var Z = ["0944","456","970"]; /* số Zalo, chỉ hiện khi khách bấm */
-var SITE = "https://ruouvinhloi.com/"; /* tên miền chính thức – đổi khi có tên miền thật (đổi cả trong tools/seo.js) */
-function abs(u){ return /^https?:/.test(u) ? u : SITE + String(u || "").replace(/^\.?\//, ""); }
-var CATS = {all:"Tất cả sản phẩm", whisky:"Rượu Whisky", cognac:"Cognac", red:"Rượu vang đỏ", white:"Rượu vang trắng", sparkling:"Vang nổ & vang ngọt", spirits:"Rượu mạnh khác", liqueur:"Rượu mùi & rượu sữa", other:"Sake & set quà", gift:"Quà Tết 2026", wish:"Sản phẩm yêu thích"};
+var R = window.VL_ROUTES, S = window.VL_SEARCH, CATS = {}; /* đường dẫn, SEO, bộ lọc: assets/routes.js · tìm kiếm: assets/search.js */
+Object.keys(R.CATS).forEach(function(k){ CATS[k] = R.CATS[k].name; });
 var BRANDS = [["The Macallan","the-macallan"],["Chivas Regal","chivas-regal"],["Hibiki","hibiki"],["Johnnie Walker","johnnie-walker"],["Mortlach","mortlach"],["Ballantine's","ballantines"],["Glenfiddich","glenfiddich"],["Hennessy","hennessy"],["The Balvenie","the-balvenie"],["The Glenlivet","the-glenlivet"],["Yamazaki","yamazaki"],["The Singleton","the-singleton"],["Jägermeister","jagermeister"],["Lagavulin","lagavulin"],["Talisker","talisker"],["Bowmore","bowmore"],["Highland Park","highland-park"],["Monkey Shoulder","monkey-shoulder"],["Nikka","nikka"],["Jack Daniel's","jack-daniels"],["Jim Beam","jim-beam"],["Jameson","jameson"],["Absolut","absolut"],["Smirnoff","smirnoff"],["Bacardi","bacardi"],["Bombay Sapphire","bombay-sapphire"],["Baileys","baileys"],["Cointreau","cointreau"],["Choya","choya"],["Jacob's Creek","jacobs-creek"]];
 var BANNERS = [
   {id:"macallan-18", eb:"Single Malt Scotch · Speyside", wm:"18", acc:"rgba(196,120,52,.55)", bg:"radial-gradient(70% 90% at 66% 40%,#3A2414 0%,#170D07 55%,#070403 100%)", tag:"Huyền thoại ủ thùng sherry Tây Ban Nha – thước đo của single malt cao cấp."},
   {id:"yamazaki-18", eb:"Japanese Single Malt", wm:"山崎", acc:"rgba(200,160,90,.45)", bg:"radial-gradient(70% 90% at 66% 40%,#2C2418 0%,#110E09 55%,#050403 100%)", tag:"Single malt Nhật Bản danh giá nhất của Suntory, một phần ủ thùng gỗ Mizunara quý hiếm."},
   {id:"jw-blue", eb:"Johnnie Walker · Blended Scotch", wm:"BLUE", acc:"rgba(70,120,210,.5)", bg:"radial-gradient(70% 90% at 66% 40%,#13284A 0%,#08111F 55%,#03060B 100%)", tag:"Chỉ khoảng một trong mười nghìn thùng whisky đủ tiêu chuẩn để trở thành Blue Label."},
-  {id:"chivas-18-gold-hop-qua", vimg:"chivas-18-gold__hop-qua", vlabel:"Hộp quà", title:"Hộp quà Chivas Regal 18", eb:"Bộ sưu tập Quà Tết 2026", wm:"TẾT", acc:"rgba(200,60,60,.45)", bg:"radial-gradient(70% 90% at 66% 40%,#4A1420 0%,#1C070C 55%,#080204 100%)", tag:"Hộp quà Chivas 18 Gold Signature kèm ly pha lê – món quà biếu Tết sang trọng.", go:{cat:"gift", label:"Quà Tết 2026"}, cta:"Xem quà Tết"},
+  {id:"chivas-18-gold-hop-qua", vimg:"chivas-18-gold__hop-qua", vlabel:"Hộp quà", title:"Hộp quà Chivas Regal 18", eb:"Bộ sưu tập Quà Tết 2026", wm:"TẾT", acc:"rgba(200,60,60,.45)", bg:"radial-gradient(70% 90% at 66% 40%,#4A1420 0%,#1C070C 55%,#080204 100%)", tag:"Hộp quà Chivas 18 Gold Signature kèm ly pha lê – món quà biếu Tết sang trọng.", go:{cat:"gift"}, cta:"Xem quà Tết"},
   {id:"macallan-rare-cask", eb:"The Macallan · Rare Cask", wm:"RARE", acc:"rgba(190,50,60,.5)", bg:"radial-gradient(70% 90% at 66% 40%,#3E1018 0%,#18060A 55%,#070203 100%)", tag:"Tuyển chọn từ dưới 1% số thùng sherry tốt nhất của The Macallan."}
 ];
-var REGION_OF = {"The Macallan":"speyside","Glenfiddich":"speyside","The Glenlivet":"speyside","The Balvenie":"speyside","Mortlach":"speyside","Aberlour":"speyside","The Singleton":"speyside","Lagavulin":"islay","Bowmore":"islay","Talisker":"island","Highland Park":"island"};
-var REGIONS = {speyside:"Speyside", highland:"Highland", islay:"Islay – rượu khói", island:"Island – vùng đảo", lowland:"Lowland", campbeltown:"Campbeltown"};
+var REGIONS = R.REGIONS;
 var BEST = ["chivas-18-gold","jack-daniels","vang-rocca-primitivo","jw-black","chivas-21","macallan-12","glenfiddich-12"];
 var DEALS = ["chivas-12","jw-black","ballantines-finest","glenfiddich-12","macallan-12","hibiki-harmony"];
 
 var P = window.VL_PRODUCTS || [], byId = {}, POSTS = (window.VL_BLOG || []).slice().sort(function(a,b){ return a.date < b.date ? 1 : -1; }), postById = {};
-function blank(o){ return Object.assign({cat:"all", brand:"", price:"", sort:"", q:"", region:"", sub:"", label:""}, o || {}); }
+var blank = R.blank;
 var st = blank();
 var cart = [], wish = [], brandsOpen = false;
 var $ = function(s, r){ return (r || document).querySelector(s); };
@@ -587,28 +637,7 @@ var view = $("#view");
 var reduce = false; try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e) {}
 
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-function fold(s){ return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d"); }
-function vnd(n){ return n == null ? "Liên hệ" : n.toLocaleString("vi-VN") + "₫"; }
-function price(p){ return p._v ? p._v.price : p.variants[0].price; }
-var GIFT_RE = /hộp quà/i;
-function isGift(p){ return GIFT_RE.test(p.name) || p.variants.some(function(v){ return GIFT_RE.test(v.label); }); }
-/* bản hiển thị dùng phiên bản hộp quà (ảnh + giá) */
-/* phiên bản hộp quà ưu tiên: mẫu năm mới nhất, sau đó mẫu có ảnh riêng */
-function giftVariant(p){
-  var best = null, score = -1;
-  p.variants.forEach(function(v){
-    if (!GIFT_RE.test(v.label)) return;
-    var y = +(String(v.label).match(/20\d\d/) || [0])[0], s = y * 10 + (v.img ? 1 : 0);
-    if (s > score) { score = s; best = v; }
-  });
-  return best;
-}
-function giftView(p){
-  if (GIFT_RE.test(p.name)) return p;
-  var v = giftVariant(p);
-  return v ? Object.assign({}, p, {img: v.img || p.img, _v: v}) : p;
-}
-function regionOf(p){ return p.sub === "Single Malt" ? (REGION_OF[p.brand] || (p.id === "ballantines-glenburgie-15" ? "speyside" : "")) : ""; }
+var fold = R.fold, vnd = R.vnd, price = R.price, GIFT_RE = R.GIFT_RE, isGift = R.isGift, giftVariant = R.giftVariant, giftView = R.giftView, regionOf = R.regionOf;
 function store(k, v){ try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch(e) { return null; } }
 function vol(p){
   var m = String(p.variants[0].label).match(/[\d.,]+\s?(ml|L)\b/i);
@@ -630,8 +659,9 @@ function actions(p){
     '<button class="add" type="button" data-add="' + p.id + '" data-sku="' + esc((p._v || p.variants[0]).sku) + '"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5.2 3l.6 3H21l-2.4 8.4a2 2 0 0 1-1.9 1.6H8.4a2 2 0 0 1-2-1.6L4.4 4.8H2V3h3.2z"/></svg><span class="t">Thêm vào giỏ hàng</span></button></div>';
 }
 function priceHtml(p){ var m = price(p); return '<div class="price' + (m == null ? " contact" : "") + '">' + vnd(m) + "</div>"; }
-/* liên kết thật tới trang tĩnh (tốt cho SEO); JS chặn lại để mở nhanh trong trang */
-function plink(p){ return "sp/" + p.id + ".html"; }
+/* mọi liên kết là địa chỉ thật (Google đọc được, mở tab mới được); JS chặn lại để mở nhanh trong trang */
+function plink(p){ return R.productUrl(p.id); }
+function href(o){ return esc(R.url(blank(o))); }
 function card(p, cls){
   return '<article class="' + cls + '">' + ribbon(p) + '<a class="im" href="' + plink(p) + '" data-open="' + p.id + '" aria-label="' + esc(p.name) + '"><img loading="lazy" src="' + esc(img(p)) + '" alt="' + esc(p.name + (p._v ? " – " + p._v.label : "")) + '" width="1000" height="1250"></a>' +
     '<div class="info">' + chips(p) + priceHtml(p) + '<h3 class="pname"><a href="' + plink(p) + '" data-open="' + p.id + '">' + esc(p.name) + "</a></h3>" + actions(p) + "</div></article>";
@@ -642,11 +672,11 @@ function vcard(p){ return card(p, "vcard"); }
 /* ---------- blog cover ---------- */
 function bcover(a, tag){
   var c = byId[a.cover];
-  return '<' + (tag || "button") + ' class="bcover" ' + (tag ? "" : 'type="button" data-post="' + a.id + '"') + '><div class="art">' + (c ? '<img loading="lazy" src="' + esc(cutOf(c)) + '" alt="">' : "") + '</div><div class="band"><img class="em" src="assets/logo-emblem-navy.png" alt=""><span>' + esc(a.title) + "</span></div></" + (tag || "button") + ">";
+  return '<' + (tag || "a") + ' class="bcover"' + (tag ? "" : ' href="' + R.postUrl(a.id) + '"') + '><div class="art">' + (c ? '<img loading="lazy" src="' + esc(cutOf(c)) + '" alt="">' : "") + '</div><div class="band"><img class="em" src="assets/logo-emblem-navy.png" alt=""><span>' + esc(a.title) + "</span></div></" + (tag || "a") + ">";
 }
 function vnDate(s){ var d = s.split("-"); return "Đăng ngày " + (+d[2]) + " Tháng " + (+d[1]) + " " + d[0]; }
 function postCard(a){
-  return '<article class="post">' + bcover(a) + '<div class="post-meta">' + vnDate(a.date) + '</div><h3><a href="tin-tuc/' + a.id + '.html" data-post="' + a.id + '" style="color:inherit;text-decoration:none">' + esc(a.title) + "</a></h3><p>" + esc(a.excerpt) + '</p><span class="tag">' + esc(a.tag) + "</span></article>";
+  return '<article class="post">' + bcover(a) + '<div class="post-meta">' + vnDate(a.date) + '</div><h3><a href="' + R.postUrl(a.id) + '" style="color:inherit;text-decoration:none">' + esc(a.title) + "</a></h3><p>" + esc(a.excerpt) + '</p><span class="tag">' + esc(a.tag) + "</span></article>";
 }
 
 /* ---------- HOME ---------- */
@@ -664,7 +694,7 @@ function bannerHtml(b, i){
     '<div class="bg" style="background:' + b.bg + '"></div><div class="halo"></div><div class="beam"></div><div class="wm" aria-hidden="true">' + esc(b.wm) + "</div>" + dustHtml() + '<div class="floor"></div>' +
     '<div class="wrap inner"><div class="txt"><span class="eb">' + esc(b.eb) + "</span><h2>" + esc(b.title || p.name) + '</h2><p class="lede">' + esc(b.tag) + '</p><div class="meta">' + meta.map(function(m){ return "<span>" + esc(m) + "</span>"; }).join("") + "</div>" +
     '<div class="pr"><small>Giá</small>' + vnd(v ? v.price : null) + "</div>" +
-    '<div class="cta">' + (b.go ? "<button class=\"btn btn-orange\" type=\"button\" " + go(b.go) + ">" + esc(b.cta) + " ›</button>" : '<a class="btn btn-orange" href="' + plink(p) + '" data-open="' + p.id + '">Xem chi tiết ›</a>') +
+    '<div class="cta">' + (b.go ? '<a class="btn btn-orange" href="' + href(b.go) + '">' + esc(b.cta) + " ›</a>" : '<a class="btn btn-orange" href="' + plink(p) + '" data-open="' + p.id + '">Xem chi tiết ›</a>') +
     '<button class="btn btn-ghost-w" type="button" data-add="' + p.id + '" data-sku="' + esc(v ? v.sku : "") + '">Thêm vào giỏ</button></div></div>' +
     '<div class="stage"><img src="' + esc(src) + '" alt="' + esc(p.name) + '"' + (i ? ' loading="lazy"' : "") + "></div></div></section>";
 }
@@ -678,25 +708,26 @@ function autoBanner(on){ clearInterval(hTimer); hTimer = null; if (on && !reduce
 function brandsHtml(){
   var have = {}; P.forEach(function(p){ if (p.brand) have[p.brand] = (have[p.brand] || 0) + 1; });
   var list = BRANDS.filter(function(b){ return have[b[0]]; }), shown = brandsOpen ? list : list.slice(0, 15);
-  return shown.map(function(b){ return '<button class="brand-tile" type="button" data-brand="' + esc(b[0]) + '" title="' + esc(b[0]) + '"><img loading="lazy" src="images/brands/' + b[1] + '.png" alt="' + esc(b[0]) + '" width="480" height="280"></button>'; }).join("") +
+  return shown.map(function(b){ return '<a class="brand-tile" href="' + href({brand:b[0]}) + '" title="' + esc(b[0]) + '"><img loading="lazy" src="images/brands/' + b[1] + '.png" alt="' + esc(b[0]) + '" width="480" height="280"></a>'; }).join("") +
     (list.length > 15 ? '<button class="brand-tile more" type="button" id="brandMore"><span>' + (brandsOpen ? "−" : "…") + "</span>" + (brandsOpen ? "Thu gọn" : "Hiện tất cả") + "</button>" : "");
 }
 function renderHome(){
   var deals = DEALS.map(function(id){ return byId[id]; }).filter(Boolean);
   var best = BEST.map(function(id){ return byId[id]; }).filter(Boolean);
   var gifts = P.filter(isGift).map(giftView).filter(function(p){ return p._v && p._v.img; }).slice(0, 6);
-  var tile = function(cls, h, nav, ids){ return '<button class="tile ' + cls + '" type="button" data-nav="' + nav + '"><h3>' + h + '</h3><span class="btn btn-white">Xem ngay</span><div class="imgs">' + ids.map(function(id){ var p = byId[id]; return p ? '<img loading="lazy" src="' + esc(cutOf(p)) + '" alt="">' : ""; }).join("") + "</div></button>"; };
-  view.innerHTML =
+  var tile = function(cls, h, nav, ids){ return '<a class="tile ' + cls + '" href="' + href({cat:nav}) + '"><h3>' + h + '</h3><span class="btn btn-white">Xem ngay</span><div class="imgs">' + ids.map(function(id){ var p = byId[id]; return p ? '<img loading="lazy" src="' + esc(cutOf(p)) + '" alt="">' : ""; }).join("") + "</div></a>"; };
+  view.innerHTML = '<h1 class="vh">Rượu Vĩnh Lợi – rượu ngoại nhập khẩu chính hãng: whisky, cognac, rượu vang và hộp quà Tết</h1>' +
     '<section class="hero" id="hero" aria-roledescription="carousel" aria-label="Rượu cao cấp" style="--dur:' + HDUR + 'ms">' + BANNERS.map(bannerHtml).join("") +
     '<button class="h-nav h-prev" type="button" data-h="-1" aria-label="Trước">‹</button><button class="h-nav h-next" type="button" data-h="1" aria-label="Sau">›</button>' +
     '<div class="hbar"><div class="wrap" style="--n:' + BANNERS.length + '">' + BANNERS.map(function(b, i){ var p = byId[b.id]; return '<button type="button" data-hd="' + i + '"><i></i>' + esc(b.vlabel ? "Quà Tết" : (p ? p.name : "")) + "</button>"; }).join("") + "</div></div></section>" +
-    '<section class="sec sand"><div class="wrap"><h2 class="sec-title">Vĩnh Lợi giá tốt</h2><div class="hgrid">' + deals.map(hcard).join("") + '</div><div class="more"><button class="btn btn-orange btn-wide" type="button" data-nav="all">Xem thêm ›</button></div></div></section>' +
-    '<section class="sec dark"><div class="wrap"><h2 class="sec-title light">Best sellers</h2><div class="bs-row" id="bsRow">' + best.map(function(p){ return '<button class="bs" type="button" data-open="' + p.id + '"><div class="pic"><img loading="lazy" src="' + esc(cutOf(p)) + '" alt=""></div><h3>' + esc(p.name) + '</h3><div class="gp">Giá ưu đãi: <b>' + vnd(price(p)) + "</b></div></button>"; }).join("") +
+    '<section class="pr-band" aria-labelledby="prT"><div class="wrap"><h2 id="prT">Tìm nhanh theo khoảng giá</h2>' + priceChips(blank()) + priceForm(blank()) + "</div></section>" +
+    '<section class="sec sand"><div class="wrap"><h2 class="sec-title">Vĩnh Lợi giá tốt</h2><div class="hgrid">' + deals.map(hcard).join("") + '</div><div class="more"><a class="btn btn-orange btn-wide" href="' + href({}) + '">Xem thêm ›</a></div></div></section>' +
+    '<section class="sec dark"><div class="wrap"><h2 class="sec-title light">Best sellers</h2><div class="bs-row" id="bsRow">' + best.map(function(p){ return '<a class="bs" href="' + plink(p) + '" data-open="' + p.id + '"><div class="pic"><img loading="lazy" src="' + esc(cutOf(p)) + '" alt=""></div><h3>' + esc(p.name) + '</h3><div class="gp">Giá ưu đãi: <b>' + vnd(price(p)) + "</b></div></a>"; }).join("") +
     '</div><div class="bs-nav"><button type="button" data-bs="-1" aria-label="Trước">‹</button><button type="button" data-bs="1" aria-label="Sau">›</button></div></div></section>' +
     '<div class="tiles">' + tile("t1", "Rượu vang<br><em>chọn lọc</em>", "red", ["vang-chateau-darmailhac","vang-rocca-primitivo"]) + tile("t2", "Old &amp; Rare<br><em>sưu tầm</em>", "rare", ["chivas-38","yamazaki-18"]) + tile("t3", "Quà Tết<br><em>2026</em>", "gift", ["glenfiddich-18","chivas-18-gold"]) + "</div>" +
     '<section class="sec" id="brands"><div class="wrap"><h2 class="sec-title ink">Thương hiệu</h2><div class="brand-grid" id="brandGrid">' + brandsHtml() + "</div></div></section>" +
-    (gifts.length ? '<section class="sec sand"><div class="wrap"><h2 class="sec-title">Hộp quà Tết siêu hot</h2><div class="hgrid">' + gifts.map(hcard).join("") + '</div><div class="more"><button class="btn btn-outline btn-wide" type="button" data-nav="gift">Xem ngay</button></div></div></section>' : "") +
-    '<section class="sec"><div class="wrap"><h2 class="sec-title ink">Tin tức &amp; kiến thức</h2><div class="bgrid">' + POSTS.slice(0, 3).map(postCard).join("") + '</div><div class="more"><a class="btn btn-outline btn-wide" href="#tin-tuc">Xem thêm</a></div></div></section>';
+    (gifts.length ? '<section class="sec sand"><div class="wrap"><h2 class="sec-title">Hộp quà Tết siêu hot</h2><div class="hgrid">' + gifts.map(hcard).join("") + '</div><div class="more"><a class="btn btn-outline btn-wide" href="' + href({cat:"gift"}) + '">Xem ngay</a></div></div></section>' : "") +
+    '<section class="sec"><div class="wrap"><h2 class="sec-title ink">Tin tức &amp; kiến thức</h2><div class="bgrid">' + POSTS.slice(0, 3).map(postCard).join("") + '</div><div class="more"><a class="btn btn-outline btn-wide" href="tin-tuc/">Xem thêm</a></div></div></section>';
   goBanner(0); autoBanner(true);
   var hero = $("#hero"), x0 = null;
   hero.addEventListener("touchstart", function(e){ x0 = e.touches[0].clientX; }, {passive:true});
@@ -705,48 +736,52 @@ function renderHome(){
 
 /* ---------- CATALOG ---------- */
 function filtered(){
-  var words = fold(st.q).trim().split(/\s+/).filter(Boolean);
-  var L = P.filter(function(p){
-    if (st.cat === "gift") { if (!isGift(p)) return false; }
-    else if (st.cat === "wish") { if (wish.indexOf(p.id) < 0) return false; }
-    else if (st.cat === "rare") { if (!(price(p) >= 5000000)) return false; }
-    else if (st.cat !== "all" && p.cat !== st.cat) return false;
-    if (st.brand && st.brand.split("|").indexOf(p.brand) < 0) return false;
-    if (st.region && regionOf(p) !== st.region) return false;
-    if (st.sub && p.sub !== st.sub) return false;
-    var m = st.cat === "gift" ? price(giftView(p)) : price(p);
-    if (st.price === "1" && !(m != null && m < 1000000)) return false;
-    if (st.price === "2" && !(m >= 1000000 && m < 3000000)) return false;
-    if (st.price === "3" && !(m >= 3000000 && m < 10000000)) return false;
-    if (st.price === "4" && !(m >= 10000000)) return false;
-    return words.every(function(w){ return p._hay.indexOf(w) >= 0; });
-  });
+  var L = R.filter(st, wish);
+  if (st.q) L = S.find(L, S.parse(st.q).words);
   if (st.sort) {
-    var dir = st.sort === "asc" ? 1 : -1;
+    var dir = st.sort === "asc" ? 1 : -1, pv = function(p){ return price(st.cat === "gift" ? giftView(p) : p); };
     L = L.slice().sort(function(a, b){
       if (st.sort === "name") return a.name.localeCompare(b.name, "vi");
-      var x = price(a), y = price(b); if (x == null) return 1; if (y == null) return -1; return (x - y) * dir;
+      var x = pv(a), y = pv(b); if (x == null) return 1; if (y == null) return -1; return (x - y) * dir;
     });
-  } else if (st.cat === "rare") L = L.slice().sort(function(a, b){ return price(b) - price(a); });
+  } else if (st.cat === "rare" && !st.q) L = L.slice().sort(function(a, b){ return price(b) - price(a); });
   return st.cat === "gift" ? L.map(giftView) : L;
 }
+/* khoảng giá: nút chọn nhanh + ô nhập từ – đến; giữ nguyên các bộ lọc khác đang chọn */
+function priceChips(s){
+  var words = s.q ? S.parse(s.q).words : [], any = s.min || s.max != null;
+  return '<div class="pr-row">' + (any ? '<a class="pr-chip" href="' + href(Object.assign({}, s, {min:0, max:null})) + '">Mọi mức giá</a>' : "") + R.PRICES.map(function(r){
+    var o = Object.assign({}, s, {min:r.min, max:r.max}), n = S.find(R.filter(o, wish), words).length, on = any && s.min === r.min && s.max === r.max;
+    return '<a class="pr-chip' + (n ? "" : " off") + '" href="' + href(o) + '" aria-current="' + on + '">' + esc(r.name) + " <small>" + n + "</small></a>";
+  }).join("") + "</div>";
+}
+function priceForm(s){
+  var f = function(n){ return n ? n.toLocaleString("vi-VN") : ""; };
+  return '<form class="pr-form" data-priceform novalidate><span>Hoặc nhập giá</span><label class="vh" for="pMin">Giá từ</label><input id="pMin" inputmode="decimal" autocomplete="off" placeholder="Từ, vd 500k" value="' + f(s.min) + '"><span>–</span><label class="vh" for="pMax">Giá đến</label><input id="pMax" inputmode="decimal" autocomplete="off" placeholder="Đến, vd 2tr" value="' + f(s.max) + '"><button class="btn btn-navy" type="submit">Tìm</button></form>';
+}
+function landingLinks(kinds, skip){
+  return '<nav class="links-row" aria-label="Xem thêm">' + R.landings().filter(function(l){ return kinds.indexOf(l.kind) >= 0 && l.url !== skip; }).map(function(l){ return '<a href="' + esc(l.url) + '">' + esc(l.name) + "</a>"; }).join("") + "</nav>";
+}
 function renderCatalog(){
-  var title = st.q ? "Kết quả tìm “" + st.q + "”" : (st.label || st.brand.split("|")[0] || (st.region ? "Single Malt " + REGIONS[st.region] : "") || st.sub || (st.cat === "rare" ? "Old & Rare" : CATS[st.cat] || CATS.all));
-  var brands = BRANDS.filter(function(b){ return P.some(function(p){ return p.brand === b[0]; }); });
-  var L = filtered();
+  var title = R.titleOf(st), here = R.url(st).split("?")[0], fx = st.q ? S.parse(st.q).fixed : "";
+  var brands = BRANDS.filter(function(b){ return R.brandCount(b[0]); }), curB = st.brand.split("|")[0];
+  if (curB && !brands.some(function(b){ return b[0] === curB; })) brands = brands.concat([[curB]]);
+  var L = filtered(), intro = R.introOf(st);
   var opt = function(v, t, cur){ return '<option value="' + esc(v) + '"' + (v === cur ? " selected" : "") + ">" + esc(t) + "</option>"; };
-  view.innerHTML = '<div class="page-sand"><div class="wrap"><nav class="crumbs" aria-label="Đường dẫn"><a href="#">Trang chủ</a><span class="sep">›</span><span>' + esc(title) + "</span></nav>" +
+  view.innerHTML = '<div class="page-sand"><div class="wrap"><nav class="crumbs" aria-label="Đường dẫn"><a href="./">Trang chủ</a><span class="sep">›</span><span>' + esc(title) + "</span></nav>" +
     '<div class="cat-head"><h1>' + esc(title) + "</h1></div>" +
+    '<div class="ftitle">Khoảng giá</div>' + priceChips(st) + priceForm(st) +
     '<div class="ftitle">Chọn theo tiêu chí</div><div class="frow">' +
-    '<label class="vh" for="fCat">Loại</label><select class="fsel" id="fCat">' + ["all","whisky","cognac","red","white","sparkling","spirits","liqueur","other","gift"].map(function(k){ return opt(k, CATS[k], st.cat); }).join("") + "</select>" +
-    '<label class="vh" for="fBrand">Thương hiệu</label><select class="fsel" id="fBrand">' + opt("", "Thương hiệu", st.brand) + brands.map(function(b){ return opt(b[0], b[0], st.brand); }).join("") + "</select>" +
-    '<label class="vh" for="fPrice">Khoảng giá</label><select class="fsel" id="fPrice">' + opt("", "Khoảng giá", st.price) + opt("1", "Dưới 1 triệu", st.price) + opt("2", "1 – 3 triệu", st.price) + opt("3", "3 – 10 triệu", st.price) + opt("4", "Trên 10 triệu", st.price) + "</select>" +
+    '<label class="vh" for="fCat">Loại</label><select class="fsel" id="fCat">' + ["all","whisky","cognac","red","white","sparkling","spirits","liqueur","other","gift","rare"].map(function(k){ return opt(k, CATS[k], st.cat); }).join("") + "</select>" +
+    '<label class="vh" for="fBrand">Thương hiệu</label><select class="fsel" id="fBrand">' + opt("", "Thương hiệu", curB) + brands.map(function(b){ return opt(b[0], b[0], curB); }).join("") + "</select>" +
     (st.cat === "whisky" || st.region ? '<label class="vh" for="fRegion">Vùng</label><select class="fsel" id="fRegion">' + opt("", "Vùng single malt", st.region) + Object.keys(REGIONS).filter(function(k){ return P.some(function(p){ return regionOf(p) === k; }); }).map(function(k){ return opt(k, REGIONS[k], st.region); }).join("") + "</select>" : "") +
     "</div>" +
-    '<div class="ftitle">Sắp xếp theo</div><div class="frow">' + [["desc","Giá cao – thấp"],["asc","Giá thấp – cao"],["name","Tên A – Z"]].map(function(s){ return '<button class="fbtn" type="button" data-sort="' + s[0] + '" aria-pressed="' + (st.sort === s[0]) + '">' + s[1] + "</button>"; }).join("") + "</div>" +
-    '<div class="count-line">' + L.length + " sản phẩm" + ((st.brand || st.price || st.q || st.region || st.sub || st.cat !== "all") ? ' <button class="clear" type="button" id="clearF">Xoá bộ lọc ✕</button>' : "") + "</div>" +
-    (L.length ? '<div class="vgrid">' + L.map(vcard).join("") + "</div>" : '<div class="empty">Chưa tìm thấy sản phẩm phù hợp. Thử từ khoá ngắn hơn hoặc bấm Liên hệ Zalo để Vĩnh Lợi tìm giúp.</div>') +
+    '<div class="ftitle">Sắp xếp theo</div><div class="frow">' + [["asc","Giá thấp – cao"],["desc","Giá cao – thấp"],["name","Tên A – Z"]].map(function(s){ return '<button class="fbtn" type="button" data-sort="' + s[0] + '" aria-pressed="' + (st.sort === s[0]) + '">' + s[1] + "</button>"; }).join("") + "</div>" +
+    '<div class="count-line">' + L.length + " sản phẩm" + (fx && L.length ? " · hiển thị kết quả cho “" + esc(fx) + "”" : "") + ((st.brand || st.min || st.max != null || st.q || st.region || st.sub || st.cat !== "all") ? ' <button class="clear" type="button" id="clearF">Xoá bộ lọc ✕</button>' : "") + "</div>" +
+    (L.length ? '<div class="vgrid">' + L.map(vcard).join("") + "</div>" : '<div class="empty">Chưa tìm thấy sản phẩm phù hợp. Thử từ khoá ngắn hơn, đổi khoảng giá hoặc bấm Liên hệ Zalo để Vĩnh Lợi tìm giúp.</div>') +
+    (intro.length ? '<section class="panel cat-intro">' + intro.map(function(t){ return "<p>" + esc(t) + "</p>"; }).join("") + landingLinks(["cat","sub","region","brand"], here) + "</section>" : "") +
     "</div></div>";
+  var on = $(".pr-chip[aria-current=true]"); if (on && on.parentNode.scrollWidth > on.parentNode.clientWidth) on.parentNode.scrollLeft = on.offsetLeft - (on.parentNode.clientWidth - on.offsetWidth) / 2;
 }
 
 /* ---------- PRODUCT ---------- */
@@ -761,7 +796,7 @@ function renderProduct(id){
   var notes = [["Hương", p.nose], ["Vị", p.palate], ["Hậu vị", p.finish]].filter(function(r){ return r[1]; });
   var rel = P.filter(function(x){ return x.id !== p.id && (x.brand && x.brand === p.brand); });
   if (rel.length < 4) rel = rel.concat(P.filter(function(x){ return x.id !== p.id && x.cat === p.cat && rel.indexOf(x) < 0; })).slice(0, 8);
-  view.innerHTML = '<div class="page-sand"><div class="wrap"><nav class="crumbs" aria-label="Đường dẫn"><a href="#">Trang chủ</a><span class="sep">›</span><a href="#san-pham" data-nav="' + p.cat + '">' + esc(CATS[p.cat] || "Sản phẩm") + "</a>" + (p.brand ? '<span class="sep">›</span><a href="#san-pham" data-brand="' + esc(p.brand) + '">' + esc(p.brand) + "</a>" : "") + '<span class="sep">›</span><span>' + esc(p.name) + "</span></nav>" +
+  view.innerHTML = '<div class="page-sand"><div class="wrap"><nav class="crumbs" aria-label="Đường dẫn">' + R.productCrumbs(p).map(function(c, i, a){ return i === a.length - 1 ? "<span>" + esc(c[0]) + "</span>" : '<a href="' + esc(c[1] || "./") + '">' + esc(c[0]) + '</a><span class="sep">›</span>'; }).join("") + "</nav>" +
     '<div class="pd-grid"><div class="panel"><div class="pd-main">' +
       '<div class="gal">' + ribbon(p) + '<div class="gal-main"><img id="gMain" src="' + esc(gal[0]) + '" alt="' + esc(p.name) + '" width="1000" height="1250">' +
         (gal.length > 1 ? '<button class="gal-arrow l" type="button" data-g="-1" aria-label="Ảnh trước">‹</button><button class="gal-arrow r" type="button" data-g="1" aria-label="Ảnh sau">›</button><span class="gal-count" id="gCount">1 / ' + gal.length + "</span>" : "") + "</div>" +
@@ -770,7 +805,7 @@ function renderProduct(id){
         '<dl class="spec">' + specs.map(function(r){ return "<dt>" + r[0] + "</dt><dd><span>" + esc(r[1]) + "</span></dd>"; }).join("") + "</dl>" +
         (p.variants.length > 1 ? '<div><div class="ftitle" style="margin-top:4px">Phiên bản</div><div class="vpills">' + p.variants.map(function(v, i){ return '<button class="vpill" type="button" data-vi="' + i + '" aria-pressed="' + (i === vi0) + '">' + esc(v.label) + "<small>" + vnd(v.price) + "</small></button>"; }).join("") + "</div></div>" : "") +
         '<dl class="spec"><dt>Số lượng</dt><dd><div class="qty"><button type="button" data-q="-1" aria-label="Giảm">−</button><output id="pdQty">1</output><button type="button" data-q="1" aria-label="Tăng">+</button></div></dd></dl>' +
-        '<div class="buy"><button class="btn btn-orange" type="button" id="pdAdd">Thêm vào giỏ hàng</button><button class="btn btn-outline" type="button" id="pdBuy">Mua ngay</button></div>' +
+        '<div class="buy"><button class="btn btn-orange" type="button" id="pdBuy">Đặt mua ngay</button><button class="btn btn-outline" type="button" id="pdAdd">Thêm vào giỏ hàng</button></div>' +
         (function(){ /* liên kết qua lại: bản chai thường <-> bản hộp quà */
           var o = p.base ? byId[p.base] : byId[p.id + "-hop-qua"];
           return o ? '<a class="twin" href="' + plink(o) + '" data-open="' + o.id + '"><img src="' + esc(img(o)) + '" alt=""><span><small>' + (p.base ? "Bản chai thường" : "Có bản hộp quà") + "</small><b>" + esc(o.name) + "</b><em>" + vnd(o.variants[0].price) + "</em></span><i>›</i></a>" : "";
@@ -806,10 +841,10 @@ function renderBlog(){
   var ghosts = ["macallan-18","hennessy-xo","jw-blue"].map(function(id){ return byId[id]; }).filter(Boolean);
   view.innerHTML = '<section class="bhero">' + ghosts.map(function(p, i){ return '<img class="ghost" src="' + esc(cutOf(p)) + '" alt="" style="' + (["left:4%","right:6%","right:24%;height:80%"][i]) + '">'; }).join("") +
     '<div class="wrap"><h1>Tin tức &amp; kiến thức</h1><p>Hiểu đúng về từng chai rượu để chọn đúng, thưởng thức đúng và biếu tặng trọn vẹn.</p></div></section>' +
-    '<div class="bwrap"><div class="wrap"><nav class="crumbs" aria-label="Đường dẫn"><a href="#">Trang chủ</a><span class="sep">›</span><span>Blog</span></nav>' +
+    '<div class="bwrap"><div class="wrap"><nav class="crumbs" aria-label="Đường dẫn"><a href="./">Trang chủ</a><span class="sep">›</span><span>Tin tức</span></nav>' +
     '<h2 class="blist-title">Bài viết</h2><div class="feat">' +
-      '<button class="feat-card" type="button" data-post="' + f.id + '">' + bcover(f, "div") + '<div class="ov"><h3>' + esc(f.title) + '</h3><div style="font-size:.8rem;color:#C7D3CC;margin-bottom:10px">' + vnDate(f.date) + '</div><span class="tag" style="color:var(--ink)">' + esc(f.tag) + "</span></div></button>" +
-      '<div class="latest"><h3 class="lt">Bài viết mới nhất</h3>' + latest.map(function(a){ return '<button class="li" type="button" data-post="' + a.id + '">' + bcover(a, "div") + '<div><div style="font-size:.75rem;color:var(--muted)">' + vnDate(a.date) + "</div><h4>" + esc(a.title) + "</h4><p>" + esc(a.excerpt) + "</p></div></button>"; }).join("") + "</div></div>" +
+      '<a class="feat-card" href="' + R.postUrl(f.id) + '">' + bcover(f, "div") + '<div class="ov"><h3>' + esc(f.title) + '</h3><div style="font-size:.8rem;color:#C7D3CC;margin-bottom:10px">' + vnDate(f.date) + '</div><span class="tag" style="color:var(--ink)">' + esc(f.tag) + "</span></div></a>" +
+      '<div class="latest"><h3 class="lt">Bài viết mới nhất</h3>' + latest.map(function(a){ return '<a class="li" href="' + R.postUrl(a.id) + '">' + bcover(a, "div") + '<div><div style="font-size:.75rem;color:var(--muted)">' + vnDate(a.date) + "</div><h4>" + esc(a.title) + "</h4><p>" + esc(a.excerpt) + "</p></div></a>"; }).join("") + "</div></div>" +
     '<hr class="hr"><h3 class="lt" style="font:600 1.4rem var(--f-serif);text-transform:uppercase;color:var(--red);letter-spacing:.04em;margin:0 0 18px">Tất cả bài viết</h3><div class="bgrid">' + POSTS.map(postCard).join("") + "</div></div></div>";
 }
 function postHtml(body){
@@ -817,132 +852,128 @@ function postHtml(body){
     var p = byId[id]; if (!p) return "Liên hệ";
     var v = lab ? p.variants.filter(function(x){ return x.label === lab; })[0] : null;
     return "<b>" + vnd((v || p.variants[0]).price) + "</b>";
-  }).replace(/\[\[([a-z0-9-]+)\]\]/g, function(m, id){ var p = byId[id]; return p ? '<a class="plink" href="#' + id + '">' + esc(p.name) + "</a>" : ""; });
+  }).replace(/\[\[([a-z0-9-]+)\]\]/g, function(m, id){ var p = byId[id]; return p ? '<a class="plink" href="' + plink(p) + '" data-open="' + id + '">' + esc(p.name) + "</a>" : ""; });
 }
 function renderPost(id){
   var a = postById[id]; if (!a) return renderBlog();
   var rel = (a.related || []).map(function(i){ return byId[i]; }).filter(Boolean);
   var others = POSTS.filter(function(x){ return x.id !== a.id; }).slice(0, 4);
-  view.innerHTML = '<div class="bwrap"><div class="wrap"><nav class="crumbs" aria-label="Đường dẫn"><a href="#">Trang chủ</a><span class="sep">›</span><a href="#tin-tuc">Blog</a><span class="sep">›</span><span>' + esc(a.title) + "</span></nav>" +
+  view.innerHTML = '<div class="bwrap"><div class="wrap"><nav class="crumbs" aria-label="Đường dẫn"><a href="./">Trang chủ</a><span class="sep">›</span><a href="tin-tuc/">Tin tức</a><span class="sep">›</span><span>' + esc(a.title) + "</span></nav>" +
     '<div class="art-grid"><article class="article"><h1>' + esc(a.title) + '</h1><div class="meta">Rượu Vĩnh Lợi · ' + vnDate(a.date) + ' · <span class="tag">' + esc(a.tag) + "</span></div>" + bcover(a, "div") + postHtml(a.body) + "</article>" +
-    '<aside class="latest"><h3 class="lt">Bài viết mới nhất</h3>' + others.map(function(x){ return '<button class="li" type="button" data-post="' + x.id + '">' + bcover(x, "div") + '<div><div style="font-size:.75rem;color:var(--muted)">' + vnDate(x.date) + "</div><h4>" + esc(x.title) + "</h4></div></button>"; }).join("") + "</aside></div>" +
+    '<aside class="latest"><h3 class="lt">Bài viết mới nhất</h3>' + others.map(function(x){ return '<a class="li" href="' + R.postUrl(x.id) + '">' + bcover(x, "div") + '<div><div style="font-size:.75rem;color:var(--muted)">' + vnDate(x.date) + "</div><h4>" + esc(x.title) + "</h4></div></a>"; }).join("") + "</aside></div>" +
     (rel.length ? '<h2 class="sec-title" style="margin-top:36px">Sản phẩm nhắc đến</h2><div class="vgrid">' + rel.map(vcard).join("") + "</div>" : "") + "</div></div>";
 }
 
 /* ---------- ROUTER ---------- */
+var at = {view:"home"}; /* trang đang mở, xem R.parse */
 function setNav(){
-  var h = location.hash.slice(1);
+  var c = at.view === "catalog" ? (st.cat === "all" && st.brand && P.some(function(p){ return p.brand === st.brand; }) ? P.filter(function(p){ return p.brand === st.brand; })[0].cat : st.cat) : at.view === "product" ? byId[at.id].cat : "";
   Array.prototype.forEach.call(document.querySelectorAll(".mainnav .ni>a"), function(a){
-    var k = a.dataset.top, on = false;
-    if (h === "tin-tuc" || h.indexOf("blog-") === 0) on = k === "blog";
-    else if (h === "san-pham") on = k === st.cat || (k === "wine" && /red|white|sparkling/.test(st.cat)) || (k === "spirits" && /spirits|liqueur|other|cognac/.test(st.cat) && st.cat !== "cognac") || (k === "cognac" && st.cat === "cognac");
-    a.setAttribute("aria-current", on);
+    var k = a.dataset.top;
+    a.setAttribute("aria-current", k === "blog" ? at.view === "blog" || at.view === "post" : !!c && (k === c || (k === "wine" && /red|white|sparkling/.test(c)) || (k === "spirits" && /spirits|liqueur|other/.test(c))));
   });
 }
 
 /* ---------- MENU (mega menu kiểu danh mục) ---------- */
-function go(o){ return "data-go='" + esc(JSON.stringify(o)) + "'"; }
 function have(f){ return P.some(f); }
 function brandsIn(f){ var s = []; P.forEach(function(p){ if (p.brand && f(p) && s.indexOf(p.brand) < 0) s.push(p.brand); }); return s; }
 function renderNav(){
   var short = function(b){ return b.replace(/^The /, ""); };
-  var mb = function(b){ return "<button type=\"button\" " + go({cat:"whisky", brand:b}) + ">" + esc(b) + "</button>"; };
+  var lk = function(o, text, cls){ return "<a" + (cls ? ' class="' + cls + '"' : "") + ' href="' + href(o) + '">' + esc(text) + "</a>"; };
+  var mb = function(b){ return lk({cat:"whisky", brand:b}, b); };
   var regionCol = function(k){
     var bs = brandsIn(function(p){ return regionOf(p) === k; });
-    return bs.length ? "<div><button type=\"button\" " + go({cat:"whisky", region:k}) + ">" + esc(REGIONS[k]) + "</button>" + bs.map(function(b){ return b === "Ballantine's" ? '<button class="sm" type="button" ' + go({q:"Glenburgie"}) + ">Glenburgie 15</button>" : '<button class="sm" type="button" ' + go({cat:"whisky", brand:b}) + ">" + esc(short(b)) + "</button>"; }).join("") + "</div>" : "";
+    return bs.length ? "<div>" + lk({cat:"whisky", region:k}, REGIONS[k]) + bs.map(function(b){ return b === "Ballantine's" ? lk({q:"Glenburgie"}, "Glenburgie 15", "sm") : lk({cat:"whisky", brand:b}, short(b), "sm"); }).join("") + "</div>" : "";
   };
   var suggest = ["The Macallan","Hibiki","The Balvenie","The Glenlivet","Glenfiddich","Mortlach","Yamazaki","Lagavulin","Talisker"].filter(function(b){ return have(function(p){ return p.brand === b; }); });
   var jp = brandsIn(function(p){ return p.sub === "Whisky Nhật"; });
   var us = brandsIn(function(p){ return /Whisky Mỹ|Whisky Ireland/.test(p.sub); });
-  var col = function(title, items){ return "<div><button type=\"button\" " + go(items[0]) + ">" + esc(title) + "</button>" + items.slice(1).map(function(o){ return '<button class="sm" type="button" ' + go(o.go) + ">" + esc(o.t) + "</button>"; }).join("") + "</div>"; };
+  var col = function(title, items){ return "<div>" + lk(items[0], title) + items.slice(1).map(function(o){ return lk(o.go, o.t, "sm"); }).join("") + "</div>"; };
   var whisky =
     '<div class="mega"><div class="wrap mega-in"><div class="mg-grid">' +
       '<div class="mg-col"><h4>Thương hiệu gợi ý</h4>' + suggest.map(mb).join("") + "</div>" +
-      '<div class="mg-col s3"><h4>Scotch whisky single malt</h4><div class="mg-cols">' + ["speyside","highland","islay","island","campbeltown","lowland"].map(regionCol).join("") + "</div></div>" +
-      '<div class="mg-col"><h4>Japanese whisky</h4>' + jp.map(mb).join("") + "</div>" +
-      '<div class="mg-col s3"><h4>Whisky blended</h4><div class="mg-cols">' +
-        col("Chivas Regal", [{cat:"whisky", brand:"Chivas Regal"}, {t:"Chivas 12", go:{q:"Chivas Regal 12"}}, {t:"Chivas 13 Extra", go:{q:"Chivas Regal Extra 13"}}, {t:"Chivas 18 – bộ sưu tập", go:{q:"Chivas Regal 18", label:"Chivas 18 – bộ sưu tập"}}, {t:"Chivas Mizunara", go:{q:"Mizunara"}}, {t:"Hộp quà Chivas", go:{cat:"gift", brand:"Chivas Regal|Royal Salute", label:"Hộp quà Chivas"}}]) +
-        col("Johnnie Walker", [{cat:"whisky", brand:"Johnnie Walker"}, {t:"Black Label", go:{q:"Black Label"}}, {t:"XR – Extra Rare", go:{q:"Walker XR"}}, {t:"Blue Label", go:{q:"Blue Label"}}, {t:"Hộp quà Johnnie Walker", go:{cat:"gift", brand:"Johnnie Walker", label:"Hộp quà Johnnie Walker"}}]) +
-        col("Chivas Royal Salute", [{q:"Royal Salute", label:"Chivas Royal Salute"}, {t:"Royal Salute 21", go:{q:"Royal Salute 21"}}, {t:"Old & Rare 24 – 38", go:{q:"Royal Salute", cat:"rare", label:"Royal Salute lâu năm"}}]) +
+      '<div class="mg-col s3">' + lk({sub:"Single Malt"}, "Scotch whisky single malt", "mg-head") + '<div class="mg-cols">' + ["speyside","highland","islay","island","campbeltown","lowland"].map(regionCol).join("") + "</div></div>" +
+      '<div class="mg-col">' + lk({sub:"Whisky Nhật"}, "Japanese whisky", "mg-head") + jp.map(mb).join("") + "</div>" +
+      '<div class="mg-col s3">' + lk({sub:"Blended Scotch"}, "Whisky blended", "mg-head") + '<div class="mg-cols">' +
+        col("Chivas Regal", [{cat:"whisky", brand:"Chivas Regal"}, {t:"Chivas 12", go:{q:"Chivas Regal 12"}}, {t:"Chivas 13 Extra", go:{q:"Chivas Regal Extra 13"}}, {t:"Chivas 18 – bộ sưu tập", go:{q:"Chivas Regal 18"}}, {t:"Chivas Mizunara", go:{q:"Mizunara"}}, {t:"Hộp quà Chivas", go:{cat:"gift", brand:"Chivas Regal"}}]) +
+        col("Johnnie Walker", [{cat:"whisky", brand:"Johnnie Walker"}, {t:"Black Label", go:{q:"Black Label"}}, {t:"XR – Extra Rare", go:{q:"Walker XR"}}, {t:"Blue Label", go:{q:"Blue Label"}}, {t:"Hộp quà Johnnie Walker", go:{cat:"gift", brand:"Johnnie Walker"}}]) +
+        col("Chivas Royal Salute", [{q:"Royal Salute"}, {t:"Royal Salute 21", go:{q:"Royal Salute 21"}}, {t:"Old & Rare 24 – 38", go:{q:"Royal Salute", cat:"rare"}}]) +
         "<div>" + ["Ballantine's","Monkey Shoulder"].filter(function(b){ return have(function(p){ return p.brand === b; }); }).map(mb).join("") + "</div>" +
       "</div></div>" +
       '<div class="mg-col"><h4>Whisky Mỹ &amp; Ireland</h4>' + us.map(mb).join("") + "</div>" +
-      '<div class="mg-col s3"><button class="mg-head" type="button" ' + go({cat:"rare", label:"Old & Rare"}) + ' style="width:100%;border-left:0;border-right:0;border-top:0;max-width:300px">Old &amp; Rare</button></div>' +
+      '<div class="mg-col s3">' + lk({cat:"rare"}, "Old & Rare", "mg-head") + "</div>" +
     "</div></div></div>";
-  var wine = '<div class="mega"><div class="wrap mega-in"><div class="mg-gifts">' + [["red","Vang đỏ"],["white","Vang trắng"],["sparkling","Vang nổ & vang ngọt"]].map(function(c){ return '<button class="mg-head" type="button" ' + go({cat:c[0]}) + ">" + esc(c[1]) + "</button>"; }).join("") + "</div></div></div>";
-  var subs = ["Vodka","Gin","Rum","Tequila"].filter(function(s){ return have(function(p){ return p.sub === s; }); });
-  var spirit = '<div class="mega"><div class="wrap mega-in"><div class="mg-gifts">' + subs.map(function(s){ return '<button class="mg-head" type="button" ' + go({cat:"spirits", sub:s}) + ">" + esc(s) + "</button>"; }).join("") +
-    '<button class="mg-head" type="button" ' + go({cat:"liqueur"}) + ">Rượu mùi &amp; rượu sữa</button>" + '<button class="mg-head" type="button" ' + go({cat:"other"}) + ">Sake &amp; set quà</button></div></div></div>";
-  var giftGroups = [{t:"Hộp quà Chivas", b:"Chivas Regal|Royal Salute"}];
-  brandsIn(isGift).forEach(function(b){ if (b !== "Chivas Regal" && b !== "Royal Salute") giftGroups.push({t:"Hộp quà " + short(b), b:b}); });
-  var gift = '<div class="mega"><div class="wrap mega-in"><div class="mg-gifts">' + giftGroups.map(function(g){ return '<button class="mg-head" type="button" ' + go({cat:"gift", brand:g.b, label:g.t}) + ">" + esc(g.t) + "</button>"; }).join("") +
-    '<button class="mg-head" type="button" ' + go({cat:"gift"}) + ">Tất cả hộp quà Tết</button></div></div></div>";
-  var item = function(top, label, goObj, mega, cls){ return '<div class="ni"><a href="#san-pham" data-top="' + top + '" ' + (goObj ? go(goObj) : "") + (cls ? ' class="' + cls + '"' : "") + ">" + label + "</a>" + (mega ? '<button class="tg" type="button" aria-label="Mở danh mục ' + label + '">+</button>' + mega : "") + "</div>"; };
+  var drop = function(items){ return '<div class="mega"><div class="wrap mega-in"><div class="mg-gifts">' + items.map(function(i){ return lk(i[0], i[1], "mg-head"); }).join("") + "</div></div></div>"; };
+  var wine = drop([[{cat:"red"}, "Vang đỏ"], [{cat:"white"}, "Vang trắng"], [{cat:"sparkling"}, "Vang nổ & vang ngọt"]]);
+  var spirit = drop(["Vodka","Gin","Rum","Tequila"].filter(function(s){ return have(function(p){ return p.sub === s; }); }).map(function(s){ return [{cat:"spirits", sub:s}, s]; }).concat([[{cat:"liqueur"}, "Rượu mùi & rượu sữa"], [{cat:"other"}, "Sake & set quà"]]));
+  var gift = drop(brandsIn(isGift).sort(function(a, b){ return (b === "Chivas Regal") - (a === "Chivas Regal"); }).map(function(b){ return [{cat:"gift", brand:b}, "Hộp quà " + (b === "Chivas Regal" ? "Chivas" : short(b))]; }).concat([[{cat:"gift"}, "Tất cả hộp quà Tết"]]));
+  var item = function(top, label, u, mega, cls){ return '<div class="ni"><a href="' + u + '" data-top="' + top + '"' + (cls ? ' class="' + cls + '"' : "") + ">" + label + "</a>" + (mega ? '<button class="tg" type="button" aria-label="Mở danh mục ' + label + '">+</button>' + mega : "") + "</div>"; };
   $("#mainnav").innerHTML =
-    item("whisky", "Rượu Whisky", {cat:"whisky"}, whisky) +
-    item("cognac", "Cognac", {cat:"cognac"}) +
-    item("wine", "Rượu vang", {cat:"red"}, wine) +
-    item("spirits", "Rượu mạnh khác", {cat:"spirits"}, spirit) +
-    '<div class="ni"><a href="#tin-tuc" data-top="blog">Tin tức</a></div>' +
-    item("gift", "Quà Tết", {cat:"gift"}, gift, "hot");
-}
-/* ---------- SEO: tiêu đề, mô tả, canonical, schema theo từng trang ---------- */
+    item("whisky", "Rượu Whisky", href({cat:"whisky"}), whisky) +
+    item("cognac", "Cognac", href({cat:"cognac"})) +
+    item("wine", "Rượu vang", href({cat:"red"}), wine) +
+    item("spirits", "Rượu mạnh khác", href({cat:"spirits"}), spirit) +
+    item("blog", "Tin tức", "tin-tuc/") +
+    item("gift", "Quà Tết", href({cat:"gift"}), gift, "hot");
+}/* ---------- SEO: tiêu đề, mô tả, canonical, schema theo từng trang ---------- */
 function headEl(sel, make){ var el = document.head.querySelector(sel); if (!el) { el = make(); document.head.appendChild(el); } return el; }
 function setMetaTag(attr, key, val){ headEl("meta[" + attr + '="' + key + '"]', function(){ var m = document.createElement("meta"); m.setAttribute(attr, key); return m; }).setAttribute("content", val); }
-function clip(s, n){ s = String(s || "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s; }
 function setMeta(o){
-  var title = o.title + (o.bare ? "" : " | Rượu Vĩnh Lợi");
-  document.title = title;
+  var im = R.abs(o.image || "assets/og-cover.jpg");
+  document.title = o.title;
   setMetaTag("name", "description", o.desc);
-  setMetaTag("property", "og:title", title);
-  setMetaTag("property", "og:description", o.desc);
-  setMetaTag("property", "og:url", abs(o.url));
-  setMetaTag("property", "og:image", abs(o.image || "assets/og-cover.jpg"));
+  setMetaTag("name", "robots", o.noindex ? "noindex,follow" : "index,follow,max-image-preview:large");
+  setMetaTag("property", "og:title", o.title); setMetaTag("property", "og:description", o.desc); setMetaTag("property", "og:url", R.abs(o.url));
+  setMetaTag("property", "og:image", im); setMetaTag("property", "og:image:secure_url", im); setMetaTag("property", "og:image:alt", o.title); setMetaTag("name", "twitter:image", im);
   setMetaTag("property", "og:type", o.type || "website");
-  headEl('link[rel="canonical"]', function(){ var l = document.createElement("link"); l.rel = "canonical"; return l; }).href = abs(o.url);
+  headEl('link[rel="canonical"]', function(){ var l = document.createElement("link"); l.rel = "canonical"; return l; }).href = R.abs(o.url);
   var ld = headEl("#ldPage", function(){ var s = document.createElement("script"); s.type = "application/ld+json"; s.id = "ldPage"; return s; });
   ld.textContent = o.ld ? JSON.stringify(o.ld) : "{}";
 }
-function crumbLd(items){ return {"@type":"BreadcrumbList", itemListElement: items.map(function(it, i){ return {"@type":"ListItem", position:i + 1, name:it[0], item:abs(it[1])}; })}; }
-function metaFor(h){
-  if (!h) return {title:"Rượu Vĩnh Lợi – Whisky, Cognac, Vang nhập khẩu chính hãng", bare:true, url:"", desc:"Rượu Vĩnh Lợi – rượu ngoại nhập khẩu chính ngạch từ 1990: whisky Macallan, Chivas, Johnnie Walker, Hibiki, cognac Hennessy, vang Pháp, Ý, Chile và hộp quà Tết 2026. Giá niêm yết rõ ràng, giao tận nơi."};
-  if (h === "san-pham") {
-    var t = st.label || st.brand.split("|")[0] || (st.region ? "Single Malt " + REGIONS[st.region] : "") || st.sub || CATS[st.cat] || CATS.all;
-    return {title:t + " chính hãng, giá tốt", url:"", desc:"Bảng giá " + t.toLowerCase() + " nhập khẩu chính ngạch tại Rượu Vĩnh Lợi. Đầy đủ phiên bản, hộp quà, giao tận nơi."};
-  }
-  if (h === "tin-tuc") return {title:"Tin tức & kiến thức về rượu", url:"tin-tuc/", desc:"Kiến thức whisky, cognac, rượu vang: cách đọc nhãn, phân biệt dòng rượu, thưởng thức và chọn quà biếu Tết."};
-  if (h.indexOf("blog-") === 0 && postById[h.slice(5)]) {
-    var a = postById[h.slice(5)], c = byId[a.cover];
-    return {title:a.title, url:"tin-tuc/" + a.id + ".html", desc:clip(a.excerpt, 158), image:c && c.img, type:"article",
-      ld:{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting", headline:a.title, description:a.excerpt, datePublished:a.date, dateModified:a.date, image:c ? abs(c.img) : abs("assets/og-cover.jpg"), mainEntityOfPage:abs("tin-tuc/" + a.id + ".html"), author:{"@type":"Organization", name:"Rượu Vĩnh Lợi"}, publisher:{"@type":"Organization", name:"Rượu Vĩnh Lợi", logo:{"@type":"ImageObject", url:abs("assets/logo-emblem-navy.png")}}}, crumbLd([["Trang chủ",""],["Tin tức","tin-tuc/"],[a.title,"tin-tuc/" + a.id + ".html"]])]}};
-  }
-  var p = byId[h];
-  if (p) {
-    var pr = price(p), offers = p.variants.filter(function(v){ return v.price != null; });
-    return {title:p.name + " chính hãng" + (pr != null ? " – giá " + vnd(pr) : ""), url:plink(p), image:p.img, type:"product",
-      desc:clip(p.name + (pr != null ? " giá " + vnd(pr) : "") + ". " + p.desc, 158),
-      ld:{"@context":"https://schema.org","@graph":[{"@type":"Product", name:p.name, sku:p.id, description:p.desc, image:(p.gallery || [p.img]).filter(Boolean).map(abs), brand:p.brand ? {"@type":"Brand", name:p.brand} : undefined, category:p.sub,
-        offers: offers.length ? (offers.length === 1 ? {"@type":"Offer", priceCurrency:"VND", price:offers[0].price, availability:"https://schema.org/InStock", url:abs(plink(p)), itemCondition:"https://schema.org/NewCondition"}
-          : {"@type":"AggregateOffer", priceCurrency:"VND", lowPrice:Math.min.apply(null, offers.map(function(v){ return v.price; })), highPrice:Math.max.apply(null, offers.map(function(v){ return v.price; })), offerCount:offers.length, availability:"https://schema.org/InStock"}) : undefined},
-        crumbLd([["Trang chủ",""],[CATS[p.cat] || "Sản phẩm",""],[p.name, plink(p)]])]}};
-  }
-  return metaFor("");
-}
 
-function route(){
-  var h = decodeURIComponent(location.hash.slice(1));
-  if (!h && window.VL_START) h = window.VL_START; /* trang tĩnh sp/…, tin-tuc/… */
-  autoBanner(false); cur = null; hideAll();
-  if (!h) renderHome();
-  else if (h === "san-pham") renderCatalog();
-  else if (h === "tin-tuc") renderBlog();
-  else if (h.indexOf("blog-") === 0) renderPost(h.slice(5));
-  else if (h === "thuong-hieu") { renderHome(); setTimeout(function(){ var b = $("#brands"); if (b) b.scrollIntoView(); }, 30); }
-  else if (byId[h]) renderProduct(h);
+/* ---------- ROUTER: địa chỉ thật + History API ---------- */
+var ROOT = new URL("./", document.baseURI); /* gốc web, lấy từ thẻ <base> nên không đổi khi pushState */
+function relOf(u){ return u.origin === ROOT.origin && u.pathname.indexOf(ROOT.pathname) === 0 ? decodeURIComponent(u.pathname.slice(ROOT.pathname.length)) : null; }
+/* địa chỉ kiểu cũ (#macallan-18, #san-pham, #tin-tuc, #blog-…) -> địa chỉ thật */
+function legacy(hash){
+  var k = ""; try { k = decodeURIComponent(String(hash || "").slice(1)); } catch(e) {}
+  if (!k) return null;
+  if (byId[k]) return R.productUrl(k);
+  if (k === "san-pham") return R.url(blank());
+  if (k === "tin-tuc") return "tin-tuc/";
+  if (k.indexOf("blog-") === 0 && postById[k.slice(5)]) return R.postUrl(k.slice(5));
+  return null;
+}
+function keepY(){ try { history.replaceState({y: window.scrollY}, ""); } catch(e) {} }
+function navigate(u, replace){
+  u = new URL(u, ROOT);
+  if (!replace) keepY();
+  try { history[replace ? "replaceState" : "pushState"]({y: 0}, "", u.href); } catch(e) { location.href = u.href; return; }
+  route(0); if (!replace) seen();
+}
+function render(){
+  at = R.parse(relOf(new URL(location.href)) || "", location.search);
+  if (at.view === "missing" && !window.VL_404 && !/^(sp|tin-tuc|danh-muc|thuong-hieu|loai|vung|muc-gia)\//.test(relOf(new URL(location.href)) || "")) at = {view:"home"};
+  autoBanner(false); cur = null;
+  if (at.view === "catalog") { st = at.st; renderCatalog(); }
+  else if (at.view === "product") renderProduct(at.id);
+  else if (at.view === "post") renderPost(at.id);
+  else if (at.view === "blog") renderBlog();
+  else if (at.view === "missing") renderMissing();
   else renderHome();
-  setNav(); setMeta(metaFor(h === "thuong-hieu" ? "" : h));
-  if (h !== "thuong-hieu") window.scrollTo(0, 0);
-  closeNav();
+  $("#q").value = $("#q2").value = at.view === "catalog" ? st.q : "";
+  setNav(); setMeta(R.meta(at));
+}
+function route(y){
+  var old = legacy(location.hash);
+  if (old) { try { history.replaceState({y: 0}, "", new URL(old, ROOT).href); } catch(e) {} }
+  hideAll(); closeSg(); render(); closeNav();
+  var anchor = location.hash.length > 1 && !y ? document.getElementById(location.hash === "#thuong-hieu" ? "brands" : location.hash.slice(1)) : null;
+  if (anchor) setTimeout(function(){ anchor.scrollIntoView(); }, 30);
+  else window.scrollTo({top: y || 0, left: 0, behavior: "instant"});
+}
+function renderMissing(){
+  view.innerHTML = '<div class="page-sand"><div class="wrap"><div class="cat-head" style="padding-top:28px"><h1>Không tìm thấy trang</h1><p>Sản phẩm có thể đã ngừng bán hoặc địa chỉ bị gõ sai. Hãy thử tìm kiếm hoặc xem các mục dưới đây.</p></div>' + priceChips(blank()) + '<div class="panel cat-intro">' + landingLinks(["cat","brand"], "") + "</div></div></div>";
 }
 /* đóng menu điện thoại (burger) + thu các mục đang mở rộng */
 function closeNav(){
@@ -950,7 +981,9 @@ function closeNav(){
   $("#burger").setAttribute("aria-expanded", "false");
   document.querySelectorAll(".ni.open").forEach(function(n){ n.classList.remove("open"); var b = n.querySelector(".tg"); if (b) b.textContent = "+"; });
 }
-function goCatalog(){ closeNav(); if (location.hash === "#san-pham") { renderCatalog(); setNav(); setMeta(metaFor("san-pham")); window.scrollTo(0, 0); } else location.hash = "san-pham"; }
+function openCatalog(o){ navigate(R.url(blank(o))); }
+/* đổi bộ lọc ngay trong trang danh mục: cập nhật địa chỉ (chia sẻ, tải lại vẫn giữ bộ lọc), không cuộn lên đầu */
+function refilter(){ try { history.replaceState({y: window.scrollY}, "", new URL(R.url(st), ROOT).href); } catch(e) {} renderCatalog(); setNav(); setMeta(R.meta({view:"catalog", st:st})); $("#q").value = $("#q2").value = st.q; }
 
 /* ---------- CART ---------- */
 function saveCart(){ store("vl-cart", cart); }
@@ -968,17 +1001,68 @@ function addCart(id, sku, qty){
 function renderCart(){
   cart = cart.filter(function(it){ return lineOf(it) && it.qty > 0; }); badge();
   var body = $("#cartBody"), foot = $("#cartFoot");
-  if (!cart.length) { body.innerHTML = '<div class="empty" style="margin:18px">Giỏ hàng đang trống.</div>'; foot.innerHTML = '<button class="btn btn-outline" type="button" data-close>Tiếp tục mua sắm</button>'; return; }
+  if (!cart.length) { $("#cartTitle").textContent = "Giỏ hàng"; body.innerHTML = '<div class="empty" style="margin:18px">Giỏ hàng đang trống.</div>'; foot.innerHTML = '<button class="btn btn-outline" type="button" data-close>Tiếp tục mua sắm</button>'; return; }
+  $("#cartTitle").textContent = "Giỏ hàng & đặt hàng";
   var total = 0, contact = false, c = store("vl-customer") || {};
   body.innerHTML = cart.map(function(it, i){
     var l = lineOf(it); if (l.v.price == null) contact = true; else total += l.v.price * it.qty;
     return '<div class="ci"><img src="' + esc(img(l.p, l.v)) + '" alt=""><div><b>' + esc(l.p.name) + "</b><span>" + esc(l.p.variants.length > 1 ? l.v.label : (vol(l.p) || "")) + '</span><span class="p">' + (l.v.price == null ? "Giá liên hệ" : vnd(l.v.price * it.qty)) + "</span></div>" +
       '<div class="ctl"><div class="qty"><button type="button" data-cq="' + i + '" data-d="-1" aria-label="Giảm">−</button><output>' + it.qty + '</output><button type="button" data-cq="' + i + '" data-d="1" aria-label="Tăng">+</button></div><button class="rm" type="button" data-rm="' + i + '">Xoá</button></div></div>';
-  }).join("") + '<div class="fields"><div class="ftitle" style="margin:0">Thông tin nhận hàng</div>' +
-    '<label for="cName">Họ tên<input id="cName" autocomplete="name" value="' + esc(c.name) + '"></label><label for="cPhone">Số điện thoại<input id="cPhone" type="tel" autocomplete="tel" value="' + esc(c.phone) + '"></label>' +
-    '<label for="cAddr">Địa chỉ giao hàng<input id="cAddr" autocomplete="street-address" value="' + esc(c.addr) + '"></label><label for="cNote">Ghi chú<textarea id="cNote" rows="2">' + esc(c.note) + "</textarea></label></div><div id=\"obox\"></div>";
+  }).join("") + '<form class="fields" id="orderForm" novalidate><div class="ftitle" style="margin:0">Thông tin nhận hàng</div>' +
+    '<label for="cPhone"><span>Số điện thoại <b class="req">*</b></span><input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Vĩnh Lợi gọi số này để xác nhận" value="' + esc(c.phone) + '"><span class="er" id="ePhone" role="alert" hidden></span></label>' +
+    '<label for="cName"><span>Họ tên <b class="req">*</b></span><input id="cName" autocomplete="name" value="' + esc(c.name) + '"><span class="er" id="eName" role="alert" hidden></span></label>' +
+    '<label for="cAddr">Địa chỉ giao hàng<input id="cAddr" autocomplete="street-address" placeholder="Bỏ trống nếu nhận tại 9B Phan Bội Châu" value="' + esc(c.addr) + '"></label><label for="cNote">Ghi chú<textarea id="cNote" rows="2" placeholder="Giờ nhận hàng, xuất hoá đơn, gói quà…">' + esc(c.note) + '</textarea></label>' +
+    '<div class="hp" aria-hidden="true"><label>Website<input id="cWeb" tabindex="-1" autocomplete="off"></label></div><button type="submit" hidden></button></form><div id="obox"></div>';
   foot.innerHTML = '<div class="total"><span>Tạm tính<small>' + count() + " chai" + (contact ? " · có mặt hàng giá liên hệ" : "") + "</small></span><span>" + vnd(total) + "</span></div>" +
-    '<button class="btn btn-orange" type="button" id="sendOrder">Gửi đơn qua Zalo</button>';
+    '<button class="btn btn-orange" type="button" id="placeOrder">Đặt hàng</button><button class="lk2" type="button" id="sendOrder">Hoặc gửi đơn qua Zalo</button>';
+}
+/* giữ thông tin đang gõ khi giỏ hàng vẽ lại (đổi số lượng, xoá món) */
+function keepForm(){ if ($("#cPhone")) store("vl-customer", {name:val("#cName"), phone:val("#cPhone"), addr:val("#cAddr"), note:val("#cNote")}); }
+function phoneOf(s){
+  var d = String(s).replace(/[^\d+]/g, "").replace(/^(\+?84)(?=\d{9,10}$)/, "0");
+  return /^0\d{9,10}$/.test(d) || /^\+\d{8,15}$/.test(d) ? d : "";
+}
+function fieldErr(inp, er, msg){ $(inp).classList.toggle("bad", !!msg); $(inp).setAttribute("aria-invalid", !!msg); $(er).hidden = !msg; $(er).textContent = msg || ""; }
+var sending = false;
+/* đặt hàng ngay trên web: ghi đơn vào Firestore (web_orders) -> trang quản trị báo có đơn mới.
+   Không gửi được (mất mạng, chưa cấu hình) thì chuyển sang gửi qua Zalo để không mất đơn. */
+function placeOrder(){
+  if (sending || !cart.length) return;
+  var ph = phoneOf(val("#cPhone")), nm = val("#cName");
+  fieldErr("#cPhone", "#ePhone", ph ? "" : val("#cPhone") ? "Số điện thoại chưa đúng, vd 0912 345 678" : "Vui lòng nhập số điện thoại");
+  fieldErr("#cName", "#eName", nm ? "" : "Vui lòng nhập họ tên");
+  if (!ph || !nm) { var bad = $(!ph ? "#cPhone" : "#cName"); bad.focus(); bad.scrollIntoView({block:"center"}); return; }
+  $("#cPhone").value = ph; keepForm();
+  var total = 0, contact = false, items = cart.map(function(it){
+    var l = lineOf(it), pr = l.v.price; if (pr == null) contact = true; else total += pr * it.qty;
+    return {id:l.p.id, sku:String(l.v.sku || ""), name:l.p.name, label:l.p.variants.length > 1 ? l.v.label : (vol(l.p) || ""), price:pr == null ? null : pr, qty:it.qty};
+  });
+  var o = {name:nm.slice(0, 80), phone:ph, addr:val("#cAddr").slice(0, 200), note:val("#cNote").slice(0, 500), items:items, total:total, n:count(), contact:contact};
+  if (val("#cWeb")) { orderDone(Object.assign({code:"VL"}, o)); return; } /* máy tự điền biểu mẫu */
+  var b = $("#placeOrder"), text = orderText(); sending = true; b.disabled = true; b.textContent = "Đang gửi đơn…";
+  (C ? C.placeOrder(o) : Promise.reject(new Error("offline"))).then(function(code){
+    sending = false; o.code = code; tk("order", {n:o.n, total:total}); orderDone(o, text);
+  }, function(){
+    sending = false; b.disabled = false; b.textContent = "Đặt hàng";
+    zaloOrder("Chưa gửi được đơn trên web. Đơn đã được chép sẵn, bấm “Mở Zalo” rồi dán vào khung chat để gửi cho Vĩnh Lợi.");
+  });
+}
+function orderDone(o, text){
+  var c = store("vl-customer") || {}; c.note = ""; store("vl-customer", c);
+  cart = []; saveCart(); badge();
+  $("#cartTitle").textContent = "Đã đặt hàng";
+  $("#cartBody").innerHTML = '<div class="done" role="status"><div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><h3>Cảm ơn quý khách</h3><div><p style="margin-bottom:6px">Mã đơn hàng</p><div class="code">' + esc(o.code) + "</div></div><p>Vĩnh Lợi sẽ gọi số <b>" + esc(o.phone) + "</b> để xác nhận đơn và thời gian giao.</p>" +
+    "<ul>" + o.items.map(function(i){ return "<li><span>" + esc(i.name + (i.label ? " – " + i.label : "")) + " × " + i.qty + "</span><b>" + (i.price == null ? "Liên hệ" : vnd(i.price * i.qty)) + "</b></li>"; }).join("") + "<li><b>Tạm tính</b><b>" + vnd(o.total) + "</b></li></ul></div>";
+  $("#cartBody").scrollTop = 0;
+  $("#cartFoot").innerHTML = '<button class="btn btn-orange" type="button" data-close>Tiếp tục mua sắm</button><button class="lk2" type="button" data-hotline>Cần gấp? Gọi Hotline</button>';
+}
+/* gửi đơn qua Zalo: chép nội dung đơn rồi mở khung chat */
+function zaloOrder(msg){
+  var text = orderText(), ob = $("#obox");
+  ob.innerHTML = '<div class="obox"><b>Đơn hàng đã được chép</b><span>' + esc(msg || "Bấm “Mở Zalo”, dán nội dung vào khung chat rồi gửi. Vĩnh Lợi sẽ gọi lại xác nhận.") + '</span><textarea id="oTxt" readonly></textarea><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-orange" target="_blank" rel="noopener" href="https://zalo.me/' + Z.join("") + '">Mở Zalo</a><button class="btn btn-outline" type="button" id="recopy">Chép lại</button></div></div>';
+  $("#oTxt").value = text;
+  copy(text, $("#oTxt")).then(function(ok){ toast(ok ? "Đã chép đơn hàng" : "Hãy chép nội dung đơn bên dưới"); });
+  setTimeout(function(){ ob.scrollIntoView({block:"nearest"}); }, 40);
 }
 function val(s){ var el = $(s); return el ? el.value.trim() : ""; }
 function orderText(){
@@ -1027,24 +1111,27 @@ var tt; function toast(m){ var t = $("#toast"); t.textContent = m; t.classList.a
 
 /* ---------- events ---------- */
 document.addEventListener("click", function(e){
-  var t = e.target.closest("[data-sec],[data-go],.tg,[data-zalo],[data-hotline],[data-open],[data-nav],[data-brand],[data-post],[data-add],[data-wish],[data-close],[data-h],[data-hd],[data-bs],[data-g],[data-gi],[data-vi],[data-q],[data-sort],[data-cq],[data-rm],[data-jump],#brandMore,#clearF,#cartBtn,#wishBtn,#burger,#pdAdd,#pdBuy,#sendOrder,#recopy,#scrim");
+  /* liên kết trong web: mở ngay trong trang; Ctrl/Shift/chuột giữa vẫn mở tab mới như thường */
+  var ln = e.target.closest("a[href]");
+  if (ln && !ln.target && !ln.dataset.sec && !ln.dataset.jump) {
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var lu = new URL(ln.href), rel = /^https?:|^file:/.test(lu.protocol) ? relOf(lu) : null;
+    if (rel == null || R.parse(rel, lu.search).view === "missing") return;
+    e.preventDefault();
+    var ni = ln.closest(".ni"); if (ni) { ni.classList.add("shut"); ni.addEventListener("mouseleave", function f(){ ni.classList.remove("shut"); ni.removeEventListener("mouseleave", f); }); }
+    if (document.activeElement) document.activeElement.blur();
+    if (ln.classList.contains("pr-chip") && at.view === "catalog") { st = R.parse(rel, lu.search).st; refilter(); return; }
+    if (ln.closest(".sg")) remember(ln);
+    navigate(lu.href); return;
+  }
+  var t = e.target.closest("[data-sec],.tg,[data-zalo],[data-hotline],[data-add],[data-wish],[data-close],[data-h],[data-hd],[data-bs],[data-g],[data-gi],[data-vi],[data-q],[data-sort],[data-cq],[data-rm],[data-jump],[data-forget],#brandMore,#clearF,#cartBtn,#wishBtn,#burger,#pdAdd,#pdBuy,#placeOrder,#sendOrder,#recopy,#scrim");
   if (!t) return;
   if (t.hasAttribute("data-zalo")) { zalo(); return; }
   if (t.hasAttribute("data-hotline")) { hotline(); return; }
-  if (t.dataset.open) { e.preventDefault(); location.hash = t.dataset.open; return; }
-  if (t.dataset.sec) { var sec = document.getElementById(t.dataset.sec); if (sec) sec.scrollIntoView({behavior: reduce ? "auto" : "smooth"}); return; }
-  if (t.dataset.go) {
-    e.preventDefault();
-    try { st = blank(JSON.parse(t.dataset.go)); } catch(err) { st = blank(); }
-    var ni = t.closest(".ni"); if (ni) { ni.classList.add("shut"); ni.addEventListener("mouseleave", function f(){ ni.classList.remove("shut"); ni.removeEventListener("mouseleave", f); }); }
-    if (document.activeElement) document.activeElement.blur();
-    goCatalog(); return;
-  }
+  if (t.dataset.sec) { e.preventDefault(); var sec = document.getElementById(t.dataset.sec); if (sec) sec.scrollIntoView({behavior: reduce ? "auto" : "smooth"}); return; }
   if (t.classList.contains("tg")) { var p0 = t.parentNode; p0.classList.remove("shut"); p0.classList.toggle("open"); t.textContent = p0.classList.contains("open") ? "−" : "+"; return; }
-  if (t.dataset.nav) { e.preventDefault(); st = blank({cat: t.dataset.nav}); goCatalog(); return; }
-  if (t.dataset.brand) { e.preventDefault(); st = blank({brand: t.dataset.brand}); goCatalog(); return; }
-  if (t.dataset.post) { e.preventDefault(); location.hash = "blog-" + t.dataset.post; return; }
-  if (t.dataset.jump) { e.preventDefault(); if (location.hash) location.hash = "thuong-hieu"; else { var b = $("#" + t.dataset.jump); if (b) b.scrollIntoView(); } return; }
+  if (t.dataset.jump) { e.preventDefault(); if (at.view !== "home") navigate("./"); var b = $("#" + t.dataset.jump); if (b) b.scrollIntoView(); return; }
+  if (t.hasAttribute("data-forget")) { store("vl-recent", []); var fi = t.closest("form").querySelector("input"); fi.focus(); openSg(fi); return; }
   if (t.dataset.add) { var p = byId[t.dataset.add]; addCart(p.id, t.dataset.sku || p.variants[0].sku, 1); toast("Đã thêm " + p.name + " vào giỏ"); return; }
   if (t.dataset.wish) {
     var i = wish.indexOf(t.dataset.wish); if (i >= 0) wish.splice(i, 1); else wish.push(t.dataset.wish);
@@ -1065,44 +1152,114 @@ document.addEventListener("click", function(e){
     return;
   }
   if (t.dataset.q) { cur.qty = Math.max(1, Math.min(99, cur.qty + (+t.dataset.q))); $("#pdQty").textContent = cur.qty; return; }
-  if (t.dataset.sort) { st.sort = st.sort === t.dataset.sort ? "" : t.dataset.sort; renderCatalog(); return; }
-  if (t.dataset.cq) { var it = cart[+t.dataset.cq]; it.qty = Math.max(1, Math.min(99, it.qty + (+t.dataset.d))); saveCart(); renderCart(); return; }
-  if (t.dataset.rm) { cart.splice(+t.dataset.rm, 1); saveCart(); renderCart(); return; }
+  if (t.dataset.sort) { st.sort = st.sort === t.dataset.sort ? "" : t.dataset.sort; refilter(); return; }
+  if (t.dataset.cq) { var it = cart[+t.dataset.cq]; it.qty = Math.max(1, Math.min(99, it.qty + (+t.dataset.d))); saveCart(); keepForm(); renderCart(); return; }
+  if (t.dataset.rm) { cart.splice(+t.dataset.rm, 1); saveCart(); keepForm(); renderCart(); return; }
   if (t.id === "brandMore") { brandsOpen = !brandsOpen; $("#brandGrid").innerHTML = brandsHtml(); return; }
-  if (t.id === "clearF") { st = blank(); $("#q").value = ""; renderCatalog(); return; }
+  if (t.id === "clearF") { st = blank(); refilter(); return; }
   if (t.id === "cartBtn") { renderCart(); show($("#cart")); return; }
-  if (t.id === "wishBtn") { st = blank({cat:"wish"}); goCatalog(); return; }
+  if (t.id === "wishBtn") { openCatalog({cat:"wish"}); return; }
   if (t.id === "burger") { var n = $("#mainnav"); n.classList.toggle("open"); t.setAttribute("aria-expanded", n.classList.contains("open")); return; }
   if (t.id === "pdAdd" || t.id === "pdBuy") {
     var v2 = cur.p.variants[cur.vi]; addCart(cur.p.id, v2.sku, cur.qty);
     if (t.id === "pdBuy") { renderCart(); show($("#cart")); } else toast("Đã thêm " + cur.qty + " × " + cur.p.name);
     return;
   }
-  if (t.id === "sendOrder") {
-    var text = orderText(), ob = $("#obox");
-    ob.innerHTML = '<div class="obox"><b>Đơn hàng đã được chép</b><span>Bấm “Mở Zalo”, dán nội dung vào khung chat rồi gửi. Vĩnh Lợi sẽ gọi lại xác nhận.</span><textarea id="oTxt" readonly></textarea><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-orange" target="_blank" rel="noopener" href="https://zalo.me/' + Z.join("") + '">Mở Zalo</a><button class="btn btn-outline" type="button" id="recopy">Chép lại</button></div></div>';
-    $("#oTxt").value = text;
-    copy(text, $("#oTxt")).then(function(ok){ toast(ok ? "Đã chép đơn hàng" : "Hãy chép nội dung đơn bên dưới"); });
-    setTimeout(function(){ ob.scrollIntoView({block:"nearest"}); }, 40);
-    return;
-  }
+  if (t.id === "placeOrder") { placeOrder(); return; }
+  if (t.id === "sendOrder") { zaloOrder(); return; }
   if (t.id === "recopy") { copy($("#oTxt").value, $("#oTxt")).then(function(ok){ toast(ok ? "Đã chép đơn hàng" : "Hãy bôi đen và chép"); }); return; }
 });
 document.addEventListener("change", function(e){
-  if (e.target.id === "fCat") { st.cat = e.target.value; renderCatalog(); }
-  if (e.target.id === "fBrand") { st.brand = e.target.value; renderCatalog(); }
-  if (e.target.id === "fPrice") { st.price = e.target.value; renderCatalog(); }
-  if (e.target.id === "fRegion") { st.region = e.target.value; st.label = ""; renderCatalog(); }
+  if (e.target.id === "fCat") { st.cat = e.target.value; if (st.cat !== "whisky") st.region = ""; st.sub = ""; refilter(); }
+  if (e.target.id === "fBrand") { st.brand = e.target.value; refilter(); }
+  if (e.target.id === "fRegion") { st.region = e.target.value; if (st.region && st.cat === "all") st.cat = "whisky"; refilter(); }
 });
-function doSearch(e, inp){ e.preventDefault(); st = blank({q: inp.value.trim()}); goCatalog(); }
-$("#searchForm").addEventListener("submit", function(e){ doSearch(e, $("#q")); });
-$("#searchForm2").addEventListener("submit", function(e){ doSearch(e, $("#q2")); });
+document.addEventListener("submit", function(e){
+  if (e.target.id === "orderForm") { e.preventDefault(); placeOrder(); return; }
+  if (!e.target.hasAttribute("data-priceform")) return;
+  e.preventDefault();
+  var a = S.money(val("#pMin")), b = S.money(val("#pMax"));
+  if (a == null && b == null) { toast("Nhập giá, ví dụ 500k hoặc 2tr"); return; }
+  if (a != null && b != null && a > b) { var x = a; a = b; b = x; }
+  if (document.activeElement) document.activeElement.blur();
+  if (at.view === "catalog") { st.min = a || 0; st.max = b; refilter(); } else openCatalog({min:a || 0, max:b});
+});
+document.addEventListener("input", function(e){ if (e.target.id === "cPhone") fieldErr("#cPhone", "#ePhone", ""); if (e.target.id === "cName") fieldErr("#cName", "#eName", ""); });
+
+/* ---------- gợi ý tìm kiếm ---------- */
+var sgInp = null, sgAt = -1;
+function sgBox(inp){
+  var f = inp.form, b = f.querySelector(".sg");
+  if (!b) { b = document.createElement("div"); b.className = "sg"; b.id = inp.getAttribute("aria-controls"); b.setAttribute("role", "listbox"); b.hidden = true; f.appendChild(b); }
+  return b;
+}
+function closeSg(){ if (!sgInp) return; sgBox(sgInp).hidden = true; sgInp.setAttribute("aria-expanded", "false"); sgInp.removeAttribute("aria-activedescendant"); sgInp = null; sgAt = -1; }
+function remember(x){
+  var q = typeof x === "string" ? x : x.dataset.key || (sgInp && sgInp.value.trim()); if (!q || q.length < 2) return;
+  var L = (store("vl-recent") || []).filter(function(k){ return fold(k) !== fold(q); }); L.unshift(q.slice(0, 60)); store("vl-recent", L.slice(0, 5));
+}
+var ICO = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+function openSg(inp){
+  if (sgInp && sgInp !== inp) closeSg();
+  sgInp = inp; sgAt = -1;
+  var q = inp.value.trim(), box = sgBox(inp), h = "";
+  var chip = function(k){ return '<a href="' + href({q:k}) + '" data-key="' + esc(k) + '">' + esc(k) + "</a>"; };
+  if (!q) {
+    var rec = store("vl-recent") || [];
+    if (rec.length) h += '<div class="sg-h">Tìm gần đây <button type="button" data-forget style="border:0;background:none;color:var(--orange-2);cursor:pointer;font:inherit;text-transform:none;letter-spacing:0">Xoá</button></div><div class="sg-chips">' + rec.map(chip).join("") + "</div>";
+    h += '<div class="sg-h">Tìm nhiều</div><div class="sg-chips">' + S.POPULAR.map(chip).join("") + "</div>";
+    h += '<div class="sg-h">Theo khoảng giá</div><div class="sg-chips">' + R.PRICES.map(function(r){ return '<a href="' + href({min:r.min, max:r.max}) + '">' + esc(r.name) + "</a>"; }).join("") + "</div>";
+  } else {
+    var x = S.suggest(P, q);
+    if (x.price && x.price.n) h += '<a class="sg-row" href="' + esc(x.price.url) + '">' + ICO + "<span>" + esc(x.price.name) + "</span><small>" + x.price.n + " chai</small></a>";
+    if (x.terms.length) h += '<div class="sg-h">Từ khoá gợi ý</div>' + x.terms.map(function(t){ return '<a class="sg-row" href="' + esc(t.url) + '" data-key="' + esc(t.name) + '">' + ICO + "<span>" + esc(t.name) + "</span><small>" + t.n + " sản phẩm</small></a>"; }).join("");
+    if (x.products.length) h += '<div class="sg-h">Sản phẩm</div>' + x.products.map(function(p){ return '<a class="sg-row" href="' + plink(p) + '" data-open="' + p.id + '"><img src="' + esc(img(p)) + '" alt=""><span>' + esc(p.name) + "</span><b>" + vnd(price(p)) + "</b></a>"; }).join("");
+    if (x.total > x.products.length) h += '<a class="sg-row all" href="' + href(queryState(q)) + '"><span>Xem tất cả ' + x.total + " kết quả ›</span></a>";
+    if (!x.total) h += '<div class="sg-none">Chưa thấy “' + esc(q) + "”. Thử từ ngắn hơn hoặc tìm theo giá, ví dụ “dưới 1 triệu”.</div>";
+  }
+  box.innerHTML = h;
+  Array.prototype.forEach.call(box.querySelectorAll("a"), function(a, i){ a.setAttribute("role", "option"); a.id = box.id + "-" + i; a.tabIndex = -1; });
+  box.hidden = false; box.scrollTop = 0; inp.setAttribute("aria-expanded", "true"); fitSg();
+}
+/* bàn phím điện thoại che nửa màn hình: giới hạn chiều cao bảng gợi ý theo phần còn nhìn thấy */
+function fitSg(){
+  if (!sgInp) return; var b = sgBox(sgInp), v = window.visualViewport, bottom = v ? v.offsetTop + v.height : window.innerHeight;
+  b.style.maxHeight = Math.max(160, Math.min(560, bottom - b.getBoundingClientRect().top - 10)) + "px";
+}
+if (window.visualViewport) window.visualViewport.addEventListener("resize", fitSg);
+function queryState(q){ var x = S.parse(q); return x.hasPrice ? {q:x.text, min:x.min, max:x.max} : {q:q}; }
+function doSearch(e, inp){
+  e.preventDefault(); var q = inp.value.trim();
+  if (sgAt >= 0 && sgInp === inp) { var on = sgBox(inp).querySelectorAll("a")[sgAt]; if (on) { on.click(); return; } }
+  if (!q) { inp.focus(); openSg(inp); return; }
+  remember(q); inp.blur(); openCatalog(queryState(q));
+}
+[["#searchForm","#q"],["#searchForm2","#q2"]].forEach(function(f){
+  var inp = $(f[1]);
+  $(f[0]).addEventListener("submit", function(e){ trackSearch(inp); doSearch(e, inp); });
+  inp.addEventListener("focus", function(){ openSg(inp); });
+  inp.addEventListener("click", function(){ if (!sgInp) openSg(inp); });
+  inp.addEventListener("input", function(){ openSg(inp); });
+  inp.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && sgInp) { e.stopPropagation(); closeSg(); return; }
+    if ((e.key !== "ArrowDown" && e.key !== "ArrowUp") || e.isComposing) return;
+    e.preventDefault(); if (!sgInp) openSg(inp);
+    var L = sgBox(inp).querySelectorAll("a"); if (!L.length) return;
+    if (L[sgAt]) L[sgAt].classList.remove("on");
+    sgAt = (sgAt + (e.key === "ArrowDown" ? 1 : -1) + L.length) % L.length; if (sgAt < 0) sgAt = 0;
+    L[sgAt].classList.add("on"); L[sgAt].scrollIntoView({block:"nearest"}); inp.setAttribute("aria-activedescendant", L[sgAt].id);
+  });
+  $(f[0]).addEventListener("focusout", function(e){ if (e.relatedTarget && !$(f[0]).contains(e.relatedTarget)) closeSg(); });
+});
+document.addEventListener("pointerdown", function(e){ if (sgInp && !sgInp.form.contains(e.target)) closeSg(); });
 document.addEventListener("keydown", function(e){
   if (e.key === "Escape") hideAll();
   if (cur && !openEl && (e.key === "ArrowLeft" || e.key === "ArrowRight") && !/input|textarea|select/i.test(document.activeElement.tagName)) goImg(cur.gi + (e.key === "ArrowRight" ? 1 : -1));
 });
-window.addEventListener("hashchange", route);
-document.addEventListener("visibilitychange", function(){ autoBanner(!document.hidden && !location.hash); });
+try { history.scrollRestoration = "manual"; } catch(e) {}
+window.addEventListener("popstate", function(e){ route((e.state && e.state.y) || 0); seen(); });
+window.addEventListener("pagehide", keepY);
+document.addEventListener("visibilitychange", function(){ autoBanner(!document.hidden && at.view === "home"); });
 
 /* ---------- age gate ---------- */
 var ageOk = false;
@@ -1121,10 +1278,11 @@ function ageGate(){
 }
 
 /* ---------- boot ---------- */
-P.forEach(function(p){ byId[p.id] = p; p._hay = fold([p.name, p.brand, p.sub, p.origin].concat(p.variants.map(function(v){ return v.label; })).join(" ")); });
+function setProducts(L){ P = L; byId = {}; P.forEach(function(p){ byId[p.id] = p; }); R.use(P, POSTS); S.build(P); }
 POSTS.forEach(function(a){ postById[a.id] = a; });
+setProducts(P);
 cart = store("vl-cart") || []; wish = store("vl-wish") || [];
-renderNav(); badge(); route(); ageGate();
+renderNav(); badge(); route((history.state && history.state.y) || 0); ageGate();
 
 /* ---------- bản đồ: chỉ nạp Google Maps khi khách cuộn tới (web nhẹ hơn) ---------- */
 (function(){
@@ -1144,24 +1302,20 @@ renderNav(); badge(); route(); ageGate();
 /* ---------- Firebase: danh mục do trang quản trị cập nhật + thống kê ---------- */
 var C = window.VLCloud;
 function tk(t, d){ try { if (C) C.track(t, d); } catch(e) {} }
-function areaOf(el){ return el.closest(".hero") ? "banner" : st.q ? "search" : location.hash === "#san-pham" ? "catalog" : byId[decodeURIComponent(location.hash.slice(1))] ? "product" : location.hash.indexOf("#blog-") === 0 ? "blog" : "home"; }
-tk("visit", {page: location.hash.slice(1, 60) || "home"});
-if (byId[decodeURIComponent(location.hash.slice(1))]) tk("view", {id: decodeURIComponent(location.hash.slice(1))});
-window.addEventListener("hashchange", function(){ var h = decodeURIComponent(location.hash.slice(1)); if (byId[h]) tk("view", {id: h}); });
+function areaOf(el){ return el.closest(".hero") ? "banner" : el.closest(".sg") || (at.view === "catalog" && st.q) ? "search" : at.view === "post" ? "blog" : at.view === "missing" ? "home" : at.view; }
+function seen(){ if (at.view === "product") tk("view", {id: at.id}); }
+tk("visit", {page: (relOf(new URL(location.href)) || "home").slice(0, 60)}); seen();
 document.addEventListener("click", function(e){
-  var t = e.target.closest("[data-open],[data-add],[data-wish],[data-zalo],[data-hotline],#pdAdd,#pdBuy,#sendOrder,a[href*='facebook.com']"); if (!t) return;
+  var t = e.target.closest("[data-open],[data-add],[data-wish],[data-zalo],[data-hotline],#pdAdd,#pdBuy,a[href*='facebook.com']"); if (!t) return;
   if (t.dataset.open) tk("click", {id: t.dataset.open, from: areaOf(t)});
   else if (t.dataset.add) tk("cart", {id: t.dataset.add, sku: String(t.dataset.sku || "").slice(0, 80), qty: 1});
   else if (t.dataset.wish && wish.indexOf(t.dataset.wish) >= 0) tk("wish", {id: t.dataset.wish});
   else if (t.hasAttribute("data-zalo")) tk("zalo");
   else if (t.hasAttribute("data-hotline")) tk("call");
   else if ((t.id === "pdAdd" || t.id === "pdBuy") && cur) tk("cart", {id: cur.p.id, sku: String(cur.p.variants[cur.vi].sku).slice(0, 80), qty: cur.qty});
-  else if (t.id === "sendOrder") { var tot = 0; cart.forEach(function(it){ var l = lineOf(it); if (l && l.v.price != null) tot += l.v.price * it.qty; }); tk("order", {n: count(), total: tot}); }
   else if (t.href) tk("fb");
 }, true);
-function trackSearch(inp){ var q = inp.value.trim(); if (!q) return; var f = fold(q); tk("search", {q: q.slice(0, 70), n: P.filter(function(p){ return p._hay.indexOf(f) >= 0; }).length}); }
-$("#searchForm").addEventListener("submit", function(){ trackSearch($("#q")); });
-$("#searchForm2").addEventListener("submit", function(){ trackSearch($("#q2")); });
+function trackSearch(inp){ var q = inp.value.trim(); if (!q) return; var x = S.parse(q); tk("search", {q: q.slice(0, 70), n: S.find(R.filter(blank({min:x.min, max:x.max})), x.words).length}); }
 /* ảnh tải lên từ trang quản trị ("fs:<mã>", lưu trong Firestore web_images): chỉ nạp khi ảnh thật sự hiện ra */
 var FS_IMG = {};
 function hydrateFs(root){
@@ -1180,9 +1334,10 @@ if (C) C.loadProducts().then(function(L){
   if (!L) return;
   var sig = function(a){ return JSON.stringify(a.map(function(p){ return [p.id, p.name, p.img, p.gallery, p.variants, p.desc]; })); };
   if (sig(L) === sig(P)) return;
-  P = L; byId = {};
-  P.forEach(function(p){ byId[p.id] = p; p._hay = fold([p.name, p.brand, p.sub, p.origin].concat(p.variants.map(function(v){ return v.label; })).join(" ")); });
-  var y = window.scrollY; route(); window.scrollTo(0, y); badge();
+  if (openEl && openEl.id === "cart") keepForm();
+  setProducts(L); renderNav();
+  var y = window.scrollY, open = openEl; render(); window.scrollTo({top: y, left: 0, behavior: "instant"}); badge();
+  if (open && open.id === "cart" && $("#placeOrder") && !sending) renderCart();
 }).catch(function(){});
 })();
 </script>

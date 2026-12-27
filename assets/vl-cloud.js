@@ -3,6 +3,7 @@
  *   hoặc từ window.VL_FIREBASE (file assets/firebase-config.js nếu tự khai báo).
  * - Đọc danh mục sản phẩm đã xuất bản: collection web_products (công khai).
  * - Ghi lượt xem / click: collection web_events (chỉ được tạo mới, không đọc được từ web).
+ * - Nhận đơn đặt hàng: collection web_orders (khách chỉ tạo mới, chỉ quản trị đọc được).
  * Không có cấu hình -> web chạy bằng dữ liệu tĩnh như cũ, không ghi thống kê. */
 (function(){
   var cfgP = null, SID = Math.random().toString(36).slice(2, 10);
@@ -71,5 +72,39 @@
         body:JSON.stringify({fields:toV(doc).mapValue.fields})}).catch(function(){});
     });
   }
-  window.VLCloud = {config:config, loadProducts:loadProducts, image:image, track:track, fromV:fromV, toV:toV};
+  /* ---------- đơn hàng: collection web_orders (khách chỉ được tạo mới; chỉ quản trị đọc được) ---------- */
+  function rnd(n){ var A = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ", b = new Uint8Array(n), s = ""; crypto.getRandomValues(b); for (var i = 0; i < n; i++) s += A[b[i] % A.length]; return s; }
+  function post(url, body, ms){
+    var ac = window.AbortController ? new AbortController() : null, t = setTimeout(function(){ if (ac) ac.abort(); }, ms);
+    return fetch(url, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body), signal:ac ? ac.signal : undefined})
+      .then(function(r){ clearTimeout(t); return r; }, function(e){ clearTimeout(t); throw e; });
+  }
+  /* trả về mã đơn; lỗi mạng thì thử lại 1 lần với đúng mã đó nên không bao giờ tạo trùng đơn */
+  function placeOrder(o){
+    return config().then(function(c){
+      if (!c) throw new Error("no-config");
+      var d = new Date(), two = function(n){ return (n < 10 ? "0" : "") + n; };
+      var code = "VL" + two(d.getDate()) + two(d.getMonth() + 1) + "-" + rnd(4), id = d.toISOString().slice(0, 10).replace(/-/g, "") + "-" + code + "-" + rnd(6);
+      var doc = {code:code, status:"new", dev:dev, name:o.name, phone:o.phone, addr:o.addr || "", note:o.note || "", items:o.items, total:o.total, n:o.n, contact:!!o.contact};
+      var url = base(c) + ":commit?key=" + c.apiKey;
+      var body = {writes:[{update:{name:"projects/" + c.projectId + "/databases/(default)/documents/web_orders/" + id, fields:toV(doc).mapValue.fields},
+        updateTransforms:[{fieldPath:"at", setToServerValue:"REQUEST_TIME"}], currentDocument:{exists:false}}]};
+      var send = function(again){
+        return post(url, body, 12000).then(function(r){
+          if (r.ok || r.status === 409) return code; /* 409: lần gửi trước đã ghi được */
+          if (r.status >= 500 && !again) return send(true);
+          throw new Error("http " + r.status);
+        }, function(e){ if (again) throw e; return send(true); });
+      };
+      return send(false).then(function(){ notify(c, Object.assign({at:d.toISOString()}, doc)); return code; });
+    });
+  }
+  /* báo đơn mới qua email/Telegram: địa chỉ Google Apps Script khai báo trong Admin › Cài đặt (web_meta/config, field notifyUrl) */
+  function notify(c, doc){
+    fetch(base(c) + "/web_meta/config?key=" + c.apiKey).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      var u = d && d.fields && d.fields.notifyUrl && d.fields.notifyUrl.stringValue;
+      if (u && /^https:\/\/script\.google\.com\//.test(u)) return fetch(u, {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(doc)});
+    }).catch(function(){});
+  }
+  window.VLCloud = {config:config, loadProducts:loadProducts, image:image, track:track, placeOrder:placeOrder, fromV:fromV, toV:toV};
 })();

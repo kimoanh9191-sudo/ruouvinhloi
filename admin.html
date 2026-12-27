@@ -127,7 +127,31 @@ tr.chg td{background:#FFF8E8}
 #toast.on{opacity:1;transform:translateX(-50%)}
 #busy{position:fixed;inset:0;z-index:90;background:rgba(246,244,239,.7);display:grid;place-items:center;font-weight:700;color:var(--g)}
 pre.code{background:#10221C;color:#E6E1D3;border-radius:10px;padding:14px;overflow:auto;font-size:.8rem;line-height:1.45}
+/* đơn hàng */
+header.top nav button .n{display:inline-block;min-width:19px;padding:0 5px;margin-left:6px;border-radius:99px;background:#D6453B;color:#fff;font-size:.74rem;line-height:19px;text-align:center}
+.seg{max-width:100%;overflow-x:auto}.seg button{white-space:nowrap}
+.olist{display:grid;gap:14px}
+.ord{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 210px;gap:16px 22px}
+.ord.new{border-color:var(--gold);box-shadow:inset 4px 0 0 var(--gold)}
+.ord .top{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:.88rem;color:var(--muted)}
+.ord .top b{font:700 1.15rem "Barlow Condensed",sans-serif;color:var(--ink);letter-spacing:.03em}
+.ord .who{display:grid;gap:4px;align-content:start}
+.ord .who b{font-size:1.05rem}
+.ord .who a.tel{font-size:1.2rem;font-weight:700;text-decoration:none;font-variant-numeric:tabular-nums}
+.ord .who p{margin:0;color:var(--ink2);overflow-wrap:anywhere}
+.ord .its{list-style:none;margin:0;padding:0;display:grid;gap:6px;align-content:start}
+.ord .its li{display:flex;justify-content:space-between;gap:12px}
+.ord .its li span{min-width:0;overflow-wrap:anywhere}
+.ord .its li b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ord .its .tot{border-top:1px solid var(--line);padding-top:6px;font-weight:700}
+.ord .its .wr{color:var(--err);font-size:.82rem}
+.ord .do{display:grid;gap:8px;align-content:start}
+.ord .do .btn{justify-content:center;text-decoration:none}
+.st{font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--ivory);color:var(--ink2)}
+.st.new{background:var(--gold);color:#fff}.st.confirmed{background:#E3EEF9;color:#1F5A93}.st.shipping{background:#EFE6F7;color:#6A3C94}.st.done{background:#E2F1E8;color:var(--ok)}.st.cancelled{background:#F3E3E2;color:var(--err)}
+@media (max-width:900px){.ord{grid-template-columns:1fr}.ord .do{grid-template-columns:1fr 1fr}}
 @media (max-width:820px){
+  input,select,textarea{font-size:16px!important} /* iPhone không tự phóng to khi bấm vào ô nhập */
   .rgrid{grid-template-columns:1fr}.grid2,.grid3{grid-template-columns:1fr}.ideas{columns:1}
   .vrow{grid-template-columns:1fr 1fr;}.vrow .vimg{grid-column:1/-1}
   header.top{padding:0 12px;gap:8px}header.top .who span{display:none}
@@ -164,7 +188,8 @@ pre.code{background:#10221C;color:#E6E1D3;border-radius:10px;padding:14px;overfl
   <header class="top">
     <img src="assets/logo-horizontal.png" alt="Rượu Vĩnh Lợi">
     <nav id="tabs">
-      <button type="button" data-tab="products" aria-current="true">Sản phẩm</button>
+      <button type="button" data-tab="orders" aria-current="true">Đơn hàng<span class="n" id="newN" hidden></span></button>
+      <button type="button" data-tab="products">Sản phẩm</button>
       <button type="button" data-tab="prices">Bảng giá</button>
       <button type="button" data-tab="reports">Báo cáo</button>
       <button type="button" data-tab="settings">Cài đặt</button>
@@ -185,7 +210,6 @@ pre.code{background:#10221C;color:#E6E1D3;border-radius:10px;padding:14px;overfl
 /* ================= Backend ================= */
 const FBV = "10.12.2", GS = "https://www.gstatic.com/firebasejs/" + FBV + "/";
 const CATS = {whisky:"Rượu Whisky", cognac:"Cognac", red:"Rượu vang đỏ", white:"Rượu vang trắng", sparkling:"Vang nổ & vang ngọt", spirits:"Rượu mạnh khác", liqueur:"Rượu mùi & rượu sữa", other:"Sake & set quà"};
-const EV_TYPES = ["visit","view","click","cart","order","zalo","search","wish","fb"];
 const clone = o => JSON.parse(JSON.stringify(o));
 
 async function getConfig(){
@@ -221,7 +245,14 @@ async function firebaseBackend(cfg){
     async events(since){
       const q = F.query(F.collection(db, "web_events"), F.where("ts", ">=", since), F.orderBy("ts"), F.limit(60000));
       return (await F.getDocs(q)).docs.map(d => d.data());
-    }
+    },
+    /* đơn hàng: nghe trực tiếp, có đơn mới là hiện ngay không cần tải lại */
+    watchOrders: (cb, err) => F.onSnapshot(F.query(F.collection(db, "web_orders"), F.orderBy("at", "desc"), F.limit(300)),
+      s => cb(s.docs.map(d => { const o = d.data(); return Object.assign(o, {_id: d.id, items: (Array.isArray(o.items) ? o.items : []).filter(i => i && typeof i === "object"), at: o.at && o.at.toDate ? o.at.toDate().toISOString() : String(o.at || "")}); })), err),
+    setOrder: (id, patch) => F.updateDoc(F.doc(db, "web_orders", id), Object.assign({updatedAt: new Date().toISOString()}, patch)),
+    deleteOrder: id => F.deleteDoc(F.doc(db, "web_orders", id)),
+    async config(){ const s = await F.getDoc(F.doc(db, "web_meta", "config")); return s.exists() ? s.data() : {}; },
+    saveConfig: c => F.setDoc(F.doc(db, "web_meta", "config"), c, {merge: true})
   };
 }
 
@@ -264,12 +295,23 @@ function demoBackend(){
     saveMany: async list => { list.forEach(p => { const i = db.findIndex(x => x.id === p.id); if (i >= 0) db[i] = clone(p); else db.push(clone(p)); }); },
     saveImage: async (k, d) => { imgs[k] = d; },
     image: async k => imgs[k] || null,
-    events: async since => ev.filter(e => e.ts >= since)
+    events: async since => ev.filter(e => e.ts >= since),
+    watchOrders(cb){
+      const mk = (min, st, name, phone, addr, note, its) => { const items = its.map(([i, q]) => { const p = db[i], v = p.variants[0]; return {id: p.id, sku: v.sku, name: p.name, label: v.label, price: v.price ?? null, qty: q}; });
+        return {_id: "demo" + min, code: "VL-MAU" + min, at: new Date(now - min * 6e4).toISOString(), status: st, name, phone, addr, note, items, total: items.reduce((s, x) => s + (x.price || 0) * x.qty, 0), n: items.reduce((s, x) => s + x.qty, 0), contact: items.some(x => x.price == null), dev: "mobile"}; };
+      this._o = [mk(4, "new", "Khách mẫu A", "0900000001", "Quận Ba Đình, Hà Nội", "Giao sau 18h", [[3, 2], [20, 1]]), mk(190, "confirmed", "Khách mẫu B", "0900000002", "", "Xuất hoá đơn VAT", [[40, 6]]), mk(3000, "done", "Khách mẫu C", "0900000003", "Quận Cầu Giấy, Hà Nội", "", [[60, 1]])];
+      this._cb = () => cb(clone(this._o)); this._cb();
+      setTimeout(() => { this._o.unshift(Object.assign(mk(0, "new", "Khách mẫu D", "0900000004", "Quận Đống Đa, Hà Nội", "Đơn mẫu để thử chuông báo", [[10, 1]]), {at: new Date().toISOString()})); this._cb(); }, 12000); /* xem thử chuông báo đơn mới */
+      return () => {};
+    },
+    async setOrder(id, patch){ Object.assign(this._o.find(o => o._id === id), patch); this._cb(); },
+    async deleteOrder(id){ this._o = this._o.filter(o => o._id !== id); this._cb(); },
+    config: async () => ({}), saveConfig: async () => {}
   };
 }
 
 /* ================= State & helpers ================= */
-let B = null, PR = [], tab = "products", user = null;
+let B = null, PR = [], tab = "orders", user = null;
 const $ = (s, r) => (r || document).querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fold = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
@@ -305,6 +347,7 @@ async function boot(){
   B.onAuth(u => { if (u) start(u); else showLogin(true); });
 }
 function showLogin(connected, msg){
+  if (stopWatch) { stopWatch(); stopWatch = null; } ORD = null; seenIds = null; stopAlarm(); paintBadge();
   $("#app").hidden = true; $("#login").hidden = false;
   $("#demoBox").hidden = connected;
   $("#lbtn").disabled = !connected;
@@ -349,13 +392,88 @@ async function start(u){
   try { PR = (await B.products()).sort(byOrder); }
   catch(e) { PR = []; toast("Không đọc được web_products – kiểm tra Firestore rules"); console.error(e); }
   busy(false);
-  render();
+  render(); watch();
 }
 document.getElementById("tabs").addEventListener("click", e => {
   const b = e.target.closest("[data-tab]"); if (!b) return;
   tab = b.dataset.tab; document.querySelectorAll("#tabs button").forEach(x => x.setAttribute("aria-current", x === b)); render();
 });
-function render(){ ({products: renderProducts, prices: renderPrices, reports: renderReports, settings: renderSettings})[tab](); hydrate($("#main")); }
+function render(){ ({orders: renderOrders, products: renderProducts, prices: renderPrices, reports: renderReports, settings: renderSettings})[tab](); hydrate($("#main")); }
+
+/* ================= Đơn hàng ================= */
+const STT = {new: "Mới", confirmed: "Đã xác nhận", shipping: "Đang giao", done: "Hoàn tất", cancelled: "Đã huỷ"};
+let ORD = null, ordErr = "", oShow = "open", oq = "", seenIds = null, stopWatch = null, alarmT = null, audio = null;
+function watch(){
+  if (stopWatch) stopWatch();
+  stopWatch = B.watchOrders(list => {
+    const fresh = seenIds ? list.filter(o => o.status === "new" && !seenIds.has(o._id)) : [];
+    seenIds = new Set([...(seenIds || []), ...list.map(o => o._id)]);
+    ORD = list; ordErr = ""; paintBadge();
+    if (fresh.length) alarm(fresh);
+    if (!list.some(o => o.status === "new")) stopAlarm();
+    if (tab === "orders") paintOrders();
+  }, e => { console.error(e); ordErr = errMsg(e); ORD = ORD || []; if (tab === "orders") paintOrders(); });
+}
+const newCount = () => (ORD || []).filter(o => o.status === "new").length;
+function paintBadge(){
+  const n = newCount(), b = $("#newN"); b.textContent = n; b.hidden = !n;
+  document.title = (n ? "(" + n + ") Đơn mới – " : "") + "Quản trị Vĩnh Lợi";
+}
+/* chuông: trình duyệt chỉ cho phát tiếng sau khi đã bấm vào trang ít nhất 1 lần */
+document.addEventListener("pointerdown", () => { try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch(e) {} stopAlarm(); });
+function ring(){
+  if (!audio || audio.state !== "running") return;
+  [0, .18, .36].forEach((t, i) => { const o = audio.createOscillator(), g = audio.createGain(), at = audio.currentTime + t; o.frequency.value = [880, 1175, 1568][i]; o.connect(g); g.connect(audio.destination); g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(.3, at + .02); g.gain.exponentialRampToValueAtTime(.0001, at + .32); o.start(at); o.stop(at + .34); });
+}
+/* reo lại mỗi 15 giây cho tới khi có người bấm vào trang */
+function alarm(list){
+  const o = list[0]; toast("Có đơn mới: " + o.code + " · " + o.name); ring(); clearInterval(alarmT); alarmT = setInterval(ring, 15000);
+  try { if (window.Notification && Notification.permission === "granted") { const nt = new Notification("Đơn mới " + o.code, {body: o.name + " · " + o.phone + "\n" + nf(o.n) + " chai · " + vnd(o.total), icon: "assets/logo-emblem-navy.png", tag: o._id, requireInteraction: true}); nt.onclick = () => { window.focus(); nt.close(); }; } } catch(e) {}
+}
+function stopAlarm(){ clearInterval(alarmT); alarmT = null; }
+function when(iso){
+  const d = new Date(iso); if (isNaN(d)) return "vừa xong";
+  const m = Math.floor((Date.now() - d) / 6e4), hm = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  return m < 1 ? "vừa xong" : m < 60 ? m + " phút trước" : dayKey(d) === dayKey(Date.now()) ? "hôm nay " + hm : hm + " " + d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear();
+}
+function orderCopy(o){
+  return "ĐƠN " + o.code + "\n" + o.items.map((i, k) => (k + 1) + ". " + i.name + (i.label ? " – " + i.label : "") + " × " + i.qty + (i.price == null ? " (giá liên hệ)" : " = " + vnd(i.price * i.qty))).join("\n") + "\nTạm tính: " + vnd(o.total) + "\nNgười nhận: " + o.name + "\nSĐT: " + o.phone + (o.addr ? "\nĐịa chỉ: " + o.addr : "\nNhận tại cửa hàng") + (o.note ? "\nGhi chú: " + o.note : "");
+}
+/* giá trong đơn do trình duyệt khách gửi lên -> so với danh mục, lệch thì cảnh báo */
+function priceNow(i){ const src = PR.length ? PR : (window.VL_PRODUCTS || []), p = src.find(x => x.id === i.id), v = p && p.variants.find(x => x.sku === i.sku); return v ? (v.price ?? null) : undefined; }
+function orderHtml(o){
+  const items = Array.isArray(o.items) ? o.items : [], tel = String(o.phone || "").replace(/[^\d+]/g, ""), sum = items.reduce((s, i) => s + (Number(i.price) || 0) * (Number(i.qty) || 0), 0);
+  return '<article class="ord ' + (o.status === "new" ? "new" : "") + '"><div class="top"><b>' + esc(o.code) + '</b><span class="st ' + esc(o.status) + '">' + esc(STT[o.status] || o.status) + "</span><span>" + when(o.at) + "</span><span>" + (o.dev === "mobile" ? "Điện thoại" : "Máy tính") + "</span></div>" +
+    '<div class="who"><b>' + esc(o.name) + '</b><a class="tel" href="tel:' + esc(tel) + '">' + esc(o.phone) + "</a><p>" + (o.addr ? esc(o.addr) : "<i>Nhận tại cửa hàng / chưa ghi địa chỉ</i>") + "</p>" + (o.note ? "<p><b style=\"font-size:.9rem\">Ghi chú:</b> " + esc(o.note) + "</p>" : "") + "</div>" +
+    '<ul class="its">' + items.map(i => { const now = priceNow(i), diff = now !== undefined && now !== (i.price ?? null); return "<li><span>" + esc(i.name) + (i.label ? " – " + esc(i.label) : "") + " × <b>" + nf(i.qty) + "</b>" + (now === undefined ? '<br><span class="wr">Không còn trong danh mục</span>' : diff ? '<br><span class="wr">Giá hiện tại: ' + vnd(now) + "</span>" : "") + "</span><b>" + (i.price == null ? "Liên hệ" : vnd(i.price * i.qty)) + "</b></li>"; }).join("") +
+      '<li class="tot"><span>Tạm tính' + (o.contact ? " (chưa gồm món giá liên hệ)" : "") + "</span><b>" + vnd(sum) + "</b></li></ul>" +
+    '<div class="do"><a class="btn pri" href="tel:' + esc(tel) + '">Gọi khách</a><a class="btn" target="_blank" rel="noopener" href="https://zalo.me/' + esc(tel.replace(/^\+?84/, "0")) + '">Nhắn Zalo</a>' +
+      '<select data-ost="' + esc(o._id) + '" aria-label="Trạng thái đơn">' + Object.keys(STT).map(k => '<option value="' + k + '"' + (k === o.status ? " selected" : "") + ">" + STT[k] + "</option>").join("") + "</select>" +
+      '<div style="display:flex;gap:8px"><button class="btn sm" type="button" style="flex:1" data-ocopy="' + esc(o._id) + '">Chép đơn</button><button class="btn sm danger" type="button" data-odel="' + esc(o._id) + '">Xoá</button></div></div></article>';
+}
+function renderOrders(){
+  const canAsk = window.Notification && Notification.permission === "default";
+  $("#main").innerHTML = '<div class="bar"><h2>Đơn hàng</h2><input type="search" id="oq" placeholder="Tìm tên, số điện thoại, mã đơn…" value="' + esc(oq) + '"></div>' +
+    (canAsk ? '<div class="note info">Bật thông báo để máy tính này báo ngay khi có đơn mới (giữ trang quản trị mở).<div style="margin-top:8px"><button class="btn gold sm" type="button" data-act="notif">Bật thông báo</button></div></div>' : "") + '<div id="oBody"></div>';
+  $("#oq").addEventListener("input", e => { oq = e.target.value; paintOrders(); });
+  paintOrders();
+}
+function paintOrders(){
+  const box = $("#oBody"); if (!box) return;
+  if (!ORD) { box.innerHTML = '<div class="empty">Đang tải đơn hàng…</div>'; return; }
+  const ck = k => ORD.filter(o => k === "all" || (k === "open" ? /^(new|confirmed|shipping)$/.test(o.status) : o.status === k)), today = ORD.filter(o => dayKey(o.at) === dayKey(Date.now())), q = fold(oq).trim(), qd = q.replace(/\D/g, "");
+  const list = (q ? ORD : ck(oShow)).filter(o => !q || fold(o.code + " " + o.name + " " + o.addr).indexOf(q) >= 0 || (qd.length > 2 && String(o.phone).indexOf(qd) >= 0));
+  box.innerHTML = (ordErr ? '<div class="note">Không đọc được đơn hàng: ' + esc(ordErr) + " Nếu vừa cập nhật website, hãy đưa Firestore rules mới lên (firebase deploy --only firestore).</div>" : "") +
+    '<div class="kpis">' + kpi("Đơn mới chờ gọi", nf(newCount()), "gọi khách để xác nhận") + kpi("Đơn hôm nay", nf(today.length), vnd(today.filter(o => o.status !== "cancelled").reduce((s, o) => s + (o.total || 0), 0))) + kpi("Đang xử lý", nf(ck("confirmed").length + ck("shipping").length), "đã xác nhận + đang giao") + "</div>" +
+    '<div class="seg" style="margin-bottom:14px">' + [["open", "Cần xử lý"]].concat(Object.entries(STT), [["all", "Tất cả"]]).map(s => '<button type="button" data-oshow="' + s[0] + '" aria-pressed="' + (s[0] === oShow) + '">' + s[1] + " (" + ck(s[0]).length + ")</button>").join("") + "</div>" +
+    (list.length ? '<div class="olist">' + list.map(orderHtml).join("") + "</div>" : '<div class="panel empty" style="padding:26px;text-align:center">' + (q ? "Không tìm thấy đơn phù hợp." : ORD.length ? "Không có đơn nào ở mục này." : "Chưa có đơn hàng. Khi khách bấm “Đặt hàng” trên web, đơn sẽ hiện ngay ở đây.") + "</div>");
+}
+setInterval(() => { if (tab === "orders" && ORD && !document.hidden && !(document.activeElement && document.activeElement.dataset.ost)) paintOrders(); }, 60000);
+document.addEventListener("change", async e => {
+  const id = e.target.dataset && e.target.dataset.ost; if (!id) return;
+  const st = e.target.value; e.target.blur();
+  try { await B.setOrder(id, {status: st}); toast("Đã chuyển sang “" + STT[st] + "”"); } catch(x) { toast("Lỗi: " + errMsg(x)); paintOrders(); }
+});
 
 /* ================= Sản phẩm ================= */
 let pq = "", pcat = "", pshow = "all";
@@ -647,12 +765,12 @@ async function renderReports(){
       kpi("Phiên truy cập", nf(sess), nf(visits.length) + " lượt vào web") +
       kpi("Lượt xem sản phẩm", nf(views.length), nf(clicks.length) + " lượt click thẻ SP") +
       kpi("Thêm vào giỏ", nf(carts.length), pct(cartSess, sess) + " phiên có thêm giỏ") +
-      kpi("Đơn gửi qua Zalo", nf(orders.length), "chuyển đổi " + pct(orderSess, sess)) +
+      kpi("Đơn đặt trên web", nf(orders.length), "chuyển đổi " + pct(orderSess, sess)) +
       kpi("Giá trị đơn (tạm tính)", revenue ? (revenue / 1e6).toLocaleString("vi-VN", {maximumFractionDigits: 1}) + " tr" : "0", orders.length ? "TB " + vnd(Math.round(revenue / orders.length / 1000) * 1000) + "/đơn" : "chưa có đơn") +
       kpi("Bấm Zalo / Hotline", nf(by("zalo").length) + " / " + nf(by("call").length), nf(by("fb").length) + " lượt sang Fanpage") +
     "</div>" +
     '<div class="rgrid">' +
-      '<div class="rcard wide"><div class="bar" style="margin-bottom:6px"><h3 style="margin-right:auto">Diễn biến theo ngày</h3><div class="seg" id="rMetric">' + [["sessions","Phiên"],["views","Lượt xem SP"],["carts","Thêm giỏ"],["orders","Đơn Zalo"]].map(m => '<button type="button" data-metric="' + m[0] + '" aria-pressed="' + (m[0] === rMetric) + '">' + m[1] + "</button>").join("") + '</div></div><div class="chart" id="chart"></div></div>' +
+      '<div class="rcard wide"><div class="bar" style="margin-bottom:6px"><h3 style="margin-right:auto">Diễn biến theo ngày</h3><div class="seg" id="rMetric">' + [["sessions","Phiên"],["views","Lượt xem SP"],["carts","Thêm giỏ"],["orders","Đơn hàng"]].map(m => '<button type="button" data-metric="' + m[0] + '" aria-pressed="' + (m[0] === rMetric) + '">' + m[1] + "</button>").join("") + '</div></div><div class="chart" id="chart"></div></div>' +
       '<div class="rcard wide"><h3>Hiệu quả từng sản phẩm</h3><p class="d">Xem → thêm giỏ. Sản phẩm xem nhiều mà tỉ lệ thêm giỏ thấp nên xem lại giá, ảnh hoặc mô tả.</p><div class="scroll"><table class="tbl"><thead><tr><th>#</th><th>Sản phẩm</th><th class="num">Lượt xem</th><th class="num">Click thẻ</th><th class="num">Thêm giỏ</th><th class="num">Tỉ lệ thêm giỏ</th><th class="num">Yêu thích</th></tr></thead><tbody>' +
         (prows.slice(0, 15).map((r, i) => "<tr><td>" + (i + 1) + "</td><td>" + esc(pname(r.id)) + '</td><td class="num">' + nf(r.views) + '</td><td class="num">' + nf(r.clicks) + '</td><td class="num">' + nf(r.carts) + '</td><td class="num">' + pct(r.carts, r.views) + '</td><td class="num">' + nf(r.wish) + "</td></tr>").join("") || '<tr><td colspan="7" class="empty">Chưa có dữ liệu.</td></tr>') + "</tbody></table></div></div>" +
       rcard("Thêm giỏ nhiều nhất", "Số chai được thêm vào giỏ.", hbars(prows.filter(r => r.carts).sort((a, b) => b.carts - a.carts).map(r => [r.id, r.carts]), {label: pname})) +
@@ -666,7 +784,7 @@ async function renderReports(){
       rcard("Sản phẩm được yêu thích", "Bấm trái tim.", hbars(prows.filter(r => r.wish).sort((a, b) => b.wish - a.wish).map(r => [r.id, r.wish]), {label: pname})) +
       rcard("Chất lượng dữ liệu", "Việc cần làm trong danh mục.", '<div class="hb">' + [["Sản phẩm chưa có ảnh", noImg], ["Có phiên bản giá liên hệ", contact], ["Đang ẩn", hidden], ["Không ai xem trong kỳ", neverSeen]].map(r => '<span class="l">' + r[0] + '</span><span class="v">' + nf(r[1]) + "</span>").join("") + "</div>") +
       '<div class="rcard wide"><h3>Báo cáo nên bổ sung tiếp</h3><p class="d">Gợi ý theo dữ liệu đang có – có thể làm thêm khi cần.</p><ul class="ideas">' +
-        ["Phễu chuyển đổi: vào web → xem SP → thêm giỏ → gửi đơn Zalo", "Doanh thu thực tế: đối chiếu đơn Zalo với đơn đã chốt trên shopvinhloi", "So sánh giá web với giá Kho hàng – cảnh báo lệch giá", "Sản phẩm sắp hết hàng nhưng vẫn được xem nhiều", "Hiệu quả slider & mega menu (click theo vị trí)", "Mùa vụ: Quà Tết, Trung thu – so sánh cùng kỳ", "Khách quay lại (cùng thiết bị) và giỏ hàng bỏ dở", "Bài viết blog dẫn tới xem sản phẩm nhiều nhất", "Hiệu quả từ Facebook / Zalo / Google theo chiến dịch (UTM)", "Giờ cao điểm trong ngày để trực Zalo"].map(x => "<li>" + x + "</li>").join("") + "</ul></div>" +
+        ["Phễu chuyển đổi: vào web → xem SP → thêm giỏ → đặt hàng", "Doanh thu thực tế: đối chiếu đơn web với đơn đã chốt trên shopvinhloi", "So sánh giá web với giá Kho hàng – cảnh báo lệch giá", "Sản phẩm sắp hết hàng nhưng vẫn được xem nhiều", "Hiệu quả slider & mega menu (click theo vị trí)", "Mùa vụ: Quà Tết, Trung thu – so sánh cùng kỳ", "Khách quay lại (cùng thiết bị) và giỏ hàng bỏ dở", "Bài viết blog dẫn tới xem sản phẩm nhiều nhất", "Hiệu quả từ Facebook / Zalo / Google theo chiến dịch (UTM)", "Giờ cao điểm trong ngày để trực Zalo"].map(x => "<li>" + x + "</li>").join("") + "</ul></div>" +
     "</div>";
   drawChart(days, daily);
 }
@@ -700,10 +818,12 @@ function drawChart(days, daily){
 
 /* ================= Cài đặt ================= */
 function renderSettings(){
+  B.config().then(c => { const i = $("#nUrl"); if (i && !i.value) i.value = c.notifyUrl || ""; }).catch(() => {});
   const n = (window.VL_PRODUCTS || []).length;
   $("#main").innerHTML = '<div class="bar"><h2>Cài đặt</h2></div><div class="rgrid">' +
     '<div class="rcard"><h3>Kết nối</h3><p class="d">Chế độ: <b>' + (B.mode === "demo" ? "Xem thử (không lưu)" : "Firebase · " + esc(B.project)) + '</b><br>Đăng nhập: ' + esc(user.email) + "</p>" +
-      '<p class="d">Dữ liệu nằm trong dự án Firebase riêng của website: <code>web_meta/catalog</code> (cả danh mục trong 1 bản ghi), <code>web_images</code> (ảnh tải lên), <code>web_events</code> (thống kê).</p></div>' +
+      '<p class="d">Dữ liệu nằm trong dự án Firebase riêng của website: <code>web_meta/catalog</code> (cả danh mục trong 1 bản ghi), <code>web_images</code> (ảnh tải lên), <code>web_events</code> (thống kê), <code>web_orders</code> (đơn hàng).</p></div>' +
+    '<div class="rcard"><h3>Báo đơn mới về email / Telegram</h3><p class="d">Nhận thông báo trên điện thoại kể cả khi không mở trang này. Cách tạo địa chỉ (khoảng 5 bước, miễn phí): xem đầu file <code>firebase/thong-bao-don-hang.gs</code>.</p><label>Địa chỉ Google Apps Script<input type="text" id="nUrl" placeholder="https://script.google.com/macros/s/…/exec"></label><div style="display:flex;gap:8px;margin-top:10px"><button class="btn gold" type="button" data-act="save-notify">Lưu</button><button class="btn" type="button" data-act="test-notify">Gửi thử</button></div></div>' +
     '<div class="rcard"><h3>Đồng bộ danh mục</h3><p class="d">Đưa ' + n + ' sản phẩm của bản website tĩnh lên Firestore. Sản phẩm đã có sẽ được <b>giữ nguyên</b>, chỉ thêm sản phẩm còn thiếu.</p><button class="btn gold" type="button" data-act="seed">Nhập sản phẩm còn thiếu</button>' +
       '<p class="d" style="margin-top:12px">Tải bản sao lưu toàn bộ danh mục đang có trên Firestore (JSON).</p><button class="btn" type="button" data-act="backup">Tải bản sao lưu</button></div>' +
     '<div class="rcard"><h3>Đồng bộ về GitHub</h3><p class="d">Tải file <code>products.js</code> từ dữ liệu hiện tại, chép đè vào <code>website/assets/products.js</code> ở thư mục nguồn, chạy <code>node tools/seo.js</code> và <code>python tools/deploy.py</code> rồi Commit + Push thư mục <code>D:\Ruouvinhloi.com\github</code>: bản dự phòng và các trang SEO tĩnh sẽ khớp với giá mới. Nên làm sau mỗi đợt sửa giá lớn.</p><button class="btn" type="button" data-act="export-js">Tải products.js</button></div>' +
@@ -712,7 +832,10 @@ function renderSettings(){
 
 /* ================= Hành động chung ================= */
 document.addEventListener("click", async e => {
-  const t = e.target.closest("[data-act],[data-edit],[data-hide],[data-days],[data-metric],[data-vdel],[data-vimg],[data-gl],[data-gmain],[data-gdel]"); if (!t) return;
+  const t = e.target.closest("[data-oshow],[data-ocopy],[data-odel],[data-act],[data-edit],[data-hide],[data-days],[data-metric],[data-vdel],[data-vimg],[data-gl],[data-gmain],[data-gdel]"); if (!t) return;
+  if (t.dataset.oshow) { oShow = t.dataset.oshow; return paintOrders(); }
+  if (t.dataset.ocopy) { const o = ORD.find(x => x._id === t.dataset.ocopy); try { await navigator.clipboard.writeText(orderCopy(o)); toast("Đã chép đơn " + o.code); } catch(x) { toast("Trình duyệt không cho chép"); } return; }
+  if (t.dataset.odel) { const o = ORD.find(x => x._id === t.dataset.odel); if (!confirm("Xoá hẳn đơn " + o.code + " của " + o.name + "? Không khôi phục được. (Đơn không mua nên chọn “Đã huỷ” để còn lưu lại)")) return; try { await B.deleteOrder(o._id); toast("Đã xoá đơn " + o.code); } catch(x) { toast("Lỗi: " + errMsg(x)); } return; }
   if (t.dataset.edit) return openEditor(t.dataset.edit);
   if (t.dataset.hide) { const p = byId(t.dataset.hide); p.hidden = !p.hidden; p.updatedAt = new Date().toISOString(); try { await B.saveProduct(p); toast((p.hidden ? "Đã ẩn " : "Đã hiện ") + p.name); } catch(x) { p.hidden = !p.hidden; toast("Lỗi: " + errMsg(x)); } return render(); }
   if (t.dataset.days) { rDays = +t.dataset.days; return renderReports(); }
@@ -724,6 +847,16 @@ document.addEventListener("click", async e => {
   if (t.dataset.gdel) { readEditor(); const u = ed.p.gallery.splice(+t.dataset.gdel, 1)[0]; if (u === ed.p.img) { ed.p.img = ed.p.gallery[0] || ""; delete ed.p.cut; } ed.p.variants.forEach(v => { if (v.img === u) delete v.img; }); return drawEditor(); }
   const a = t.dataset.act;
   if (a === "new") openEditor(null);
+  if (a === "notif") { try { await Notification.requestPermission(); } catch(x) {} return renderOrders(); }
+  if (a === "save-notify") {
+    const u = $("#nUrl").value.trim();
+    if (u && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)) return toast("Địa chỉ phải có dạng https://script.google.com/macros/s/…/exec");
+    try { await B.saveConfig({notifyUrl: u}); toast(u ? "Đã lưu. Bấm “Gửi thử” để kiểm tra" : "Đã tắt báo qua email"); } catch(x) { toast("Lỗi: " + errMsg(x)); } return;
+  }
+  if (a === "test-notify") {
+    const u = $("#nUrl").value.trim(); if (!u) return toast("Chưa có địa chỉ");
+    try { await fetch(u, {method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify({code: "THU-NGHIEM", name: "Đơn thử từ trang quản trị", phone: "0900000000", addr: "", note: "Nhận được tin này là đã kết nối xong", items: [{name: "Sản phẩm thử", label: "", price: 100000, qty: 1}], total: 100000, n: 1})}); toast("Đã gửi. Kiểm tra hộp thư (cả mục Spam) sau ít giây"); } catch(x) { toast("Không gửi được: " + (x.message || x)); } return;
+  }
   if (a === "close") closeEditor();
   if (a === "save") saveEditor();
   if (a === "vadd") { readEditor(); ed.p.variants.push({label: "", price: null, sku: ""}); drawEditor(); }

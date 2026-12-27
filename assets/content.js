@@ -153,5 +153,5 @@ function sections(p, o){
   out.push({h:"Bảo quản", html:"<p>" + esc(/sữa/.test(p.sub || "") ? STORE.cream : (isWine || p.sub === "Sake" || p.sub === "Không cồn" ? STORE.wine : STORE.spirit)) + "</p>"});
   return out;
 }
-window.VL_CONTENT = {sections:sections, brands:BRANDS};
+window.VL_CONTENT = {sections:sections, brands:BRANDS, subs:SUBS, regions:REGIONS};
 })();
