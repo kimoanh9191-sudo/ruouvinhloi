@@ -428,8 +428,47 @@ function ring(){
 /* reo lại mỗi 15 giây cho tới khi có người bấm vào trang */
 function alarm(list){
   const o = list[0]; toast("Có đơn mới: " + o.code + " · " + o.name); ring(); clearInterval(alarmT); alarmT = setInterval(ring, 15000);
-  try { if (window.Notification && Notification.permission === "granted") { const nt = new Notification("Đơn mới " + o.code, {body: o.name + " · " + o.phone + "\n" + nf(o.n) + " chai · " + vnd(o.total), icon: "assets/logo-emblem-navy.png", tag: o._id, requireInteraction: true}); nt.onclick = () => { window.focus(); nt.close(); }; } } catch(e) {}
+  notify("Đơn mới " + o.code, {body: o.name + " · " + o.phone + "\n" + nf(o.n) + " chai · " + vnd(o.total), tag: o._id, requireInteraction: true});
 }
+/* ---- thông báo của trình duyệt: luôn cho thấy đang bật, đang chờ hay đang bị chặn ---- */
+const nState = () => !window.Notification ? "none" : nWait ? "wait" : Notification.permission;
+let nWait = false, nMsg = "";
+async function notify(title, opt){
+  if (!window.Notification || Notification.permission !== "granted") return false;
+  opt = Object.assign({icon: "assets/icon-180.png"}, opt);
+  try { const nt = new Notification(title, opt); nt.onclick = () => { window.focus(); nt.close(); }; return true; }
+  catch(e) { /* Chrome Android không cho new Notification -> hiện qua service worker */
+    try { await navigator.serviceWorker.register("admin-sw.js", {scope: "admin"}); await (await navigator.serviceWorker.ready).showNotification(title, opt); return true; }
+    catch(x) { console.error(x); return false; }
+  }
+}
+function notifHtml(){
+  const s = nState(), btn = (a, l, g) => '<div style="margin-top:8px"><button class="btn sm' + (g ? " gold" : "") + '" type="button" data-act="' + a + '">' + l + "</button></div>",
+    box = (h, info) => '<div class="note' + (info ? " info" : "") + '" role="status">' + h + (nMsg ? '<div style="margin-top:8px"><b>' + nMsg + "</b></div>" : "") + "</div>";
+  if (s === "granted") return box("<b>Thông báo đang bật.</b> Giữ trang quản trị mở, có đơn mới máy sẽ kêu chuông và hiện thông báo." + btn("notif-test", "Thử thông báo"), true);
+  if (s === "wait") return box("<b>Trình duyệt đang hỏi quyền – hãy bấm “Cho phép” (Allow).</b><br>Không thấy bảng hỏi? Bấm biểu tượng <b>chuông</b> hoặc biểu tượng bên trái địa chỉ web trên thanh địa chỉ, rồi cho phép Thông báo.");
+  if (s === "denied") return box("<b>Trình duyệt đang chặn thông báo của trang này</b> nên không hiện bảng hỏi nữa. Cách mở lại:<br>1. Bấm biểu tượng bên trái địa chỉ web trên thanh địa chỉ.<br>2. Tìm mục <b>Thông báo</b> (Notifications), chọn <b>Cho phép</b>. Nếu không thấy, vào <b>Cài đặt trang web</b> (Site settings).<br>3. Tải lại trang này.<br>Trong lúc chưa bật, trang vẫn kêu chuông khi có đơn mới.");
+  if (s === "none") return box("Trình duyệt này không hỗ trợ thông báo (thường gặp trên iPhone). Trang vẫn kêu chuông khi đang mở. Muốn nhận báo đơn trên điện thoại, dùng email / Telegram ở mục <b>Cài đặt</b>.");
+  return box("Bật thông báo để máy này báo ngay khi có đơn mới (giữ trang quản trị mở)." + btn("notif", "Bật thông báo", true), true);
+}
+function paintNotif(){ const b = $("#nBox"); if (b) b.innerHTML = notifHtml(); }
+async function testNotif(){
+  nMsg = "Đang gửi thử…"; paintNotif();
+  try { if (audio) await Promise.race([audio.resume(), new Promise(r => setTimeout(r, 500))]); } catch(e) {}
+  ring();
+  const ok = await notify("Rượu Vĩnh Lợi – thử thông báo", {body: "Có đơn mới sẽ báo như thế này.", tag: "vl-test"});
+  nMsg = ok ? "Đã gửi thông báo thử kèm tiếng chuông. Không thấy? Mở cài đặt Thông báo của máy, bật cho trình duyệt này và tắt “Không làm phiền”." : "Không gửi được thông báo trên trình duyệt này. Hãy dùng email / Telegram ở mục Cài đặt.";
+  paintNotif();
+}
+async function askNotif(){
+  nWait = true; nMsg = ""; paintNotif();
+  let p = "default"; try { p = await Notification.requestPermission(); } catch(x) { console.error(x); }
+  nWait = false;
+  if (p === "granted") return testNotif();
+  nMsg = p === "default" ? "Chưa bật được: bảng hỏi đã đóng mà chưa bấm “Cho phép”. Bấm nút để thử lại." : ""; paintNotif();
+}
+/* đổi quyền trong cài đặt trình duyệt -> cập nhật ngay */
+try { navigator.permissions.query({name: "notifications"}).then(s => { s.onchange = () => { if (!nWait) { nMsg = ""; paintNotif(); } }; }).catch(() => {}); } catch(e) {}
 function stopAlarm(){ clearInterval(alarmT); alarmT = null; }
 function when(iso){
   const d = new Date(iso); if (isNaN(d)) return "vừa xong";
@@ -452,9 +491,9 @@ function orderHtml(o){
       '<div style="display:flex;gap:8px"><button class="btn sm" type="button" style="flex:1" data-ocopy="' + esc(o._id) + '">Chép đơn</button><button class="btn sm danger" type="button" data-odel="' + esc(o._id) + '">Xoá</button></div></div></article>';
 }
 function renderOrders(){
-  const canAsk = window.Notification && Notification.permission === "default";
+  nMsg = "";
   $("#main").innerHTML = '<div class="bar"><h2>Đơn hàng</h2><input type="search" id="oq" placeholder="Tìm tên, số điện thoại, mã đơn…" value="' + esc(oq) + '"></div>' +
-    (canAsk ? '<div class="note info">Bật thông báo để máy tính này báo ngay khi có đơn mới (giữ trang quản trị mở).<div style="margin-top:8px"><button class="btn gold sm" type="button" data-act="notif">Bật thông báo</button></div></div>' : "") + '<div id="oBody"></div>';
+    '<div id="nBox">' + notifHtml() + '</div><div id="oBody"></div>';
   $("#oq").addEventListener("input", e => { oq = e.target.value; paintOrders(); });
   paintOrders();
 }
@@ -847,7 +886,8 @@ document.addEventListener("click", async e => {
   if (t.dataset.gdel) { readEditor(); const u = ed.p.gallery.splice(+t.dataset.gdel, 1)[0]; if (u === ed.p.img) { ed.p.img = ed.p.gallery[0] || ""; delete ed.p.cut; } ed.p.variants.forEach(v => { if (v.img === u) delete v.img; }); return drawEditor(); }
   const a = t.dataset.act;
   if (a === "new") openEditor(null);
-  if (a === "notif") { try { await Notification.requestPermission(); } catch(x) {} return renderOrders(); }
+  if (a === "notif") return askNotif();
+  if (a === "notif-test") return testNotif();
   if (a === "save-notify") {
     const u = $("#nUrl").value.trim();
     if (u && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)) return toast("Địa chỉ phải có dạng https://script.google.com/macros/s/…/exec");
