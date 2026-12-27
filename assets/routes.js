@@ -6,6 +6,8 @@
 "use strict";
 var SITE = "https://ruouvinhloi.com/"; /* tên miền chính thức – đổi ở đây (và khối SEO:START của index.html) */
 var STORE = "Rượu Vĩnh Lợi";
+/* mùa Tết đang bán: mỗi năm chỉ sửa dòng này rồi chạy lại tools/seo.js (địa chỉ danh-muc/qua-tet.html giữ nguyên để không mất hạng) */
+var TET = {year:2027, name:"Đinh Mùi", day:"thứ Bảy, ngày 6/2/2027"};
 
 /* ---------- danh mục ---------- */
 var CATS = {
@@ -36,8 +38,8 @@ var CATS = {
   other: {slug:"sake-set-qua", name:"Sake & set quà", h1:"Sake & set quà", kw:"rượu sake, set quà",
     intro:["Sake Nhật Bản, đồ uống không cồn và các set quà đóng gói sẵn để biếu tặng.",
       "Sake có thể uống lạnh hoặc hâm ấm, hợp sashimi, hải sản và các món lẩu. Set quà tiện cho dịp lễ Tết, cảm ơn đối tác và người thân."]},
-  gift: {slug:"qua-tet", name:"Quà Tết", h1:"Hộp quà rượu Tết", kw:"hộp quà rượu Tết",
-    intro:["Hộp quà rượu ngoại để biếu Tết, tặng đối tác và cảm ơn khách hàng: Chivas, Johnnie Walker, Macallan, Glenfiddich, Ballantine's và nhiều thương hiệu khác. Giá hiển thị là giá của đúng phiên bản hộp quà.",
+  gift: {slug:"qua-tet", name:"Quà Tết " + TET.year, h1:"Quà Tết " + TET.year + " – Hộp quà rượu ngoại", kw:"quà Tết " + TET.year,
+    intro:["Quà Tết " + TET.year + " tại Vĩnh Lợi là các hộp quà rượu ngoại để biếu Tết " + TET.name + ", tặng đối tác và cảm ơn khách hàng: Chivas, Johnnie Walker, Macallan, Glenfiddich, Ballantine's và nhiều thương hiệu khác. Giá hiển thị là giá của đúng phiên bản hộp quà.",
       "Chọn theo ngân sách bằng bộ lọc khoảng giá. Đặt số lượng lớn hoặc cần xuất hoá đơn VAT, hãy để lại ghi chú khi đặt hàng để Vĩnh Lợi gọi lại báo giá."]},
   rare: {slug:"ruou-quy-hiem", name:"Old & Rare", h1:"Rượu quý hiếm – Old & Rare", kw:"rượu quý hiếm, rượu sưu tầm",
     intro:["Những chai từ 5 triệu đồng trở lên dành cho người sưu tầm và biếu tặng trang trọng: whisky lâu năm, phiên bản giới hạn và cognac cao cấp.",
@@ -244,6 +246,30 @@ function introOf(st){
   return out;
 }
 
+/* phần hướng dẫn chọn quà của trang Quà Tết: số lượng và giá lấy thẳng từ danh mục nên luôn đúng */
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[c]; }); }
+function onlyGift(st){ return st.cat === "gift" && !st.q && !st.brand && !st.region && !st.sub && !st.min && st.max == null; }
+function guideHtml(st){
+  if (!onlyGift(st)) return "";
+  var L = shown(st), r = range(L), y = TET.year, by = {}, h = "";
+  if (!r) return "";
+  h += "<h2>Chọn quà Tết " + y + " theo ngân sách</h2><ul>" + [[0,1e6],[1e6,2e6],[2e6,3e6],[3e6,5e6],[5e6,null]].map(function(b){
+    var s = blank({cat:"gift", min:b[0], max:b[1]}), G = shown(s), seen = {}, pick;
+    if (!G.length) return "";
+    pick = G.filter(function(p){ return price(p) !== b[1] && !seen[p.brand] && (seen[p.brand] = 1); }).slice(0, 4);
+    return "<li><b>" + priceName(b[0], b[1]) + ":</b> " + pick.map(function(p){ return '<a href="' + productUrl(p.id) + '">' + esc(p.name) + "</a> (" + vnd(price(p)) + ")"; }).join(", ") + '. <a href="' + esc(url(s)) + '">Xem cả ' + G.length + " hộp quà</a></li>";
+  }).join("") + "</ul>";
+  L.forEach(function(p){ if (p.brand) by[p.brand] = (by[p.brand] || 0) + 1; });
+  h += "<h2>Hộp quà Tết theo thương hiệu</h2><nav class=\"links-row\">" + Object.keys(by).sort(function(a, b){ return by[b] - by[a]; }).map(function(b){ return '<a href="' + esc(url(blank({cat:"gift", brand:b}))) + '">Hộp quà ' + esc(b) + " (" + by[b] + ")</a>"; }).join("") + "</nav>";
+  h += "<h2>Câu hỏi thường gặp</h2>" +
+    "<h3>Hộp quà rượu Tết " + y + " giá bao nhiêu?</h3><p>Vĩnh Lợi có " + L.length + " mẫu hộp quà, giá từ " + vnd(r.lo) + " đến " + vnd(r.hi) + ". Giá trên từng sản phẩm đã là giá của phiên bản hộp quà.</p>" +
+    "<h3>Có gói quà, kèm thiệp và giao tận nơi không?</h3><p>Có. Vĩnh Lợi nhận gói quà, kèm thiệp và giao tận nơi theo yêu cầu, bạn ghi lời chúc và địa chỉ người nhận vào ô ghi chú khi đặt hàng.</p>" +
+    "<h3>Mua quà Tết số lượng lớn cho công ty thì đặt thế nào?</h3><p>Chọn mẫu, nhập số lượng và ghi yêu cầu xuất hoá đơn VAT vào ghi chú, Vĩnh Lợi sẽ gọi lại báo giá.</p>" +
+    "<h3>Tết " + TET.name + " " + y + " là ngày nào?</h3><p>Mùng 1 Tết " + TET.name + " rơi vào " + TET.day + ". Bạn nên đặt sớm để có đủ mẫu lựa chọn và kịp thời gian giao quà.</p>";
+  if (postById["chon-ruou-bieu-tet"]) h += '<p>Xem thêm: <a href="' + postUrl("chon-ruou-bieu-tet") + '">' + esc(postById["chon-ruou-bieu-tet"].title) + "</a></p>";
+  return '<section class="panel cat-intro guide">' + h + "</section>";
+}
+
 /* ---------- thẻ meta + schema ---------- */
 function crumbLd(items){ return {"@type":"BreadcrumbList", itemListElement: items.map(function(it, i){ return {"@type":"ListItem", position:i + 1, name:it[0], item:abs(it[1])}; })}; }
 /* đường dẫn phân cấp của sản phẩm: Trang chủ › Danh mục › Thương hiệu › Sản phẩm */
@@ -281,9 +307,9 @@ function postMeta(a){
 function catalogMeta(st){
   var L = shown(st), r = range(L), t = titleOf(st), u = url(Object.assign({}, st, {sort:""})), page = u.split("?")[0], from = r ? ", giá từ " + vnd(r.lo) : "";
   var kw = st.brand || st.region || st.sub ? t : st.cat === "all" && (st.min || st.max != null) ? t : (CATS[st.cat] || CATS.all).kw;
-  var lead = introOf(st)[0] || "";
-  return {title:(st.q || st.cat === "wish" ? t : t + (t.length < 34 ? " chính hãng, giá tốt" : " chính hãng")) + " | " + STORE, url:page, type:"website",
-    desc:clip(st.q || st.cat === "wish" ? t + " tại " + STORE + "." : "Bảng giá " + kw.replace(/^(Rượu|Vang|Set|Whisky) /, function(m){ return m.toLowerCase(); }) + " tại " + STORE + ": " + L.length + " sản phẩm" + from + ". " + lead, 158),
+  var lead = introOf(st)[0] || "", tet = onlyGift(st) && r, cover = tet && (byId["chivas-18-gold-hop-qua"] || L[0]);
+  return {title:tet ? "Quà Tết " + TET.year + ": Hộp quà rượu ngoại biếu Tết | " + STORE : (st.q || st.cat === "wish" ? t : t + (t.length < 34 ? " chính hãng, giá tốt" : " chính hãng")) + " | " + STORE, url:page, type:"website", image:cover && cover.img && cover.img.indexOf("fs:") !== 0 ? cover.img : "",
+    desc:clip(tet ? "Quà Tết " + TET.year + ": " + L.length + " hộp quà rượu Chivas, Johnnie Walker, Macallan, Hennessy, giá từ " + vnd(r.lo) + ". Nhận gói quà, kèm thiệp, giao tận nơi." : st.q || st.cat === "wish" ? t + " tại " + STORE + "." : "Bảng giá " + kw.replace(/^(Rượu|Vang|Set|Whisky) /, function(m){ return m.toLowerCase(); }) + " tại " + STORE + ": " + L.length + " sản phẩm" + from + ". " + lead, 158),
     noindex: !!st.q || st.cat === "wish",
     ld: st.q || st.cat === "wish" ? null : {"@context":"https://schema.org", "@graph":[
       {"@type":"CollectionPage", name:t, url:abs(page), isPartOf:{"@type":"WebSite", name:STORE, url:SITE},
@@ -320,7 +346,7 @@ function landings(){
   return out;
 }
 
-window.VL_ROUTES = {SITE:SITE, CATS:CATS, PRICES:PRICES, REGIONS:REGIONS, GIFT_RE:GIFT_RE, use:use, blank:blank, url:url, parse:parse, filter:filter, meta:meta, landings:landings,
+window.VL_ROUTES = {SITE:SITE, TET:TET, guideHtml:guideHtml, CATS:CATS, PRICES:PRICES, REGIONS:REGIONS, GIFT_RE:GIFT_RE, use:use, blank:blank, url:url, parse:parse, filter:filter, meta:meta, landings:landings,
   productUrl:productUrl, postUrl:postUrl, productCrumbs:productCrumbs, titleOf:titleOf, introOf:introOf, priceName:priceName, money:money, shown:shown,
   fold:fold, slug:slug, abs:abs, thumb:thumb, postsOf:postsOf, vnd:vnd, clip:clip, price:price, isGift:isGift, giftVariant:giftVariant, giftView:giftView, regionOf:regionOf,
   brandCount:function(b){ return brandInfo[b] ? brandInfo[b].n : 0; }};
